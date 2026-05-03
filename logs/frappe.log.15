@@ -1,0 +1,39 @@
+2026-04-04 12:02:27,925 ERROR frappe New Exception collected in error log
+Site: newbgnon
+Form Dict: {'fields': '["name","filter_name","for_user","filters"]', 'filters': '{"reference_doctype":"Sales Invoice"}', 'or_filters': '[["for_user","=","karthika@bggarments.in"],["for_user","=",""]]', 'order_by': 'filter_name asc', 'doctype': 'List Filter', 'limit': '20', 'cmd': 'frappe.desk.reportview.get_list'}
+2026-04-04 12:16:04,504 ERROR frappe Error while inserting deferred Error Log record: (1406, "Data too long for column 'method' at row 1")
+Site: newbgnon
+Form Dict: {}
+2026-04-04 12:16:04,511 ERROR frappe Error while inserting deferred Error Log record: (1406, "Data too long for column 'method' at row 1")
+Site: newbgnon
+Form Dict: {}
+2026-04-04 12:16:04,516 ERROR frappe Error while inserting deferred Error Log record: (1406, "Data too long for column 'method' at row 1")
+Site: newbgnon
+Form Dict: {}
+2026-04-04 12:16:04,521 ERROR frappe Error while inserting deferred Error Log record: (1406, "Data too long for column 'method' at row 1")
+Site: newbgnon
+Form Dict: {}
+2026-04-04 21:32:49,705 ERROR frappe New Exception collected in error log
+Site: newbgnon
+Form Dict: {}
+2026-04-05 06:25:16,506 ERROR frappe New Exception collected in error log
+Site: newbgnon
+Form Dict: {}
+2026-04-05 08:12:07,436 ERROR frappe New Exception collected in error log
+Site: newbgnon
+Form Dict: {}
+2026-04-05 14:44:23,630 ERROR frappe New Exception collected in error log
+Site: newbgnon
+Form Dict: {}
+2026-04-05 19:59:53,338 ERROR frappe New Exception collected in error log
+Site: newbgnon
+Form Dict: {}
+2026-04-06 08:43:30,269 ERROR frappe New Exception collected in error log
+Site: newbgnon
+Form Dict: {'doctype': 'Sales Invoice', 'docname': 'ZR GARMENTS-00002', 'cmd': 'erpnext.accounts.doctype.unreconcile_payment.unreconcile_payment.doc_has_references'}
+2026-04-06 10:14:47,775 ERROR frappe New Exception collected in error log
+Site: newbgnon
+Form Dict: {'doctype': 'Sales Invoice', 'fields': '["`tabSales Invoice`.`name`","`tabSales Invoice`.`owner`","`tabSales Invoice`.`creation`","`tabSales Invoice`.`modified`","`tabSales Invoice`.`modified_by`","`tabSales Invoice`.`_user_tags`","`tabSales Invoice`.`_comments`","`tabSales Invoice`.`_assign`","`tabSales Invoice`.`_liked_by`","`tabSales Invoice`.`docstatus`","`tabSales Invoice`.`idx`","`tabSales Invoice`.`custom_alternative_customer`","`tabSales Invoice`.`custom_lr_number`","`tabSales Invoice`.`custom_location`","`tabSales Invoice`.`posting_date`","`tabSales Invoice`.`total`","`tabSales Invoice`.`net_total`","`tabSales Invoice`.`total_taxes_and_charges`","`tabSales Invoice`.`grand_total`","`tabSales Invoice`.`rounding_adjustment`","`tabSales Invoice`.`rounded_total`","`tabSales Invoice`.`total_advance`","`tabSales Invoice`.`outstanding_amount`","`tabSales Invoice`.`discount_amount`","`tabSales Invoice`.`total_billing_amount`","`tabSales Invoice`.`paid_amount`","`tabSales Invoice`.`change_amount`","`tabSales Invoice`.`write_off_amount`","`tabSales Invoice`.`status`","`tabSales Invoice`.`remarks`","`tabSales Invoice`.`customer_name`","`tabSales Invoice`.`customer`","`tabSales Invoice`.`base_grand_total`","`tabSales Invoice`.`due_date`","`tabSales Invoice`.`company`","`tabSales Invoice`.`currency`","`tabSales Invoice`.`is_return`","`tabSales Invoice`.`_seen`","`tabSales Invoice`.`party_account_currency`"]', 'filters': '[["Sales Invoice","customer","=","RAM TRADERS"],["Sales Invoice","status","=","Draft"]]', 'order_by': '`tabSales Invoice`.`modified` desc', 'start': '0', 'page_length': '20', 'view': 'List', 'group_by': '', 'with_comment_count': '1', 'cmd': 'frappe.desk.reportview.get'}
+2026-04-06 14:16:33,255 ERROR frappe New Exception collected in error log
+Site: newbgnon
+Form Dict: {}

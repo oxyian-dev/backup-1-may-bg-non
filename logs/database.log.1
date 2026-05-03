@@ -1,0 +1,1794 @@
+2026-02-22 04:56:51,652 WARNING database DDL Query made to DB:
+ALTER TABLE `tabItem Attribute` MODIFY `numeric_values` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:51,839 WARNING database DDL Query made to DB:
+ALTER TABLE `tabDelivery Stop` MODIFY `distance` decimal(21,2) NOT NULL DEFAULT 0.0, MODIFY `visited` tinyint(4) NOT NULL DEFAULT 0, MODIFY `locked` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:52,036 WARNING database DDL Query made to DB:
+ALTER TABLE `tabStock Reservation Entry` ADD COLUMN `transferred_qty` decimal(21,9) NOT NULL DEFAULT 0.0, ADD COLUMN `consumed_qty` decimal(21,9) NOT NULL DEFAULT 0.0
+2026-02-22 04:56:52,068 WARNING database DDL Query made to DB:
+ALTER TABLE `tabStock Reservation Entry` MODIFY `has_batch_no` tinyint(4) NOT NULL DEFAULT 0, MODIFY `has_serial_no` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:52,572 WARNING database DDL Query made to DB:
+ALTER TABLE `tabItem` ADD COLUMN `purchase_tax_withholding_category` varchar(140), ADD COLUMN `sales_tax_withholding_category` varchar(140), ADD COLUMN `production_capacity` int(11) NOT NULL DEFAULT 0
+2026-02-22 04:56:52,888 WARNING database DDL Query made to DB:
+ALTER TABLE `tabItem` MODIFY `create_new_batch` tinyint(4) NOT NULL DEFAULT 0, MODIFY `delivered_by_supplier` tinyint(4) NOT NULL DEFAULT 0, MODIFY `inspection_required_before_purchase` tinyint(4) NOT NULL DEFAULT 0, MODIFY `has_batch_no` tinyint(4) NOT NULL DEFAULT 0, MODIFY `allow_alternative_item` tinyint(4) NOT NULL DEFAULT 0, MODIFY `allow_negative_stock` tinyint(4) NOT NULL DEFAULT 0, MODIFY `disabled` tinyint(4) NOT NULL DEFAULT 0, MODIFY `is_customer_provided_item` tinyint(4) NOT NULL DEFAULT 0, MODIFY `has_serial_no` tinyint(4) NOT NULL DEFAULT 0, MODIFY `is_sales_item` tinyint(4) NOT NULL DEFAULT 1, MODIFY `is_grouped_asset` tinyint(4) NOT NULL DEFAULT 0, MODIFY `auto_create_assets` tinyint(4) NOT NULL DEFAULT 0, MODIFY `enable_deferred_revenue` tinyint(4) NOT NULL DEFAULT 0, MODIFY `grant_commission` tinyint(4) NOT NULL DEFAULT 1, MODIFY `is_fixed_asset` tinyint(4) NOT NULL DEFAULT 0, MODIFY `enable_deferred_expense` tinyint(4) NOT NULL DEFAULT 0, MODIFY `retain_sample` tinyint(4) NOT NULL DEFAULT 0, MODIFY `is_sub_contracted_item` tinyint(4) NOT NULL DEFAULT 0, MODIFY `is_purchase_item` tinyint(4) NOT NULL DEFAULT 1, MODIFY `has_variants` tinyint(4) NOT NULL DEFAULT 0, MODIFY `has_expiry_date` tinyint(4) NOT NULL DEFAULT 0, MODIFY `include_item_in_manufacturing` tinyint(4) NOT NULL DEFAULT 1, MODIFY `is_stock_item` tinyint(4) NOT NULL DEFAULT 1, MODIFY `inspection_required_before_delivery` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:53,123 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPick List` ADD COLUMN `pick_manually` tinyint(4) NOT NULL DEFAULT 0, ADD COLUMN `ignore_pricing_rule` tinyint(4) NOT NULL DEFAULT 0, ADD COLUMN `delivery_status` varchar(140), ADD COLUMN `per_delivered` decimal(21,9) NOT NULL DEFAULT 0.0
+2026-02-22 04:56:53,146 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPick List` MODIFY `consider_rejected_warehouses` tinyint(4) NOT NULL DEFAULT 0, MODIFY `scan_mode` tinyint(4) NOT NULL DEFAULT 0, MODIFY `prompt_qty` tinyint(4) NOT NULL DEFAULT 0, MODIFY `group_same_items` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:53,568 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPurchase Receipt Item` ADD COLUMN `distributed_discount_amount` decimal(21,9) NOT NULL DEFAULT 0.0, ADD COLUMN `sales_incoming_rate` decimal(21,9) NOT NULL DEFAULT 0.0, ADD COLUMN `amount_difference_with_purchase_invoice` decimal(21,9) NOT NULL DEFAULT 0.0, ADD COLUMN `return_qty_from_rejected_warehouse` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:53,722 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPurchase Receipt Item` MODIFY `allow_zero_valuation_rate` tinyint(4) NOT NULL DEFAULT 0, MODIFY `is_free_item` tinyint(4) NOT NULL DEFAULT 0, MODIFY `valuation_rate` decimal(21,6) NOT NULL DEFAULT 0.0, MODIFY `retain_sample` tinyint(4) NOT NULL DEFAULT 0, MODIFY `has_item_scanned` tinyint(4) NOT NULL DEFAULT 0, MODIFY `is_fixed_asset` tinyint(4) NOT NULL DEFAULT 0, MODIFY `include_exploded_items` tinyint(4) NOT NULL DEFAULT 0, MODIFY `page_break` tinyint(4) NOT NULL DEFAULT 0, MODIFY `use_serial_batch_fields` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:53,753 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPurchase Receipt Item` ADD INDEX `material_request_item_index`(`material_request_item`), ADD INDEX `rejected_serial_and_batch_bundle_index`(`rejected_serial_and_batch_bundle`)
+2026-02-22 04:56:54,115 WARNING database DDL Query made to DB:
+ALTER TABLE `tabItem Price` MODIFY `selling` tinyint(4) NOT NULL DEFAULT 0, MODIFY `buying` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:54,265 WARNING database DDL Query made to DB:
+ALTER TABLE `tabShipment Parcel` MODIFY `weight` decimal(21,1) NOT NULL DEFAULT 0.0
+2026-02-22 04:56:54,415 WARNING database DDL Query made to DB:
+ALTER TABLE `tabLanded Cost Taxes and Charges` ADD COLUMN `has_corrective_cost` tinyint(4) NOT NULL DEFAULT 0, ADD COLUMN `has_operating_cost` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:54,640 WARNING database DDL Query made to DB:
+ALTER TABLE `tabItem Default` ADD COLUMN `default_inventory_account` varchar(140), ADD COLUMN `inventory_account_currency` varchar(140), ADD COLUMN `purchase_expense_account` varchar(140), ADD COLUMN `purchase_expense_contra_account` varchar(140), ADD COLUMN `default_cogs_account` varchar(140)
+2026-02-22 04:56:54,695 WARNING database DDL Query made to DB:
+ALTER TABLE `tabItem Default` ADD INDEX `default_warehouse_index`(`default_warehouse`)
+2026-02-22 04:56:54,859 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPrice List` MODIFY `enabled` tinyint(4) NOT NULL DEFAULT 1, MODIFY `buying` tinyint(4) NOT NULL DEFAULT 0, MODIFY `selling` tinyint(4) NOT NULL DEFAULT 0, MODIFY `price_not_uom_dependent` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:55,047 WARNING database DDL Query made to DB:
+ALTER TABLE `tabItem Quality Inspection Parameter` MODIFY `numeric` tinyint(4) NOT NULL DEFAULT 1, MODIFY `formula_based_criteria` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:55,731 WARNING database DDL Query made to DB:
+ALTER TABLE `tabSerial and Batch Entry` ADD COLUMN `item_code` varchar(140), ADD COLUMN `reference_for_reservation` varchar(140), ADD COLUMN `voucher_type` varchar(140), ADD COLUMN `voucher_no` varchar(140), ADD COLUMN `is_cancelled` tinyint(4) NOT NULL DEFAULT 0, ADD COLUMN `posting_datetime` datetime(6), ADD COLUMN `type_of_transaction` varchar(140), ADD COLUMN `voucher_detail_no` varchar(140)
+2026-02-22 04:56:55,757 WARNING database DDL Query made to DB:
+ALTER TABLE `tabSerial and Batch Entry` MODIFY `is_outward` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:55,774 WARNING database DDL Query made to DB:
+ALTER TABLE `tabSerial and Batch Entry` ADD INDEX `type_of_transaction_index`(`type_of_transaction`), ADD INDEX `voucher_detail_no_index`(`voucher_detail_no`)
+2026-02-22 04:56:55,816 WARNING database DDL Query made to DB:
+ALTER TABLE `tabSerial and Batch Entry`
+				ADD INDEX IF NOT EXISTS `warehouse_batch_no_posting_datetime_index`(warehouse, batch_no, posting_datetime)
+2026-02-22 04:56:56,295 WARNING database DDL Query made to DB:
+ALTER TABLE `tabUOM Category` ADD UNIQUE INDEX IF NOT EXISTS category_name (`category_name`)
+2026-02-22 04:56:56,508 WARNING database DDL Query made to DB:
+ALTER TABLE `tabSerial and Batch Bundle` ADD COLUMN `posting_datetime` datetime(6), ADD COLUMN `is_packed` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:56,537 WARNING database DDL Query made to DB:
+ALTER TABLE `tabSerial and Batch Bundle` MODIFY `has_serial_no` tinyint(4) NOT NULL DEFAULT 0, MODIFY `is_cancelled` tinyint(4) NOT NULL DEFAULT 0, MODIFY `has_batch_no` tinyint(4) NOT NULL DEFAULT 0, MODIFY `naming_series` varchar(140) DEFAULT 'SABB-.########', MODIFY `is_rejected` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:56,555 WARNING database DDL Query made to DB:
+ALTER TABLE `tabSerial and Batch Bundle` ADD INDEX `voucher_type_index`(`voucher_type`)
+2026-02-22 04:56:56,572 WARNING database DDL Query made to DB:
+ALTER TABLE `tabSerial and Batch Bundle` DROP INDEX `company`, DROP INDEX `type_of_transaction`, DROP INDEX `voucher_no`, DROP INDEX `warehouse`, DROP INDEX `item_code`
+2026-02-22 04:56:56,924 WARNING database DDL Query made to DB:
+ALTER TABLE `tabQuality Inspection` ADD COLUMN `company` varchar(140), ADD COLUMN `child_row_reference` varchar(140), ADD COLUMN `letter_head` varchar(140)
+2026-02-22 04:56:56,979 WARNING database DDL Query made to DB:
+ALTER TABLE `tabQuality Inspection` MODIFY `manual_inspection` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:57,226 WARNING database DDL Query made to DB:
+create table `tabStock Closing Entry` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`naming_series` varchar(140),
+`company` varchar(140),
+`status` varchar(140) DEFAULT 'Draft',
+`from_date` date,
+`to_date` date,
+`amended_from` varchar(140),
+`_user_tags` text,
+`_comments` text,
+`_assign` text,
+`_liked_by` text,
+index `company`(`company`),
+index `amended_from`(`amended_from`),
+index creation(creation))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-02-22 04:56:57,530 WARNING database DDL Query made to DB:
+ALTER TABLE `tabInventory Dimension` MODIFY `reqd` tinyint(4) NOT NULL DEFAULT 0, MODIFY `validate_negative_stock` tinyint(4) NOT NULL DEFAULT 0, MODIFY `disabled` tinyint(4) NOT NULL DEFAULT 0, MODIFY `apply_to_all_doctypes` tinyint(4) NOT NULL DEFAULT 1, MODIFY `istable` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:57,686 WARNING database DDL Query made to DB:
+ALTER TABLE `tabItem Manufacturer` MODIFY `is_default` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:57,849 WARNING database DDL Query made to DB:
+create table `tabItem Lead Time` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`item_code` varchar(140) UNIQUE,
+`shift_time_in_hours` int(11) NOT NULL DEFAULT 0,
+`no_of_workstations` int(11) NOT NULL DEFAULT 0,
+`no_of_shift` int(11) NOT NULL DEFAULT 1,
+`total_workstation_time` int(11) NOT NULL DEFAULT 0,
+`manufacturing_time_in_mins` int(11) NOT NULL DEFAULT 0,
+`no_of_units_produced` int(11) NOT NULL DEFAULT 0,
+`daily_yield` decimal(21,9) NOT NULL DEFAULT 90.0,
+`capacity_per_day` int(11) NOT NULL DEFAULT 0,
+`purchase_time` int(11) NOT NULL DEFAULT 0,
+`buffer_time` int(11) NOT NULL DEFAULT 0,
+`item_name` varchar(140),
+`stock_uom` varchar(140),
+`_user_tags` text,
+`_comments` text,
+`_assign` text,
+`_liked_by` text,
+index creation(creation))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-02-22 04:56:58,083 WARNING database DDL Query made to DB:
+create table `tabLanded Cost Vendor Invoice` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`vendor_invoice` varchar(140),
+`amount` decimal(21,9) NOT NULL DEFAULT 0.0,
+index `vendor_invoice`(`vendor_invoice`),
+parent varchar(140),
+parentfield varchar(140),
+parenttype varchar(140),
+index parent(parent))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-02-22 04:56:58,282 WARNING database DDL Query made to DB:
+ALTER TABLE `tabWarehouse` ADD COLUMN `customer` varchar(140)
+2026-02-22 04:56:58,311 WARNING database DDL Query made to DB:
+ALTER TABLE `tabWarehouse` MODIFY `is_group` tinyint(4) NOT NULL DEFAULT 0, MODIFY `disabled` tinyint(4) NOT NULL DEFAULT 0, MODIFY `is_rejected_warehouse` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:58,538 WARNING database DDL Query made to DB:
+ALTER TABLE `tabDelivery Trip` MODIFY `total_distance` decimal(21,2) NOT NULL DEFAULT 0.0, MODIFY `email_notification_sent` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:59,041 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPurchase Receipt` ADD COLUMN `dispatch_address` varchar(140), ADD COLUMN `dispatch_address_display` longtext
+2026-02-22 04:56:59,111 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPurchase Receipt` MODIFY `disable_rounded_total` tinyint(4) NOT NULL DEFAULT 0, MODIFY `is_internal_supplier` tinyint(4) NOT NULL DEFAULT 0, MODIFY `is_old_subcontracting_flow` tinyint(4) NOT NULL DEFAULT 0, MODIFY `group_same_items` tinyint(4) NOT NULL DEFAULT 0, MODIFY `set_posting_time` tinyint(4) NOT NULL DEFAULT 0, MODIFY `ignore_pricing_rule` tinyint(4) NOT NULL DEFAULT 0, MODIFY `is_return` tinyint(4) NOT NULL DEFAULT 0, MODIFY `is_subcontracted` tinyint(4) NOT NULL DEFAULT 0, MODIFY `apply_putaway_rule` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:59,134 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPurchase Receipt` ADD INDEX `inter_company_reference_index`(`inter_company_reference`)
+2026-02-22 04:56:59,408 WARNING database DDL Query made to DB:
+ALTER TABLE `tabMaterial Request Item` ADD COLUMN `picked_qty` decimal(21,9) NOT NULL DEFAULT 0.0, ADD COLUMN `packed_item` varchar(140), ADD COLUMN `projected_on_hand` decimal(21,9) NOT NULL DEFAULT 0.0, ADD COLUMN `reorder_level` decimal(21,9) NOT NULL DEFAULT 0.0, ADD COLUMN `reorder_qty` decimal(21,9) NOT NULL DEFAULT 0.0
+2026-02-22 04:56:59,444 WARNING database DDL Query made to DB:
+ALTER TABLE `tabMaterial Request Item` MODIFY `page_break` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:59,465 WARNING database DDL Query made to DB:
+ALTER TABLE `tabMaterial Request Item` ADD INDEX `packed_item_index`(`packed_item`)
+2026-02-22 04:56:59,656 WARNING database DDL Query made to DB:
+ALTER TABLE `tabBatch` MODIFY `use_batchwise_valuation` tinyint(4) NOT NULL DEFAULT 0, MODIFY `disabled` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:57:00,092 WARNING database DDL Query made to DB:
+ALTER TABLE `tabStock Reconciliation Item` ADD COLUMN `stock_uom` varchar(140), ADD COLUMN `reconcile_all_serial_batch` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:57:00,121 WARNING database DDL Query made to DB:
+ALTER TABLE `tabStock Reconciliation Item` MODIFY `use_serial_batch_fields` tinyint(4) NOT NULL DEFAULT 0, MODIFY `allow_zero_valuation_rate` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:57:01,671 WARNING database DDL Query made to DB:
+ALTER TABLE `tabIssue` ADD COLUMN `sla_resolution_by` datetime(6), ADD COLUMN `sla_resolution_date` datetime(6)
+2026-02-22 04:57:01,697 WARNING database DDL Query made to DB:
+ALTER TABLE `tabIssue` MODIFY `via_customer_portal` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:57:01,845 WARNING database DDL Query made to DB:
+ALTER TABLE `tabService Level Priority` MODIFY `default_priority` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:57:02,026 WARNING database DDL Query made to DB:
+ALTER TABLE `tabService Level Agreement` MODIFY `enabled` tinyint(4) NOT NULL DEFAULT 1, MODIFY `apply_sla_for_resolution` tinyint(4) NOT NULL DEFAULT 1, MODIFY `default_service_level_agreement` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:57:03,194 WARNING database DDL Query made to DB:
+ALTER TABLE `tabAsset Category` ADD COLUMN `non_depreciable_category` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:57:03,219 WARNING database DDL Query made to DB:
+ALTER TABLE `tabAsset Category` MODIFY `enable_cwip_accounting` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:57:03,407 WARNING database DDL Query made to DB:
+ALTER TABLE `tabAsset Capitalization Stock Item` ADD COLUMN `purchase_receipt_item` varchar(140)
+2026-02-22 04:57:03,431 WARNING database DDL Query made to DB:
+ALTER TABLE `tabAsset Capitalization Stock Item` MODIFY `use_serial_batch_fields` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:57:03,871 WARNING database DDL Query made to DB:
+ALTER TABLE `tabAsset Maintenance Task` MODIFY `certificate_required` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:57:04,038 WARNING database DDL Query made to DB:
+ALTER TABLE `tabAsset Shift Factor` MODIFY `default` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:57:04,212 WARNING database DDL Query made to DB:
+ALTER TABLE `tabAsset Capitalization Asset Item` ADD COLUMN `project` varchar(140)
+2026-02-22 04:57:04,669 WARNING database DDL Query made to DB:
+ALTER TABLE `tabAsset Depreciation Schedule` ADD COLUMN `net_purchase_amount` decimal(21,9) NOT NULL DEFAULT 0.0, ADD COLUMN `opening_number_of_booked_depreciations` int(11) NOT NULL DEFAULT 0, ADD COLUMN `value_after_depreciation` decimal(21,9) NOT NULL DEFAULT 0.0
+2026-02-22 04:57:04,691 WARNING database DDL Query made to DB:
+ALTER TABLE `tabAsset Depreciation Schedule` MODIFY `shift_based` tinyint(4) NOT NULL DEFAULT 0, MODIFY `daily_prorata_based` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:57:04,781 WARNING database DDL Query made to DB:
+create table `tabAsset Repair Purchase Invoice` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`purchase_invoice` varchar(140),
+`expense_account` varchar(140),
+`repair_cost` decimal(21,9) NOT NULL DEFAULT 0.0,
+parent varchar(140),
+parentfield varchar(140),
+parenttype varchar(140),
+index parent(parent))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-02-22 04:57:04,968 WARNING database DDL Query made to DB:
+ALTER TABLE `tabAsset Repair Consumed Item` ADD COLUMN `warehouse` varchar(140)
+2026-02-22 04:57:05,111 WARNING database DDL Query made to DB:
+ALTER TABLE `tabMaintenance Team Member` ADD UNIQUE INDEX IF NOT EXISTS team_member (`team_member`)
+2026-02-22 04:57:05,438 WARNING database DDL Query made to DB:
+ALTER TABLE `tabLocation` MODIFY `is_container` tinyint(4) NOT NULL DEFAULT 0, MODIFY `is_group` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:57:05,645 WARNING database DDL Query made to DB:
+ALTER TABLE `tabAsset Maintenance Log` ADD COLUMN `task_assignee_email` varchar(140)
+2026-02-22 04:57:05,669 WARNING database DDL Query made to DB:
+ALTER TABLE `tabAsset Maintenance Log` MODIFY `has_certificate` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:57:05,821 WARNING database DDL Query made to DB:
+ALTER TABLE `tabAsset Value Adjustment` ADD COLUMN `difference_account` varchar(140)
+2026-02-22 04:57:06,386 WARNING database DDL Query made to DB:
+ALTER TABLE `tabAsset` ADD COLUMN `is_composite_component` tinyint(4) NOT NULL DEFAULT 0, ADD COLUMN `purchase_receipt_item` varchar(140), ADD COLUMN `purchase_invoice_item` varchar(140), ADD COLUMN `net_purchase_amount` decimal(21,9) NOT NULL DEFAULT 0.0, ADD COLUMN `purchase_amount` decimal(21,9) NOT NULL DEFAULT 0.0, ADD COLUMN `opening_number_of_booked_depreciations` int(11) NOT NULL DEFAULT 0
+2026-02-22 04:57:06,410 WARNING database DDL Query made to DB:
+ALTER TABLE `tabAsset` MODIFY `is_fully_depreciated` tinyint(4) NOT NULL DEFAULT 0, MODIFY `is_composite_asset` tinyint(4) NOT NULL DEFAULT 0, MODIFY `calculate_depreciation` tinyint(4) NOT NULL DEFAULT 0, MODIFY `maintenance_required` tinyint(4) NOT NULL DEFAULT 0, MODIFY `is_existing_asset` tinyint(4) NOT NULL DEFAULT 0, MODIFY `asset_owner` varchar(140) DEFAULT 'Company', MODIFY `booked_fixed_asset` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:57:06,698 WARNING database DDL Query made to DB:
+ALTER TABLE `tabAsset Finance Book` ADD COLUMN `increase_in_asset_life` int(11) NOT NULL DEFAULT 0, ADD COLUMN `total_number_of_booked_depreciations` int(11) NOT NULL DEFAULT 0
+2026-02-22 04:57:06,719 WARNING database DDL Query made to DB:
+ALTER TABLE `tabAsset Finance Book` MODIFY `daily_prorata_based` tinyint(4) NOT NULL DEFAULT 0, MODIFY `shift_based` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:57:07,044 WARNING database DDL Query made to DB:
+ALTER TABLE `tabAsset Capitalization` ADD COLUMN `project` varchar(140)
+2026-02-22 04:57:07,068 WARNING database DDL Query made to DB:
+ALTER TABLE `tabAsset Capitalization` MODIFY `target_has_batch_no` tinyint(4) NOT NULL DEFAULT 0, MODIFY `target_has_serial_no` tinyint(4) NOT NULL DEFAULT 0, MODIFY `set_posting_time` tinyint(4) NOT NULL DEFAULT 0, MODIFY `target_is_fixed_asset` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:57:07,433 WARNING database DDL Query made to DB:
+ALTER TABLE `tabAsset Repair` ADD COLUMN `consumed_items_cost` decimal(21,9) NOT NULL DEFAULT 0.0
+2026-02-22 04:57:07,454 WARNING database DDL Query made to DB:
+ALTER TABLE `tabAsset Repair` MODIFY `capitalize_repair_cost` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:57:09,686 WARNING database DDL Query made to DB:
+ALTER TABLE `tabQuality Procedure` MODIFY `is_group` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:57:11,569 WARNING database DDL Query made to DB:
+ALTER TABLE `tabCommunication Medium` MODIFY `disabled` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:57:12,859 WARNING database DDL Query made to DB:
+ALTER TABLE `tabSubcontracting Order` ADD COLUMN `supplier_currency` varchar(140), ADD COLUMN `reserve_stock` tinyint(4) NOT NULL DEFAULT 0, ADD COLUMN `production_plan` varchar(140)
+2026-02-22 04:57:13,104 WARNING database DDL Query made to DB:
+create table `tabSubcontracting Inward Order` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`title` varchar(140) DEFAULT '{customer_name}',
+`naming_series` varchar(140),
+`sales_order` varchar(140),
+`customer` varchar(140),
+`customer_name` varchar(140),
+`currency` varchar(140),
+`company` varchar(140),
+`transaction_date` date,
+`customer_warehouse` varchar(140),
+`amended_from` varchar(140),
+`set_delivery_warehouse` varchar(140),
+`status` varchar(140) DEFAULT 'Draft',
+`per_raw_material_received` decimal(21,9) NOT NULL DEFAULT 0.0,
+`per_produced` decimal(21,9) NOT NULL DEFAULT 0.0,
+`per_delivered` decimal(21,9) NOT NULL DEFAULT 0.0,
+`per_raw_material_returned` decimal(21,9) NOT NULL DEFAULT 0.0,
+`per_process_loss` decimal(21,9) NOT NULL DEFAULT 0.0,
+`per_returned` decimal(21,9) NOT NULL DEFAULT 0.0,
+`_user_tags` text,
+`_comments` text,
+`_assign` text,
+`_liked_by` text,
+index `customer`(`customer`),
+index `transaction_date`(`transaction_date`),
+index `status`(`status`),
+index creation(creation))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-02-22 04:57:13,268 WARNING database DDL Query made to DB:
+create table `tabSubcontracting Inward Order Received Item` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`main_item_code` varchar(140),
+`rm_item_code` varchar(140),
+`is_customer_provided_item` tinyint(4) NOT NULL DEFAULT 0,
+`is_additional_item` tinyint(4) NOT NULL DEFAULT 0,
+`stock_uom` varchar(140),
+`warehouse` varchar(140),
+`bom_detail_no` varchar(140),
+`reference_name` varchar(140),
+`required_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`billed_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`received_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`consumed_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`work_order_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`returned_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`rate` decimal(21,9) NOT NULL DEFAULT 0.0,
+parent varchar(140),
+parentfield varchar(140),
+parenttype varchar(140),
+index parent(parent))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-02-22 04:57:13,528 WARNING database DDL Query made to DB:
+ALTER TABLE `tabSubcontracting Order Item` ADD COLUMN `job_card` varchar(140), ADD COLUMN `subcontracting_conversion_factor` decimal(21,9) NOT NULL DEFAULT 0.0, ADD COLUMN `production_plan_sub_assembly_item` varchar(140)
+2026-02-22 04:57:13,559 WARNING database DDL Query made to DB:
+ALTER TABLE `tabSubcontracting Order Item` MODIFY `page_break` tinyint(4) NOT NULL DEFAULT 0, MODIFY `include_exploded_items` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:57:13,726 WARNING database DDL Query made to DB:
+ALTER TABLE `tabSubcontracting BOM` MODIFY `is_active` tinyint(4) NOT NULL DEFAULT 1
+2026-02-22 04:57:13,889 WARNING database DDL Query made to DB:
+ALTER TABLE `tabSubcontracting Order Supplied Item` ADD COLUMN `stock_reserved_qty` decimal(21,9) NOT NULL DEFAULT 0.0
+2026-02-22 04:57:14,030 WARNING database DDL Query made to DB:
+create table `tabSubcontracting Inward Order Item` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`item_code` varchar(140),
+`item_name` varchar(140),
+`bom` varchar(140),
+`delivery_warehouse` varchar(140),
+`include_exploded_items` tinyint(4) NOT NULL DEFAULT 0,
+`qty` decimal(21,9) NOT NULL DEFAULT 1.0,
+`produced_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`returned_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`stock_uom` varchar(140),
+`process_loss_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`delivered_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`conversion_factor` decimal(21,9) NOT NULL DEFAULT 1.0,
+`sales_order_item` varchar(140),
+`subcontracting_conversion_factor` decimal(21,9) NOT NULL DEFAULT 0.0,
+index `item_code`(`item_code`),
+index `sales_order_item`(`sales_order_item`),
+parent varchar(140),
+parentfield varchar(140),
+parenttype varchar(140),
+index parent(parent))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-02-22 04:57:14,360 WARNING database DDL Query made to DB:
+ALTER TABLE `tabSubcontracting Receipt` MODIFY `is_return` tinyint(4) NOT NULL DEFAULT 0, MODIFY `set_posting_time` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:57:14,483 WARNING database DDL Query made to DB:
+create table `tabSubcontracting Inward Order Scrap Item` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`item_code` varchar(140),
+`fg_item_code` varchar(140),
+`stock_uom` varchar(140),
+`warehouse` varchar(140),
+`reference_name` varchar(140),
+`produced_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`delivered_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+parent varchar(140),
+parentfield varchar(140),
+parenttype varchar(140),
+index parent(parent))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-02-22 04:57:14,740 WARNING database DDL Query made to DB:
+ALTER TABLE `tabSubcontracting Receipt Item` ADD COLUMN `landed_cost_voucher_amount` decimal(21,9) NOT NULL DEFAULT 0.0, ADD COLUMN `job_card` varchar(140), ADD COLUMN `service_expense_account` varchar(140)
+2026-02-22 04:57:14,769 WARNING database DDL Query made to DB:
+ALTER TABLE `tabSubcontracting Receipt Item` MODIFY `use_serial_batch_fields` tinyint(4) NOT NULL DEFAULT 0, MODIFY `page_break` tinyint(4) NOT NULL DEFAULT 0, MODIFY `is_scrap_item` tinyint(4) NOT NULL DEFAULT 0, MODIFY `include_exploded_items` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:57:14,791 WARNING database DDL Query made to DB:
+ALTER TABLE `tabSubcontracting Receipt Item` ADD INDEX `job_card_index`(`job_card`), ADD INDEX `modified`(`modified`)
+2026-02-22 04:57:14,891 WARNING database DDL Query made to DB:
+create table `tabSubcontracting Inward Order Service Item` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`item_code` varchar(140),
+`item_name` varchar(140),
+`qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`uom` varchar(140),
+`rate` decimal(21,9) NOT NULL DEFAULT 0.0,
+`amount` decimal(21,9) NOT NULL DEFAULT 0.0,
+`fg_item` varchar(140),
+`fg_item_qty` decimal(21,9) NOT NULL DEFAULT 1.0,
+`sales_order_item` varchar(140),
+index `item_code`(`item_code`),
+index `sales_order_item`(`sales_order_item`),
+parent varchar(140),
+parentfield varchar(140),
+parenttype varchar(140),
+index parent(parent))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-02-22 04:57:15,087 WARNING database DDL Query made to DB:
+ALTER TABLE `tabSubcontracting Receipt Supplied Item` ADD COLUMN `expense_account` varchar(140), ADD COLUMN `cost_center` varchar(140)
+2026-02-22 04:57:15,109 WARNING database DDL Query made to DB:
+ALTER TABLE `tabSubcontracting Receipt Supplied Item` MODIFY `use_serial_batch_fields` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:57:15,125 WARNING database DDL Query made to DB:
+ALTER TABLE `tabSubcontracting Receipt Supplied Item` ADD INDEX `modified`(`modified`)
+2026-02-22 04:57:15,251 WARNING database DDL Query made to DB:
+create table `tabCommon Code` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`code_list` varchar(140),
+`canonical_uri` varchar(140),
+`title` varchar(300),
+`common_code` varchar(300),
+`description` text,
+`additional_data` longtext,
+`_user_tags` text,
+`_comments` text,
+`_assign` text,
+`_liked_by` text,
+index `code_list`(`code_list`),
+index `common_code`(`common_code`),
+index creation(creation))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-02-22 04:57:15,419 WARNING database DDL Query made to DB:
+ALTER TABLE `tabCommon Code`
+				ADD INDEX IF NOT EXISTS `code_list_common_code_index`(code_list, common_code)
+2026-02-22 04:57:15,655 WARNING database DDL Query made to DB:
+create table `tabCode List` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`title` varchar(140),
+`canonical_uri` varchar(140),
+`url` varchar(140),
+`default_common_code` varchar(140),
+`version` varchar(140),
+`publisher` varchar(140),
+`publisher_id` varchar(140),
+`description` text,
+`_user_tags` text,
+`_comments` text,
+`_assign` text,
+`_liked_by` text,
+index creation(creation))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-02-22 04:57:16,745 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPayment Entry Transactions Record` ADD COLUMN `amounts` varchar(140)
+2026-02-22 04:57:16,977 WARNING database DDL Query made to DB:
+ALTER TABLE `tabQuotation`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:16,995 WARNING database DDL Query made to DB:
+ALTER TABLE `tabQuotation` DROP INDEX `modified`
+2026-02-22 04:57:17,057 WARNING database DDL Query made to DB:
+ALTER TABLE `tabCASH`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:17,087 WARNING database DDL Query made to DB:
+ALTER TABLE `tabMerch Sales`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:17,109 WARNING database DDL Query made to DB:
+ALTER TABLE `tabMerch Purchase`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:17,132 WARNING database DDL Query made to DB:
+ALTER TABLE `tabWork Order`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:17,147 WARNING database DDL Query made to DB:
+ALTER TABLE `tabWork Order` DROP INDEX `modified`
+2026-02-22 04:57:17,176 WARNING database DDL Query made to DB:
+ALTER TABLE `tabBrand List`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:17,210 WARNING database DDL Query made to DB:
+ALTER TABLE `tabEmail Account`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:17,225 WARNING database DDL Query made to DB:
+ALTER TABLE `tabEmail Account` DROP INDEX `modified`
+2026-02-22 04:57:17,249 WARNING database DDL Query made to DB:
+ALTER TABLE `tabScheduled Job Type`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:17,262 WARNING database DDL Query made to DB:
+ALTER TABLE `tabScheduled Job Type` DROP INDEX `modified`
+2026-02-22 04:57:17,284 WARNING database DDL Query made to DB:
+ALTER TABLE `tabCustom Field`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:17,297 WARNING database DDL Query made to DB:
+ALTER TABLE `tabCustom Field` DROP INDEX `modified`
+2026-02-22 04:57:17,317 WARNING database DDL Query made to DB:
+ALTER TABLE `tabWorkflow Action`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:17,331 WARNING database DDL Query made to DB:
+ALTER TABLE `tabWorkflow Action` DROP INDEX `modified`
+2026-02-22 04:57:17,346 WARNING database DDL Query made to DB:
+ALTER TABLE `tabAsset Shift Factor`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:17,361 WARNING database DDL Query made to DB:
+ALTER TABLE `tabAsset Shift Factor` DROP INDEX `modified`
+2026-02-22 04:57:17,379 WARNING database DDL Query made to DB:
+ALTER TABLE `tabAsset Shift Allocation`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:17,392 WARNING database DDL Query made to DB:
+ALTER TABLE `tabAsset Shift Allocation` DROP INDEX `modified`
+2026-02-22 04:57:17,410 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPlant Floor`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:17,424 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPlant Floor` DROP INDEX `modified`
+2026-02-22 04:57:17,446 WARNING database DDL Query made to DB:
+ALTER TABLE `tabBisect Nodes`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:17,460 WARNING database DDL Query made to DB:
+ALTER TABLE `tabBisect Nodes` DROP INDEX `modified`
+2026-02-22 04:57:17,479 WARNING database DDL Query made to DB:
+ALTER TABLE `tabProcess Subscription`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:17,493 WARNING database DDL Query made to DB:
+ALTER TABLE `tabProcess Subscription` DROP INDEX `modified`
+2026-02-22 04:57:17,509 WARNING database DDL Query made to DB:
+ALTER TABLE `tabSubcontracting BOM`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:17,524 WARNING database DDL Query made to DB:
+ALTER TABLE `tabSubcontracting BOM` DROP INDEX `modified`
+2026-02-22 04:57:17,542 WARNING database DDL Query made to DB:
+ALTER TABLE `tabUnreconcile Payment`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:17,555 WARNING database DDL Query made to DB:
+ALTER TABLE `tabUnreconcile Payment` DROP INDEX `modified`
+2026-02-22 04:57:17,570 WARNING database DDL Query made to DB:
+ALTER TABLE `tabSerial and Batch Bundle`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:17,588 WARNING database DDL Query made to DB:
+ALTER TABLE `tabSerial and Batch Bundle` DROP INDEX `modified`
+2026-02-22 04:57:17,605 WARNING database DDL Query made to DB:
+ALTER TABLE `tabAsset Activity`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:17,618 WARNING database DDL Query made to DB:
+ALTER TABLE `tabAsset Activity` DROP INDEX `modified`
+2026-02-22 04:57:17,640 WARNING database DDL Query made to DB:
+ALTER TABLE `tabBOM Creator`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:17,656 WARNING database DDL Query made to DB:
+ALTER TABLE `tabBOM Creator` DROP INDEX `modified`
+2026-02-22 04:57:17,676 WARNING database DDL Query made to DB:
+ALTER TABLE `tabRepost Accounting Ledger`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:17,695 WARNING database DDL Query made to DB:
+ALTER TABLE `tabRepost Accounting Ledger` DROP INDEX `modified`
+2026-02-22 04:57:17,719 WARNING database DDL Query made to DB:
+ALTER TABLE `tabStock Reservation Entry`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:17,734 WARNING database DDL Query made to DB:
+ALTER TABLE `tabStock Reservation Entry` DROP INDEX `modified`
+2026-02-22 04:57:17,751 WARNING database DDL Query made to DB:
+ALTER TABLE `tabWarehouse`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:17,764 WARNING database DDL Query made to DB:
+ALTER TABLE `tabWarehouse` DROP INDEX `modified`
+2026-02-22 04:57:17,784 WARNING database DDL Query made to DB:
+ALTER TABLE `tabCustom HTML Block`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:17,797 WARNING database DDL Query made to DB:
+ALTER TABLE `tabCustom HTML Block` DROP INDEX `modified`
+2026-02-22 04:57:17,815 WARNING database DDL Query made to DB:
+ALTER TABLE `tabClosing Stock Balance`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:17,839 WARNING database DDL Query made to DB:
+ALTER TABLE `tabProcess Payment Reconciliation`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:17,854 WARNING database DDL Query made to DB:
+ALTER TABLE `tabProcess Payment Reconciliation` DROP INDEX `modified`
+2026-02-22 04:57:17,875 WARNING database DDL Query made to DB:
+ALTER TABLE `tabMarketing Campaign`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:17,895 WARNING database DDL Query made to DB:
+ALTER TABLE `tabProcess Payment Reconciliation Log`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:17,910 WARNING database DDL Query made to DB:
+ALTER TABLE `tabProcess Payment Reconciliation Log` DROP INDEX `modified`
+2026-02-22 04:57:17,933 WARNING database DDL Query made to DB:
+ALTER TABLE `tabReminder`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:17,951 WARNING database DDL Query made to DB:
+ALTER TABLE `tabReminder` DROP INDEX `modified`
+2026-02-22 04:57:17,991 WARNING database DDL Query made to DB:
+ALTER TABLE `tabAccount Closing Balance`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:18,006 WARNING database DDL Query made to DB:
+ALTER TABLE `tabAccount Closing Balance` DROP INDEX `modified`
+2026-02-22 04:57:18,033 WARNING database DDL Query made to DB:
+ALTER TABLE `tabIncoterm`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:18,046 WARNING database DDL Query made to DB:
+ALTER TABLE `tabIncoterm` DROP INDEX `modified`
+2026-02-22 04:57:18,065 WARNING database DDL Query made to DB:
+ALTER TABLE `tabWorkstation Type`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:18,079 WARNING database DDL Query made to DB:
+ALTER TABLE `tabWorkstation Type` DROP INDEX `modified`
+2026-02-22 04:57:18,098 WARNING database DDL Query made to DB:
+ALTER TABLE `tabAsset Depreciation Schedule`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:18,112 WARNING database DDL Query made to DB:
+ALTER TABLE `tabAsset Depreciation Schedule` DROP INDEX `modified`
+2026-02-22 04:57:18,130 WARNING database DDL Query made to DB:
+ALTER TABLE `tabRepost Payment Ledger`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:18,144 WARNING database DDL Query made to DB:
+ALTER TABLE `tabRepost Payment Ledger` DROP INDEX `modified`
+2026-02-22 04:57:18,164 WARNING database DDL Query made to DB:
+ALTER TABLE `tabSubmission Queue`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:18,179 WARNING database DDL Query made to DB:
+ALTER TABLE `tabSubmission Queue` DROP INDEX `modified`
+2026-02-22 04:57:18,197 WARNING database DDL Query made to DB:
+ALTER TABLE `tabInventory Dimension`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:18,213 WARNING database DDL Query made to DB:
+ALTER TABLE `tabInventory Dimension` DROP INDEX `modified`
+2026-02-22 04:57:19,135 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPayment Ledger Entry`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:19,303 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPayment Ledger Entry` DROP INDEX `modified`
+2026-02-22 04:57:19,325 WARNING database DDL Query made to DB:
+ALTER TABLE `tabSubcontracting Receipt`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:19,340 WARNING database DDL Query made to DB:
+ALTER TABLE `tabSubcontracting Receipt` DROP INDEX `modified`
+2026-02-22 04:57:19,361 WARNING database DDL Query made to DB:
+ALTER TABLE `tabSubcontracting Order`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:19,374 WARNING database DDL Query made to DB:
+ALTER TABLE `tabSubcontracting Order` DROP INDEX `modified`
+2026-02-22 04:57:19,392 WARNING database DDL Query made to DB:
+ALTER TABLE `tabIntegration Request`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:19,406 WARNING database DDL Query made to DB:
+ALTER TABLE `tabIntegration Request` DROP INDEX `modified`
+2026-02-22 04:57:19,425 WARNING database DDL Query made to DB:
+ALTER TABLE `tabBOM Update Log`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:19,441 WARNING database DDL Query made to DB:
+ALTER TABLE `tabBOM Update Log` DROP INDEX `modified`
+2026-02-22 04:57:19,461 WARNING database DDL Query made to DB:
+ALTER TABLE `tabTelephony Call Type`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:19,477 WARNING database DDL Query made to DB:
+ALTER TABLE `tabTelephony Call Type` DROP INDEX `modified`
+2026-02-22 04:57:19,496 WARNING database DDL Query made to DB:
+ALTER TABLE `tabCall Log`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:19,510 WARNING database DDL Query made to DB:
+ALTER TABLE `tabCall Log` DROP INDEX `modified`
+2026-02-22 04:57:19,531 WARNING database DDL Query made to DB:
+ALTER TABLE `tabEmployee`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:19,548 WARNING database DDL Query made to DB:
+ALTER TABLE `tabEmployee` DROP INDEX `modified`
+2026-02-22 04:57:19,571 WARNING database DDL Query made to DB:
+ALTER TABLE `tabLead`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:19,588 WARNING database DDL Query made to DB:
+ALTER TABLE `tabLead` DROP INDEX `modified`
+2026-02-22 04:57:19,718 WARNING database DDL Query made to DB:
+ALTER TABLE `tabJournal Entry`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:19,747 WARNING database DDL Query made to DB:
+ALTER TABLE `tabJournal Entry` DROP INDEX `modified`
+2026-02-22 04:57:20,411 WARNING database DDL Query made to DB:
+ALTER TABLE `tabSales Invoice`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:20,450 WARNING database DDL Query made to DB:
+ALTER TABLE `tabSales Invoice` DROP INDEX `modified`
+2026-02-22 04:57:20,472 WARNING database DDL Query made to DB:
+ALTER TABLE `tabCompany`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:20,486 WARNING database DDL Query made to DB:
+ALTER TABLE `tabCompany` DROP INDEX `modified`
+2026-02-22 04:57:20,507 WARNING database DDL Query made to DB:
+ALTER TABLE `tabTax Category`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:20,521 WARNING database DDL Query made to DB:
+ALTER TABLE `tabTax Category` DROP INDEX `modified`
+2026-02-22 04:57:20,544 WARNING database DDL Query made to DB:
+ALTER TABLE `tabItem Tax Template`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:20,559 WARNING database DDL Query made to DB:
+ALTER TABLE `tabItem Tax Template` DROP INDEX `modified`
+2026-02-22 04:57:20,578 WARNING database DDL Query made to DB:
+ALTER TABLE `tabAsset`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:20,598 WARNING database DDL Query made to DB:
+ALTER TABLE `tabDocument Share Key`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:20,613 WARNING database DDL Query made to DB:
+ALTER TABLE `tabDocument Share Key` DROP INDEX `modified`
+2026-02-22 04:57:20,633 WARNING database DDL Query made to DB:
+ALTER TABLE `tabCost Center Allocation`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:20,647 WARNING database DDL Query made to DB:
+ALTER TABLE `tabCost Center Allocation` DROP INDEX `modified`
+2026-02-22 04:57:20,670 WARNING database DDL Query made to DB:
+ALTER TABLE `tabRepost Item Valuation`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:20,687 WARNING database DDL Query made to DB:
+ALTER TABLE `tabRepost Item Valuation` DROP INDEX `modified`
+2026-02-22 04:57:20,715 WARNING database DDL Query made to DB:
+ALTER TABLE `tabUser`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:20,732 WARNING database DDL Query made to DB:
+ALTER TABLE `tabUser` DROP INDEX `modified`
+2026-02-22 04:57:20,745 WARNING database DDL Query made to DB:
+ALTER TABLE `tabData Import Log`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:20,761 WARNING database DDL Query made to DB:
+ALTER TABLE `tabData Import Log` DROP INDEX `modified`
+2026-02-22 04:57:20,782 WARNING database DDL Query made to DB:
+ALTER TABLE `tabLedger Merge`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:20,797 WARNING database DDL Query made to DB:
+ALTER TABLE `tabLedger Merge` DROP INDEX `modified`
+2026-02-22 04:57:20,815 WARNING database DDL Query made to DB:
+ALTER TABLE `tabBulk Transaction Log Detail`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:20,831 WARNING database DDL Query made to DB:
+ALTER TABLE `tabBulk Transaction Log Detail` DROP INDEX `modified`
+2026-02-22 04:57:20,851 WARNING database DDL Query made to DB:
+ALTER TABLE `tabCompetitor`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:20,866 WARNING database DDL Query made to DB:
+ALTER TABLE `tabCompetitor` DROP INDEX `modified`
+2026-02-22 04:57:20,885 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPrint Format Field Template`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:20,899 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPrint Format Field Template` DROP INDEX `modified`
+2026-02-22 04:57:20,923 WARNING database DDL Query made to DB:
+ALTER TABLE `tabNetwork Printer Settings`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:20,939 WARNING database DDL Query made to DB:
+ALTER TABLE `tabNetwork Printer Settings` DROP INDEX `modified`
+2026-02-22 04:57:20,961 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPackage Import`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:20,974 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPackage Import` DROP INDEX `modified`
+2026-02-22 04:57:20,993 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPackage Release`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:21,007 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPackage Release` DROP INDEX `modified`
+2026-02-22 04:57:21,026 WARNING database DDL Query made to DB:
+ALTER TABLE `tabAsset Capitalization`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:21,039 WARNING database DDL Query made to DB:
+ALTER TABLE `tabAsset Capitalization` DROP INDEX `modified`
+2026-02-22 04:57:21,060 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPackage`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:21,075 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPackage` DROP INDEX `modified`
+2026-02-22 04:57:21,095 WARNING database DDL Query made to DB:
+ALTER TABLE `tabParty Specific Item`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:21,110 WARNING database DDL Query made to DB:
+ALTER TABLE `tabParty Specific Item` DROP INDEX `modified`
+2026-02-22 04:57:21,132 WARNING database DDL Query made to DB:
+ALTER TABLE `tabProspect`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:21,146 WARNING database DDL Query made to DB:
+ALTER TABLE `tabProspect` DROP INDEX `modified`
+2026-02-22 04:57:21,166 WARNING database DDL Query made to DB:
+ALTER TABLE `tabParty Link`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:21,181 WARNING database DDL Query made to DB:
+ALTER TABLE `tabParty Link` DROP INDEX `modified`
+2026-02-22 04:57:21,203 WARNING database DDL Query made to DB:
+ALTER TABLE `tabDiscussion Reply`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:21,217 WARNING database DDL Query made to DB:
+ALTER TABLE `tabDiscussion Reply` DROP INDEX `modified`
+2026-02-22 04:57:21,236 WARNING database DDL Query made to DB:
+ALTER TABLE `tabDiscussion Topic`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:21,250 WARNING database DDL Query made to DB:
+ALTER TABLE `tabDiscussion Topic` DROP INDEX `modified`
+2026-02-22 04:57:21,271 WARNING database DDL Query made to DB:
+ALTER TABLE `tabSouth Africa VAT Settings`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:21,284 WARNING database DDL Query made to DB:
+ALTER TABLE `tabSouth Africa VAT Settings` DROP INDEX `modified`
+2026-02-22 04:57:21,307 WARNING database DDL Query made to DB:
+ALTER TABLE `tabWebhook Request Log`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:21,322 WARNING database DDL Query made to DB:
+ALTER TABLE `tabWebhook Request Log` DROP INDEX `modified`
+2026-02-22 04:57:21,343 WARNING database DDL Query made to DB:
+ALTER TABLE `tabForm Tour`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:21,357 WARNING database DDL Query made to DB:
+ALTER TABLE `tabForm Tour` DROP INDEX `modified`
+2026-02-22 04:57:21,379 WARNING database DDL Query made to DB:
+ALTER TABLE `tabUser Group`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:21,393 WARNING database DDL Query made to DB:
+ALTER TABLE `tabUser Group` DROP INDEX `modified`
+2026-02-22 04:57:21,414 WARNING database DDL Query made to DB:
+ALTER TABLE `tabTransaction Deletion Record`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:21,429 WARNING database DDL Query made to DB:
+ALTER TABLE `tabTransaction Deletion Record` DROP INDEX `modified`
+2026-02-22 04:57:21,450 WARNING database DDL Query made to DB:
+ALTER TABLE `tabQuality Inspection Parameter Group`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:21,464 WARNING database DDL Query made to DB:
+ALTER TABLE `tabQuality Inspection Parameter Group` DROP INDEX `modified`
+2026-02-22 04:57:21,482 WARNING database DDL Query made to DB:
+ALTER TABLE `tabUser Type`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:21,496 WARNING database DDL Query made to DB:
+ALTER TABLE `tabUser Type` DROP INDEX `modified`
+2026-02-22 04:57:21,514 WARNING database DDL Query made to DB:
+ALTER TABLE `tabQuality Inspection Parameter`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:21,527 WARNING database DDL Query made to DB:
+ALTER TABLE `tabQuality Inspection Parameter` DROP INDEX `modified`
+2026-02-22 04:57:21,546 WARNING database DDL Query made to DB:
+ALTER TABLE `tabModule Profile`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:21,559 WARNING database DDL Query made to DB:
+ALTER TABLE `tabModule Profile` DROP INDEX `modified`
+2026-02-22 04:57:21,576 WARNING database DDL Query made to DB:
+ALTER TABLE `tabVoice Call Settings`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:21,589 WARNING database DDL Query made to DB:
+ALTER TABLE `tabVoice Call Settings` DROP INDEX `modified`
+2026-02-22 04:57:21,607 WARNING database DDL Query made to DB:
+ALTER TABLE `tabIncoming Call Settings`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:21,620 WARNING database DDL Query made to DB:
+ALTER TABLE `tabIncoming Call Settings` DROP INDEX `modified`
+2026-02-22 04:57:21,636 WARNING database DDL Query made to DB:
+ALTER TABLE `tabDocType Layout`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:21,649 WARNING database DDL Query made to DB:
+ALTER TABLE `tabDocType Layout` DROP INDEX `modified`
+2026-02-22 04:57:21,669 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPutaway Rule`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:21,690 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPutaway Rule` DROP INDEX `modified`
+2026-02-22 04:57:21,717 WARNING database DDL Query made to DB:
+ALTER TABLE `tabAccounting Dimension Filter`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:21,731 WARNING database DDL Query made to DB:
+ALTER TABLE `tabAccounting Dimension Filter` DROP INDEX `modified`
+2026-02-22 04:57:21,749 WARNING database DDL Query made to DB:
+ALTER TABLE `tabNon Conformance`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:21,763 WARNING database DDL Query made to DB:
+ALTER TABLE `tabNon Conformance` DROP INDEX `modified`
+2026-02-22 04:57:21,781 WARNING database DDL Query made to DB:
+ALTER TABLE `tabUAE VAT Settings`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:21,794 WARNING database DDL Query made to DB:
+ALTER TABLE `tabUAE VAT Settings` DROP INDEX `modified`
+2026-02-22 04:57:21,812 WARNING database DDL Query made to DB:
+ALTER TABLE `tabDocument Naming Rule`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:21,824 WARNING database DDL Query made to DB:
+ALTER TABLE `tabDocument Naming Rule` DROP INDEX `modified`
+2026-02-22 04:57:21,843 WARNING database DDL Query made to DB:
+ALTER TABLE `tabConsole Log`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:21,856 WARNING database DDL Query made to DB:
+ALTER TABLE `tabConsole Log` DROP INDEX `modified`
+2026-02-22 04:57:21,875 WARNING database DDL Query made to DB:
+ALTER TABLE `tabShipment Parcel Template`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:21,891 WARNING database DDL Query made to DB:
+ALTER TABLE `tabShipment Parcel Template` DROP INDEX `modified`
+2026-02-22 04:57:21,908 WARNING database DDL Query made to DB:
+ALTER TABLE `tabShipment`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:21,940 WARNING database DDL Query made to DB:
+ALTER TABLE `tabShipment` DROP INDEX `modified`
+2026-02-22 04:57:21,960 WARNING database DDL Query made to DB:
+ALTER TABLE `tabProcess Statement Of Accounts`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:21,974 WARNING database DDL Query made to DB:
+ALTER TABLE `tabProcess Statement Of Accounts` DROP INDEX `modified`
+2026-02-22 04:57:21,994 WARNING database DDL Query made to DB:
+ALTER TABLE `tabModule Onboarding`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:22,007 WARNING database DDL Query made to DB:
+ALTER TABLE `tabModule Onboarding` DROP INDEX `modified`
+2026-02-22 04:57:22,026 WARNING database DDL Query made to DB:
+ALTER TABLE `tabColor`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:22,039 WARNING database DDL Query made to DB:
+ALTER TABLE `tabColor` DROP INDEX `modified`
+2026-02-22 04:57:22,058 WARNING database DDL Query made to DB:
+ALTER TABLE `tabDowntime Entry`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:22,071 WARNING database DDL Query made to DB:
+ALTER TABLE `tabDowntime Entry` DROP INDEX `modified`
+2026-02-22 04:57:22,089 WARNING database DDL Query made to DB:
+ALTER TABLE `tabWeb Template`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:22,104 WARNING database DDL Query made to DB:
+ALTER TABLE `tabWeb Template` DROP INDEX `modified`
+2026-02-22 04:57:22,124 WARNING database DDL Query made to DB:
+ALTER TABLE `tabWeb Page View`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:22,140 WARNING database DDL Query made to DB:
+ALTER TABLE `tabWeb Page View` DROP INDEX `modified`
+2026-02-22 04:57:22,166 WARNING database DDL Query made to DB:
+ALTER TABLE `tabNumber Card`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:22,179 WARNING database DDL Query made to DB:
+ALTER TABLE `tabNumber Card` DROP INDEX `modified`
+2026-02-22 04:57:22,204 WARNING database DDL Query made to DB:
+ALTER TABLE `tabOnboarding Step`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:22,218 WARNING database DDL Query made to DB:
+ALTER TABLE `tabOnboarding Step` DROP INDEX `modified`
+2026-02-22 04:57:22,241 WARNING database DDL Query made to DB:
+ALTER TABLE `tabJournal Entry Template`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:22,256 WARNING database DDL Query made to DB:
+ALTER TABLE `tabJournal Entry Template` DROP INDEX `modified`
+2026-02-22 04:57:22,273 WARNING database DDL Query made to DB:
+ALTER TABLE `tabDashboard Settings`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:22,286 WARNING database DDL Query made to DB:
+ALTER TABLE `tabDashboard Settings` DROP INDEX `modified`
+2026-02-22 04:57:22,305 WARNING database DDL Query made to DB:
+ALTER TABLE `tabLower Deduction Certificate`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:22,318 WARNING database DDL Query made to DB:
+ALTER TABLE `tabLower Deduction Certificate` DROP INDEX `modified`
+2026-02-22 04:57:22,338 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPOS Opening Entry`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:22,351 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPOS Opening Entry` DROP INDEX `modified`
+2026-02-22 04:57:22,370 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPOS Invoice Merge Log`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:22,384 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPOS Invoice Merge Log` DROP INDEX `modified`
+2026-02-22 04:57:22,407 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPOS Invoice`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:22,421 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPOS Invoice` DROP INDEX `modified`
+2026-02-22 04:57:22,446 WARNING database DDL Query made to DB:
+ALTER TABLE `tabWorkspace`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:22,460 WARNING database DDL Query made to DB:
+ALTER TABLE `tabWorkspace` DROP INDEX `modified`
+2026-02-22 04:57:22,478 WARNING database DDL Query made to DB:
+ALTER TABLE `tabDunning Type`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:22,492 WARNING database DDL Query made to DB:
+ALTER TABLE `tabDunning Type` DROP INDEX `modified`
+2026-02-22 04:57:22,510 WARNING database DDL Query made to DB:
+ALTER TABLE `tabProcess Deferred Accounting`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:22,524 WARNING database DDL Query made to DB:
+ALTER TABLE `tabProcess Deferred Accounting` DROP INDEX `modified`
+2026-02-22 04:57:22,543 WARNING database DDL Query made to DB:
+ALTER TABLE `tabList View Settings`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:22,559 WARNING database DDL Query made to DB:
+ALTER TABLE `tabList View Settings` DROP INDEX `modified`
+2026-02-22 04:57:22,577 WARNING database DDL Query made to DB:
+ALTER TABLE `tabImport Supplier Invoice`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:22,591 WARNING database DDL Query made to DB:
+ALTER TABLE `tabImport Supplier Invoice` DROP INDEX `modified`
+2026-02-22 04:57:22,610 WARNING database DDL Query made to DB:
+ALTER TABLE `tabServer Script`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:22,626 WARNING database DDL Query made to DB:
+ALTER TABLE `tabServer Script` DROP INDEX `modified`
+2026-02-22 04:57:22,646 WARNING database DDL Query made to DB:
+ALTER TABLE `tabTag Link`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:22,660 WARNING database DDL Query made to DB:
+ALTER TABLE `tabTag Link` DROP INDEX `modified`
+2026-02-22 04:57:22,685 WARNING database DDL Query made to DB:
+ALTER TABLE `tabScheduled Job Log`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:22,701 WARNING database DDL Query made to DB:
+ALTER TABLE `tabScheduled Job Log` DROP INDEX `modified`
+2026-02-22 04:57:22,720 WARNING database DDL Query made to DB:
+ALTER TABLE `tabNotification Settings`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:22,735 WARNING database DDL Query made to DB:
+ALTER TABLE `tabNotification Settings` DROP INDEX `modified`
+2026-02-22 04:57:22,754 WARNING database DDL Query made to DB:
+ALTER TABLE `tabAppointment`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:22,768 WARNING database DDL Query made to DB:
+ALTER TABLE `tabAppointment` DROP INDEX `modified`
+2026-02-22 04:57:22,789 WARNING database DDL Query made to DB:
+ALTER TABLE `tabNotification Log`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:22,804 WARNING database DDL Query made to DB:
+ALTER TABLE `tabNotification Log` DROP INDEX `modified`
+2026-02-22 04:57:22,824 WARNING database DDL Query made to DB:
+ALTER TABLE `tabData Import`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:22,837 WARNING database DDL Query made to DB:
+ALTER TABLE `tabData Import` DROP INDEX `modified`
+2026-02-22 04:57:22,859 WARNING database DDL Query made to DB:
+ALTER TABLE `tabBank Statement Import`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:22,871 WARNING database DDL Query made to DB:
+ALTER TABLE `tabBank Statement Import` DROP INDEX `modified`
+2026-02-22 04:57:23,076 WARNING database DDL Query made to DB:
+ALTER TABLE `tabAccess Log`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:23,092 WARNING database DDL Query made to DB:
+ALTER TABLE `tabAccess Log` DROP INDEX `modified`
+2026-02-22 04:57:23,113 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPick List`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:23,133 WARNING database DDL Query made to DB:
+ALTER TABLE `tabGoogle Calendar`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:23,150 WARNING database DDL Query made to DB:
+ALTER TABLE `tabGoogle Calendar` DROP INDEX `modified`
+2026-02-22 04:57:23,172 WARNING database DDL Query made to DB:
+ALTER TABLE `tabDunning`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:23,188 WARNING database DDL Query made to DB:
+ALTER TABLE `tabDunning` DROP INDEX `modified`
+2026-02-22 04:57:23,209 WARNING database DDL Query made to DB:
+ALTER TABLE `tabEmail Campaign`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:23,223 WARNING database DDL Query made to DB:
+ALTER TABLE `tabEmail Campaign` DROP INDEX `modified`
+2026-02-22 04:57:23,244 WARNING database DDL Query made to DB:
+ALTER TABLE `tabGoogle Contacts`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:23,259 WARNING database DDL Query made to DB:
+ALTER TABLE `tabGoogle Contacts` DROP INDEX `modified`
+2026-02-22 04:57:23,280 WARNING database DDL Query made to DB:
+ALTER TABLE `tabCommunication Medium`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:23,293 WARNING database DDL Query made to DB:
+ALTER TABLE `tabCommunication Medium` DROP INDEX `modified`
+2026-02-22 04:57:23,314 WARNING database DDL Query made to DB:
+ALTER TABLE `tabItem Manufacturer`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:23,328 WARNING database DDL Query made to DB:
+ALTER TABLE `tabItem Manufacturer` DROP INDEX `modified`
+2026-02-22 04:57:23,349 WARNING database DDL Query made to DB:
+ALTER TABLE `tabQuality Feedback`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:23,364 WARNING database DDL Query made to DB:
+ALTER TABLE `tabQuality Feedback` DROP INDEX `modified`
+2026-02-22 04:57:23,386 WARNING database DDL Query made to DB:
+ALTER TABLE `tabQuality Feedback Template`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:23,400 WARNING database DDL Query made to DB:
+ALTER TABLE `tabQuality Feedback Template` DROP INDEX `modified`
+2026-02-22 04:57:23,423 WARNING database DDL Query made to DB:
+ALTER TABLE `tabWarehouse Type`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:23,437 WARNING database DDL Query made to DB:
+ALTER TABLE `tabWarehouse Type` DROP INDEX `modified`
+2026-02-22 04:57:23,456 WARNING database DDL Query made to DB:
+ALTER TABLE `tabIssue Priority`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:23,469 WARNING database DDL Query made to DB:
+ALTER TABLE `tabIssue Priority` DROP INDEX `modified`
+2026-02-22 04:57:23,488 WARNING database DDL Query made to DB:
+ALTER TABLE `tabAccounting Dimension`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:23,503 WARNING database DDL Query made to DB:
+ALTER TABLE `tabAccounting Dimension` DROP INDEX `modified`
+2026-02-22 04:57:23,520 WARNING database DDL Query made to DB:
+ALTER TABLE `tabTask Type`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:23,533 WARNING database DDL Query made to DB:
+ALTER TABLE `tabTask Type` DROP INDEX `modified`
+2026-02-22 04:57:23,550 WARNING database DDL Query made to DB:
+ALTER TABLE `tabMilestone`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:23,563 WARNING database DDL Query made to DB:
+ALTER TABLE `tabMilestone` DROP INDEX `modified`
+2026-02-22 04:57:23,580 WARNING database DDL Query made to DB:
+ALTER TABLE `tabMilestone Tracker`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:23,593 WARNING database DDL Query made to DB:
+ALTER TABLE `tabMilestone Tracker` DROP INDEX `modified`
+2026-02-22 04:57:23,615 WARNING database DDL Query made to DB:
+ALTER TABLE `tabStock Entry Type`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:23,629 WARNING database DDL Query made to DB:
+ALTER TABLE `tabStock Entry Type` DROP INDEX `modified`
+2026-02-22 04:57:23,649 WARNING database DDL Query made to DB:
+ALTER TABLE `tabInvoice Discounting`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:23,667 WARNING database DDL Query made to DB:
+ALTER TABLE `tabInvoice Discounting` DROP INDEX `modified`
+2026-02-22 04:57:23,691 WARNING database DDL Query made to DB:
+ALTER TABLE `tabAssignment Rule`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:23,707 WARNING database DDL Query made to DB:
+ALTER TABLE `tabAssignment Rule` DROP INDEX `modified`
+2026-02-22 04:57:23,727 WARNING database DDL Query made to DB:
+ALTER TABLE `tabProject Template`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:23,740 WARNING database DDL Query made to DB:
+ALTER TABLE `tabProject Template` DROP INDEX `modified`
+2026-02-22 04:57:23,759 WARNING database DDL Query made to DB:
+ALTER TABLE `tabWebsite Route Meta`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:23,773 WARNING database DDL Query made to DB:
+ALTER TABLE `tabWebsite Route Meta` DROP INDEX `modified`
+2026-02-22 04:57:23,794 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPersonal Data Deletion Request`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:23,807 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPersonal Data Deletion Request` DROP INDEX `modified`
+2026-02-22 04:57:23,825 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPromotional Scheme`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:23,840 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPromotional Scheme` DROP INDEX `modified`
+2026-02-22 04:57:23,908 WARNING database DDL Query made to DB:
+ALTER TABLE `tabComment`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:23,937 WARNING database DDL Query made to DB:
+ALTER TABLE `tabComment` DROP INDEX `modified`
+2026-02-22 04:57:23,958 WARNING database DDL Query made to DB:
+ALTER TABLE `tabDashboard Chart Source`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:23,972 WARNING database DDL Query made to DB:
+ALTER TABLE `tabDashboard Chart Source` DROP INDEX `modified`
+2026-02-22 04:57:23,991 WARNING database DDL Query made to DB:
+ALTER TABLE `tabTally Migration`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:24,012 WARNING database DDL Query made to DB:
+ALTER TABLE `tabToken Cache`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:24,027 WARNING database DDL Query made to DB:
+ALTER TABLE `tabToken Cache` DROP INDEX `modified`
+2026-02-22 04:57:24,046 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPersonal Data Download Request`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:24,059 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPersonal Data Download Request` DROP INDEX `modified`
+2026-02-22 04:57:24,077 WARNING database DDL Query made to DB:
+ALTER TABLE `tabConnected App`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:24,091 WARNING database DDL Query made to DB:
+ALTER TABLE `tabConnected App` DROP INDEX `modified`
+2026-02-22 04:57:24,111 WARNING database DDL Query made to DB:
+ALTER TABLE `tabDashboard`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:24,125 WARNING database DDL Query made to DB:
+ALTER TABLE `tabDashboard` DROP INDEX `modified`
+2026-02-22 04:57:24,146 WARNING database DDL Query made to DB:
+ALTER TABLE `tabDashboard Chart`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:24,160 WARNING database DDL Query made to DB:
+ALTER TABLE `tabDashboard Chart` DROP INDEX `modified`
+2026-02-22 04:57:24,182 WARNING database DDL Query made to DB:
+ALTER TABLE `tabDocument Follow`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:24,196 WARNING database DDL Query made to DB:
+ALTER TABLE `tabDocument Follow` DROP INDEX `modified`
+2026-02-22 04:57:24,216 WARNING database DDL Query made to DB:
+ALTER TABLE `tabOpportunity Lost Reason`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:24,231 WARNING database DDL Query made to DB:
+ALTER TABLE `tabOpportunity Lost Reason` DROP INDEX `modified`
+2026-02-22 04:57:24,251 WARNING database DDL Query made to DB:
+ALTER TABLE `tabService Level Agreement`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:24,265 WARNING database DDL Query made to DB:
+ALTER TABLE `tabService Level Agreement` DROP INDEX `modified`
+2026-02-22 04:57:24,284 WARNING database DDL Query made to DB:
+ALTER TABLE `tabEmployee Group`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:24,298 WARNING database DDL Query made to DB:
+ALTER TABLE `tabEmployee Group` DROP INDEX `modified`
+2026-02-22 04:57:24,317 WARNING database DDL Query made to DB:
+ALTER TABLE `tabBank Account Subtype`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:24,331 WARNING database DDL Query made to DB:
+ALTER TABLE `tabBank Account Subtype` DROP INDEX `modified`
+2026-02-22 04:57:24,350 WARNING database DDL Query made to DB:
+ALTER TABLE `tabBank Account Type`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:24,365 WARNING database DDL Query made to DB:
+ALTER TABLE `tabBank Account Type` DROP INDEX `modified`
+2026-02-22 04:57:24,384 WARNING database DDL Query made to DB:
+ALTER TABLE `tabBank Transaction`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:24,400 WARNING database DDL Query made to DB:
+ALTER TABLE `tabBank Transaction` DROP INDEX `modified`
+2026-02-22 04:57:24,421 WARNING database DDL Query made to DB:
+ALTER TABLE `tabVideo`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:24,435 WARNING database DDL Query made to DB:
+ALTER TABLE `tabVideo` DROP INDEX `modified`
+2026-02-22 04:57:24,454 WARNING database DDL Query made to DB:
+ALTER TABLE `tabQuality Meeting`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:24,468 WARNING database DDL Query made to DB:
+ALTER TABLE `tabQuality Meeting` DROP INDEX `modified`
+2026-02-22 04:57:24,487 WARNING database DDL Query made to DB:
+ALTER TABLE `tabQuality Procedure`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:24,501 WARNING database DDL Query made to DB:
+ALTER TABLE `tabQuality Procedure` DROP INDEX `modified`
+2026-02-22 04:57:24,522 WARNING database DDL Query made to DB:
+ALTER TABLE `tabRoute History`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:24,538 WARNING database DDL Query made to DB:
+ALTER TABLE `tabRoute History` DROP INDEX `modified`
+2026-02-22 04:57:24,557 WARNING database DDL Query made to DB:
+ALTER TABLE `tabQuality Goal`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:24,572 WARNING database DDL Query made to DB:
+ALTER TABLE `tabQuality Goal` DROP INDEX `modified`
+2026-02-22 04:57:24,591 WARNING database DDL Query made to DB:
+ALTER TABLE `tabQuality Review`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:24,604 WARNING database DDL Query made to DB:
+ALTER TABLE `tabQuality Review` DROP INDEX `modified`
+2026-02-22 04:57:24,623 WARNING database DDL Query made to DB:
+ALTER TABLE `tabQuality Action`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:24,636 WARNING database DDL Query made to DB:
+ALTER TABLE `tabQuality Action` DROP INDEX `modified`
+2026-02-22 04:57:24,656 WARNING database DDL Query made to DB:
+ALTER TABLE `tabMarket Segment`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:24,675 WARNING database DDL Query made to DB:
+ALTER TABLE `tabMarket Segment` DROP INDEX `modified`
+2026-02-22 04:57:24,697 WARNING database DDL Query made to DB:
+ALTER TABLE `tabSales Stage`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:24,715 WARNING database DDL Query made to DB:
+ALTER TABLE `tabSales Stage` DROP INDEX `modified`
+2026-02-22 04:57:24,739 WARNING database DDL Query made to DB:
+ALTER TABLE `tabEmail Digest`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:24,755 WARNING database DDL Query made to DB:
+ALTER TABLE `tabEmail Digest` DROP INDEX `modified`
+2026-02-22 04:57:24,775 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPayment Order`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:24,788 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPayment Order` DROP INDEX `modified`
+2026-02-22 04:57:24,807 WARNING database DDL Query made to DB:
+ALTER TABLE `tabRouting`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:24,820 WARNING database DDL Query made to DB:
+ALTER TABLE `tabRouting` DROP INDEX `modified`
+2026-02-22 04:57:24,839 WARNING database DDL Query made to DB:
+ALTER TABLE `tabJob Card`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:24,853 WARNING database DDL Query made to DB:
+ALTER TABLE `tabJob Card` DROP INDEX `modified`
+2026-02-22 04:57:24,873 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPrepared Report`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:24,886 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPrepared Report` DROP INDEX `modified`
+2026-02-22 04:57:24,910 WARNING database DDL Query made to DB:
+ALTER TABLE `tabEnergy Point Log`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:24,943 WARNING database DDL Query made to DB:
+ALTER TABLE `tabEnergy Point Rule`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:24,963 WARNING database DDL Query made to DB:
+ALTER TABLE `tabCashier Closing`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:24,976 WARNING database DDL Query made to DB:
+ALTER TABLE `tabCashier Closing` DROP INDEX `modified`
+2026-02-22 04:57:24,996 WARNING database DDL Query made to DB:
+ALTER TABLE `tabSales Partner Type`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:25,011 WARNING database DDL Query made to DB:
+ALTER TABLE `tabSales Partner Type` DROP INDEX `modified`
+2026-02-22 04:57:25,029 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPOS Closing Entry`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:25,044 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPOS Closing Entry` DROP INDEX `modified`
+2026-02-22 04:57:25,065 WARNING database DDL Query made to DB:
+ALTER TABLE `tabView Log`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:25,079 WARNING database DDL Query made to DB:
+ALTER TABLE `tabView Log` DROP INDEX `modified`
+2026-02-22 04:57:25,098 WARNING database DDL Query made to DB:
+ALTER TABLE `tabBlanket Order`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:25,111 WARNING database DDL Query made to DB:
+ALTER TABLE `tabBlanket Order` DROP INDEX `modified`
+2026-02-22 04:57:25,132 WARNING database DDL Query made to DB:
+ALTER TABLE `tabSlack Webhook URL`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:25,145 WARNING database DDL Query made to DB:
+ALTER TABLE `tabSlack Webhook URL` DROP INDEX `modified`
+2026-02-22 04:57:25,164 WARNING database DDL Query made to DB:
+ALTER TABLE `tabAsset Value Adjustment`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:25,178 WARNING database DDL Query made to DB:
+ALTER TABLE `tabAsset Value Adjustment` DROP INDEX `modified`
+2026-02-22 04:57:25,198 WARNING database DDL Query made to DB:
+ALTER TABLE `tabLocation`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:25,212 WARNING database DDL Query made to DB:
+ALTER TABLE `tabLocation` DROP INDEX `modified`
+2026-02-22 04:57:25,232 WARNING database DDL Query made to DB:
+ALTER TABLE `tabUOM Conversion Factor`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:25,246 WARNING database DDL Query made to DB:
+ALTER TABLE `tabUOM Conversion Factor` DROP INDEX `modified`
+2026-02-22 04:57:25,269 WARNING database DDL Query made to DB:
+ALTER TABLE `tabUOM Category`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:25,283 WARNING database DDL Query made to DB:
+ALTER TABLE `tabUOM Category` DROP INDEX `modified`
+2026-02-22 04:57:25,301 WARNING database DDL Query made to DB:
+ALTER TABLE `tabContract Template`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:25,315 WARNING database DDL Query made to DB:
+ALTER TABLE `tabContract Template` DROP INDEX `modified`
+2026-02-22 04:57:25,334 WARNING database DDL Query made to DB:
+ALTER TABLE `tabSuccess Action`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:25,350 WARNING database DDL Query made to DB:
+ALTER TABLE `tabSuccess Action` DROP INDEX `modified`
+2026-02-22 04:57:25,370 WARNING database DDL Query made to DB:
+ALTER TABLE `tabAccounting Period`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:25,385 WARNING database DDL Query made to DB:
+ALTER TABLE `tabAccounting Period` DROP INDEX `modified`
+2026-02-22 04:57:25,406 WARNING database DDL Query made to DB:
+ALTER TABLE `tabTax Withholding Category`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:25,420 WARNING database DDL Query made to DB:
+ALTER TABLE `tabTax Withholding Category` DROP INDEX `modified`
+2026-02-22 04:57:25,439 WARNING database DDL Query made to DB:
+ALTER TABLE `tabExchange Rate Revaluation`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:25,453 WARNING database DDL Query made to DB:
+ALTER TABLE `tabExchange Rate Revaluation` DROP INDEX `modified`
+2026-02-22 04:57:25,473 WARNING database DDL Query made to DB:
+ALTER TABLE `tabFinance Book`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:25,488 WARNING database DDL Query made to DB:
+ALTER TABLE `tabFinance Book` DROP INDEX `modified`
+2026-02-22 04:57:25,507 WARNING database DDL Query made to DB:
+ALTER TABLE `tabContract`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:25,520 WARNING database DDL Query made to DB:
+ALTER TABLE `tabContract` DROP INDEX `modified`
+2026-02-22 04:57:25,541 WARNING database DDL Query made to DB:
+ALTER TABLE `tabBank`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:25,555 WARNING database DDL Query made to DB:
+ALTER TABLE `tabBank` DROP INDEX `modified`
+2026-02-22 04:57:25,574 WARNING database DDL Query made to DB:
+ALTER TABLE `tabAuto Repeat`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:25,588 WARNING database DDL Query made to DB:
+ALTER TABLE `tabAuto Repeat` DROP INDEX `modified`
+2026-02-22 04:57:25,607 WARNING database DDL Query made to DB:
+ALTER TABLE `tabItem Alternative`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:25,620 WARNING database DDL Query made to DB:
+ALTER TABLE `tabItem Alternative` DROP INDEX `modified`
+2026-02-22 04:57:25,638 WARNING database DDL Query made to DB:
+ALTER TABLE `tabSubscription Plan`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:25,652 WARNING database DDL Query made to DB:
+ALTER TABLE `tabSubscription Plan` DROP INDEX `modified`
+2026-02-22 04:57:25,670 WARNING database DDL Query made to DB:
+ALTER TABLE `tabList Filter`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:25,685 WARNING database DDL Query made to DB:
+ALTER TABLE `tabList Filter` DROP INDEX `modified`
+2026-02-22 04:57:25,708 WARNING database DDL Query made to DB:
+ALTER TABLE `tabTransaction Log`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:25,730 WARNING database DDL Query made to DB:
+ALTER TABLE `tabQuality Inspection Template`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:25,744 WARNING database DDL Query made to DB:
+ALTER TABLE `tabQuality Inspection Template` DROP INDEX `modified`
+2026-02-22 04:57:25,764 WARNING database DDL Query made to DB:
+ALTER TABLE `tabLoyalty Program`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:25,777 WARNING database DDL Query made to DB:
+ALTER TABLE `tabLoyalty Program` DROP INDEX `modified`
+2026-02-22 04:57:25,796 WARNING database DDL Query made to DB:
+ALTER TABLE `tabLoyalty Point Entry`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:25,811 WARNING database DDL Query made to DB:
+ALTER TABLE `tabLoyalty Point Entry` DROP INDEX `modified`
+2026-02-22 04:57:25,832 WARNING database DDL Query made to DB:
+ALTER TABLE `tabCoupon Code`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:25,847 WARNING database DDL Query made to DB:
+ALTER TABLE `tabCoupon Code` DROP INDEX `modified`
+2026-02-22 04:57:25,869 WARNING database DDL Query made to DB:
+ALTER TABLE `tabProject Update`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:25,884 WARNING database DDL Query made to DB:
+ALTER TABLE `tabProject Update` DROP INDEX `modified`
+2026-02-22 04:57:25,902 WARNING database DDL Query made to DB:
+ALTER TABLE `tabShare Type`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:25,935 WARNING database DDL Query made to DB:
+ALTER TABLE `tabShare Type` DROP INDEX `modified`
+2026-02-22 04:57:25,955 WARNING database DDL Query made to DB:
+ALTER TABLE `tabShare Transfer`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:25,969 WARNING database DDL Query made to DB:
+ALTER TABLE `tabShare Transfer` DROP INDEX `modified`
+2026-02-22 04:57:25,990 WARNING database DDL Query made to DB:
+ALTER TABLE `tabShareholder`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:26,005 WARNING database DDL Query made to DB:
+ALTER TABLE `tabShareholder` DROP INDEX `modified`
+2026-02-22 04:57:26,026 WARNING database DDL Query made to DB:
+ALTER TABLE `tabSocial Login Key`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:26,039 WARNING database DDL Query made to DB:
+ALTER TABLE `tabSocial Login Key` DROP INDEX `modified`
+2026-02-22 04:57:26,059 WARNING database DDL Query made to DB:
+ALTER TABLE `tabProduction Plan`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:26,074 WARNING database DDL Query made to DB:
+ALTER TABLE `tabProduction Plan` DROP INDEX `modified`
+2026-02-22 04:57:26,092 WARNING database DDL Query made to DB:
+ALTER TABLE `tabAsset Maintenance Log`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:26,107 WARNING database DDL Query made to DB:
+ALTER TABLE `tabAsset Maintenance Log` DROP INDEX `modified`
+2026-02-22 04:57:26,128 WARNING database DDL Query made to DB:
+ALTER TABLE `tabCalendar View`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:26,142 WARNING database DDL Query made to DB:
+ALTER TABLE `tabCalendar View` DROP INDEX `modified`
+2026-02-22 04:57:26,160 WARNING database DDL Query made to DB:
+ALTER TABLE `tabAsset Repair`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:26,175 WARNING database DDL Query made to DB:
+ALTER TABLE `tabAsset Repair` DROP INDEX `modified`
+2026-02-22 04:57:26,195 WARNING database DDL Query made to DB:
+ALTER TABLE `tabAsset Maintenance Team`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:26,211 WARNING database DDL Query made to DB:
+ALTER TABLE `tabAsset Maintenance Team` DROP INDEX `modified`
+2026-02-22 04:57:26,230 WARNING database DDL Query made to DB:
+ALTER TABLE `tabAsset Maintenance`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:26,244 WARNING database DDL Query made to DB:
+ALTER TABLE `tabAsset Maintenance` DROP INDEX `modified`
+2026-02-22 04:57:26,262 WARNING database DDL Query made to DB:
+ALTER TABLE `tabDriver`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:26,276 WARNING database DDL Query made to DB:
+ALTER TABLE `tabDriver` DROP INDEX `modified`
+2026-02-22 04:57:26,295 WARNING database DDL Query made to DB:
+ALTER TABLE `tabDelivery Trip`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:26,309 WARNING database DDL Query made to DB:
+ALTER TABLE `tabDelivery Trip` DROP INDEX `modified`
+2026-02-22 04:57:26,328 WARNING database DDL Query made to DB:
+ALTER TABLE `tabOpportunity Type`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:26,342 WARNING database DDL Query made to DB:
+ALTER TABLE `tabOpportunity Type` DROP INDEX `modified`
+2026-02-22 04:57:26,360 WARNING database DDL Query made to DB:
+ALTER TABLE `tabIssue Type`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:26,374 WARNING database DDL Query made to DB:
+ALTER TABLE `tabIssue Type` DROP INDEX `modified`
+2026-02-22 04:57:26,709 WARNING database DDL Query made to DB:
+ALTER TABLE `tabActivity Log`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:26,796 WARNING database DDL Query made to DB:
+ALTER TABLE `tabActivity Log` DROP INDEX `modified`
+2026-02-22 04:57:26,818 WARNING database DDL Query made to DB:
+ALTER TABLE `tabWebhook`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:26,834 WARNING database DDL Query made to DB:
+ALTER TABLE `tabWebhook` DROP INDEX `modified`
+2026-02-22 04:57:26,855 WARNING database DDL Query made to DB:
+ALTER TABLE `tabRole Profile`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:26,870 WARNING database DDL Query made to DB:
+ALTER TABLE `tabRole Profile` DROP INDEX `modified`
+2026-02-22 04:57:26,889 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPrint Style`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:26,904 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPrint Style` DROP INDEX `modified`
+2026-02-22 04:57:26,955 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPayment Terms Template`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:26,970 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPayment Terms Template` DROP INDEX `modified`
+2026-02-22 04:57:26,988 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPayment Term`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:27,002 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPayment Term` DROP INDEX `modified`
+2026-02-22 04:57:27,022 WARNING database DDL Query made to DB:
+ALTER TABLE `tabSubscription`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:27,035 WARNING database DDL Query made to DB:
+ALTER TABLE `tabSubscription` DROP INDEX `modified`
+2026-02-22 04:57:27,055 WARNING database DDL Query made to DB:
+ALTER TABLE `tabProject Type`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:27,072 WARNING database DDL Query made to DB:
+ALTER TABLE `tabProject Type` DROP INDEX `modified`
+2026-02-22 04:57:27,092 WARNING database DDL Query made to DB:
+ALTER TABLE `tabUser Permission`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:27,106 WARNING database DDL Query made to DB:
+ALTER TABLE `tabUser Permission` DROP INDEX `modified`
+2026-02-22 04:57:27,124 WARNING database DDL Query made to DB:
+ALTER TABLE `tabSupplier Scorecard Period`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:27,140 WARNING database DDL Query made to DB:
+ALTER TABLE `tabSupplier Scorecard Period` DROP INDEX `modified`
+2026-02-22 04:57:27,160 WARNING database DDL Query made to DB:
+ALTER TABLE `tabBank Account`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:27,174 WARNING database DDL Query made to DB:
+ALTER TABLE `tabBank Account` DROP INDEX `modified`
+2026-02-22 04:57:27,194 WARNING database DDL Query made to DB:
+ALTER TABLE `tabSupplier Scorecard`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:27,210 WARNING database DDL Query made to DB:
+ALTER TABLE `tabSupplier Scorecard` DROP INDEX `modified`
+2026-02-22 04:57:27,231 WARNING database DDL Query made to DB:
+ALTER TABLE `tabSupplier Scorecard Standing`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:27,247 WARNING database DDL Query made to DB:
+ALTER TABLE `tabSupplier Scorecard Standing` DROP INDEX `modified`
+2026-02-22 04:57:27,266 WARNING database DDL Query made to DB:
+ALTER TABLE `tabSupplier Scorecard Criteria`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:27,280 WARNING database DDL Query made to DB:
+ALTER TABLE `tabSupplier Scorecard Criteria` DROP INDEX `modified`
+2026-02-22 04:57:27,302 WARNING database DDL Query made to DB:
+ALTER TABLE `tabSupplier Scorecard Variable`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:27,316 WARNING database DDL Query made to DB:
+ALTER TABLE `tabSupplier Scorecard Variable` DROP INDEX `modified`
+2026-02-22 04:57:27,333 WARNING database DDL Query made to DB:
+ALTER TABLE `tabDomain`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:27,347 WARNING database DDL Query made to DB:
+ALTER TABLE `tabDomain` DROP INDEX `modified`
+2026-02-22 04:57:27,366 WARNING database DDL Query made to DB:
+ALTER TABLE `tabSalutation`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:27,380 WARNING database DDL Query made to DB:
+ALTER TABLE `tabSalutation` DROP INDEX `modified`
+2026-02-22 04:57:27,399 WARNING database DDL Query made to DB:
+ALTER TABLE `tabGender`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:27,417 WARNING database DDL Query made to DB:
+ALTER TABLE `tabGender` DROP INDEX `modified`
+2026-02-22 04:57:27,437 WARNING database DDL Query made to DB:
+ALTER TABLE `tabCustoms Tariff Number`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:27,450 WARNING database DDL Query made to DB:
+ALTER TABLE `tabCustoms Tariff Number` DROP INDEX `modified`
+2026-02-22 04:57:27,472 WARNING database DDL Query made to DB:
+ALTER TABLE `tabEmail Rule`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:27,486 WARNING database DDL Query made to DB:
+ALTER TABLE `tabEmail Rule` DROP INDEX `modified`
+2026-02-22 04:57:27,507 WARNING database DDL Query made to DB:
+ALTER TABLE `tabCustom Role`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:27,524 WARNING database DDL Query made to DB:
+ALTER TABLE `tabCustom Role` DROP INDEX `modified`
+2026-02-22 04:57:27,542 WARNING database DDL Query made to DB:
+ALTER TABLE `tabCustom DocPerm`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:27,558 WARNING database DDL Query made to DB:
+ALTER TABLE `tabCustom DocPerm` DROP INDEX `modified`
+2026-02-22 04:57:27,757 WARNING database DDL Query made to DB:
+ALTER TABLE `tabDeleted Document`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:27,770 WARNING database DDL Query made to DB:
+ALTER TABLE `tabDeleted Document` DROP INDEX `modified`
+2026-02-22 04:57:27,789 WARNING database DDL Query made to DB:
+ALTER TABLE `tabWebsite Sidebar`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:27,803 WARNING database DDL Query made to DB:
+ALTER TABLE `tabWebsite Sidebar` DROP INDEX `modified`
+2026-02-22 04:57:27,822 WARNING database DDL Query made to DB:
+ALTER TABLE `tabParty Type`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:27,837 WARNING database DDL Query made to DB:
+ALTER TABLE `tabParty Type` DROP INDEX `modified`
+2026-02-22 04:57:27,856 WARNING database DDL Query made to DB:
+ALTER TABLE `tabBank Guarantee`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:27,870 WARNING database DDL Query made to DB:
+ALTER TABLE `tabBank Guarantee` DROP INDEX `modified`
+2026-02-22 04:57:27,890 WARNING database DDL Query made to DB:
+ALTER TABLE `tabKanban Board`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:27,905 WARNING database DDL Query made to DB:
+ALTER TABLE `tabKanban Board` DROP INDEX `modified`
+2026-02-22 04:57:27,948 WARNING database DDL Query made to DB:
+ALTER TABLE `tabLead Source`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:27,967 WARNING database DDL Query made to DB:
+ALTER TABLE `tabVehicle`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:27,986 WARNING database DDL Query made to DB:
+ALTER TABLE `tabAuto Email Report`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:27,999 WARNING database DDL Query made to DB:
+ALTER TABLE `tabAuto Email Report` DROP INDEX `modified`
+2026-02-22 04:57:28,022 WARNING database DDL Query made to DB:
+ALTER TABLE `tabOAuth Authorization Code`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:28,036 WARNING database DDL Query made to DB:
+ALTER TABLE `tabOAuth Authorization Code` DROP INDEX `modified`
+2026-02-22 04:57:28,056 WARNING database DDL Query made to DB:
+ALTER TABLE `tabOAuth Bearer Token`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:28,071 WARNING database DDL Query made to DB:
+ALTER TABLE `tabOAuth Bearer Token` DROP INDEX `modified`
+2026-02-22 04:57:28,090 WARNING database DDL Query made to DB:
+ALTER TABLE `tabOAuth Client`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:28,108 WARNING database DDL Query made to DB:
+ALTER TABLE `tabOAuth Client` DROP INDEX `modified`
+2026-02-22 04:57:28,630 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPayment Entry`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:28,657 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPayment Entry` DROP INDEX `modified`
+2026-02-22 04:57:28,684 WARNING database DDL Query made to DB:
+ALTER TABLE `tabTag`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:28,700 WARNING database DDL Query made to DB:
+ALTER TABLE `tabTag` DROP INDEX `modified`
+2026-02-22 04:57:28,723 WARNING database DDL Query made to DB:
+ALTER TABLE `tabBudget`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:28,739 WARNING database DDL Query made to DB:
+ALTER TABLE `tabBudget` DROP INDEX `modified`
+2026-02-22 04:57:28,763 WARNING database DDL Query made to DB:
+ALTER TABLE `tabCheque Print Template`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:28,777 WARNING database DDL Query made to DB:
+ALTER TABLE `tabCheque Print Template` DROP INDEX `modified`
+2026-02-22 04:57:28,797 WARNING database DDL Query made to DB:
+ALTER TABLE `tabAsset Movement`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:28,810 WARNING database DDL Query made to DB:
+ALTER TABLE `tabAsset Movement` DROP INDEX `modified`
+2026-02-22 04:57:28,829 WARNING database DDL Query made to DB:
+ALTER TABLE `tabEmail Flag Queue`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:28,843 WARNING database DDL Query made to DB:
+ALTER TABLE `tabEmail Flag Queue` DROP INDEX `modified`
+2026-02-22 04:57:28,862 WARNING database DDL Query made to DB:
+ALTER TABLE `tabUnhandled Email`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:28,878 WARNING database DDL Query made to DB:
+ALTER TABLE `tabUnhandled Email` DROP INDEX `modified`
+2026-02-22 04:57:28,896 WARNING database DDL Query made to DB:
+ALTER TABLE `tabEmail Domain`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:28,909 WARNING database DDL Query made to DB:
+ALTER TABLE `tabEmail Domain` DROP INDEX `modified`
+2026-02-22 04:57:28,928 WARNING database DDL Query made to DB:
+ALTER TABLE `tabAsset Category`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:28,941 WARNING database DDL Query made to DB:
+ALTER TABLE `tabAsset Category` DROP INDEX `modified`
+2026-02-22 04:57:28,962 WARNING database DDL Query made to DB:
+ALTER TABLE `tabRequest for Quotation`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:28,976 WARNING database DDL Query made to DB:
+ALTER TABLE `tabRequest for Quotation` DROP INDEX `modified`
+2026-02-22 04:57:28,997 WARNING database DDL Query made to DB:
+ALTER TABLE `tabDesktop Icon`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:29,013 WARNING database DDL Query made to DB:
+ALTER TABLE `tabDesktop Icon` DROP INDEX `modified`
+2026-02-22 04:57:29,033 WARNING database DDL Query made to DB:
+ALTER TABLE `tabTranslation`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:29,050 WARNING database DDL Query made to DB:
+ALTER TABLE `tabTranslation` DROP INDEX `modified`
+2026-02-22 04:57:29,068 WARNING database DDL Query made to DB:
+ALTER TABLE `tabManufacturer`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:29,082 WARNING database DDL Query made to DB:
+ALTER TABLE `tabManufacturer` DROP INDEX `modified`
+2026-02-22 04:57:29,101 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPayment Gateway Account`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:29,115 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPayment Gateway Account` DROP INDEX `modified`
+2026-02-22 04:57:29,133 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPayment Request`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:29,148 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPayment Request` DROP INDEX `modified`
+2026-02-22 04:57:29,165 WARNING database DDL Query made to DB:
+ALTER TABLE `tabTax Rule`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:29,179 WARNING database DDL Query made to DB:
+ALTER TABLE `tabTax Rule` DROP INDEX `modified`
+2026-02-22 04:57:29,197 WARNING database DDL Query made to DB:
+ALTER TABLE `tabActivity Cost`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:29,213 WARNING database DDL Query made to DB:
+ALTER TABLE `tabActivity Cost` DROP INDEX `modified`
+2026-02-22 04:57:29,232 WARNING database DDL Query made to DB:
+ALTER TABLE `tabEmail Unsubscribe`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:29,246 WARNING database DDL Query made to DB:
+ALTER TABLE `tabEmail Unsubscribe` DROP INDEX `modified`
+2026-02-22 04:57:29,267 WARNING database DDL Query made to DB:
+ALTER TABLE `tabEmail Group Member`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:29,281 WARNING database DDL Query made to DB:
+ALTER TABLE `tabEmail Group Member` DROP INDEX `modified`
+2026-02-22 04:57:29,300 WARNING database DDL Query made to DB:
+ALTER TABLE `tabEmail Group`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:29,314 WARNING database DDL Query made to DB:
+ALTER TABLE `tabEmail Group` DROP INDEX `modified`
+2026-02-22 04:57:29,334 WARNING database DDL Query made to DB:
+ALTER TABLE `tabWebsite Theme`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:29,349 WARNING database DDL Query made to DB:
+ALTER TABLE `tabWebsite Theme` DROP INDEX `modified`
+2026-02-22 04:57:29,374 WARNING database DDL Query made to DB:
+ALTER TABLE `tabDocShare`
+				ADD INDEX IF NOT EXISTS `creation`(creation)
+2026-02-22 04:57:29,390 WARNING database DDL Query made to DB:
+ALTER TABLE `tabDocShare` DROP INDEX `modified`
+2026-02-22 04:57:29,409 WARNING database DDL Query made to DB:
+ALTER TABLE `tabOperation`
+				ADD INDEX IF NOT EXISTS `creation`(creation)

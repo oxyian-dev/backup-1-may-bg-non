@@ -1,0 +1,1847 @@
+2026-02-22 04:46:33,619 WARNING database DDL Query made to DB:
+create table `tabYarn Charges` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`item_code` varchar(140),
+`purchase_rate` decimal(21,9) NOT NULL DEFAULT 0.0,
+parent varchar(140),
+parentfield varchar(140),
+parenttype varchar(140),
+index parent(parent))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-02-22 04:46:33,697 WARNING database DDL Query made to DB:
+create table `tabGarment Inward Material Consumed` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`item_code` varchar(140),
+`stock_warehouse` varchar(140),
+`qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`uom` varchar(140),
+`stock_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`target_warehouse` varchar(140),
+`remarks` text,
+parent varchar(140),
+parentfield varchar(140),
+parenttype varchar(140),
+index parent(parent))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-02-22 04:46:33,924 WARNING database DDL Query made to DB:
+create table `tabGarment Inward` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`naming_series` varchar(140),
+`process_type` varchar(140),
+`order_no` varchar(140),
+`order_name` varchar(140),
+`supplier` varchar(140),
+`supplier_delivery_challan_no` varchar(140),
+`date` date,
+`required_date` date,
+`payment_status` varchar(140),
+`against_delivery_challan` varchar(140),
+`transfered_from` varchar(140),
+`click_to_edit` tinyint(4) NOT NULL DEFAULT 0,
+`internal_remarks` text,
+`company` varchar(140),
+`change_warehouse` tinyint(4) NOT NULL DEFAULT 0,
+`work_in_warehouse` varchar(140),
+`finished_warehouse` varchar(140),
+`rejected_warehouse` varchar(140),
+`ordered_stock_warehouse` varchar(140),
+`item` varchar(140),
+`total_order_qty_1` decimal(21,9) NOT NULL DEFAULT 0.0,
+`total_material_qty_1` decimal(21,9) NOT NULL DEFAULT 0.0,
+`ordered_colours` text,
+`total_colours` int(11) NOT NULL DEFAULT 0,
+`ordered_size` text,
+`total_size` int(11) NOT NULL DEFAULT 0,
+`total_received_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`total_rejected_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`total_accepted_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`total_remaining_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`total_amount` decimal(21,9) NOT NULL DEFAULT 0.0,
+`paid_amount` decimal(21,9) NOT NULL DEFAULT 0.0,
+`total_material_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`remarks` longtext,
+`process_abbr` varchar(140),
+`material_reference` varchar(140),
+`stock_reference` varchar(140),
+`rejected_reference` varchar(140),
+`supplier_address` text,
+`amended_from` varchar(140),
+`_user_tags` text,
+`_comments` text,
+`_assign` text,
+`_liked_by` text,
+index `against_delivery_challan`(`against_delivery_challan`),
+index `amended_from`(`amended_from`),
+index creation(creation),
+index modified(modified))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-02-22 04:46:34,004 WARNING database DDL Query made to DB:
+create table `tabAgainst Purchase Orders` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`purchase_order` varchar(140),
+parent varchar(140),
+parentfield varchar(140),
+parenttype varchar(140),
+index parent(parent))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-02-22 04:46:34,103 WARNING database DDL Query made to DB:
+create table `tabQuality Check` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`naming_series` varchar(140),
+`process_type` varchar(140),
+`order_no` varchar(140),
+`order_name` varchar(140),
+`supplier` varchar(140),
+`date` date,
+`next_review_date` varchar(140),
+`review` varchar(140),
+`commands` text,
+`against_delivery_challan` varchar(140),
+`amended_from` varchar(140),
+`_user_tags` text,
+`_comments` text,
+`_assign` text,
+`_liked_by` text,
+index `amended_from`(`amended_from`),
+index creation(creation),
+index modified(modified))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-02-22 04:46:34,183 WARNING database DDL Query made to DB:
+create table `tabGrammage` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`component` varchar(140),
+`side` int(11) NOT NULL DEFAULT 0,
+`length` decimal(21,9) NOT NULL DEFAULT 0.0,
+`width` decimal(21,9) NOT NULL DEFAULT 0.0,
+`gsm` decimal(21,9) NOT NULL DEFAULT 0.0,
+`weight` decimal(21,9) NOT NULL DEFAULT 0.0,
+parent varchar(140),
+parentfield varchar(140),
+parenttype varchar(140),
+index parent(parent))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-02-22 04:46:34,370 WARNING database DDL Query made to DB:
+create table `tabGarment Delivery Challan` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`naming_series` varchar(140),
+`process_type` varchar(140),
+`order_no` varchar(140),
+`order_name` varchar(140),
+`supplier` varchar(140),
+`date` date,
+`required_date` date,
+`against_inward` varchar(140),
+`transfered_from` varchar(140),
+`click_to_edit` tinyint(4) NOT NULL DEFAULT 0,
+`internal_remarks` text,
+`company` varchar(140),
+`change_warehouse` tinyint(4) NOT NULL DEFAULT 0,
+`work_in_warehouse` varchar(140),
+`finished_warehouse` varchar(140),
+`ordered_stock_warehouse` varchar(140),
+`item` varchar(140),
+`total_order_qty_1` decimal(21,9) NOT NULL DEFAULT 0.0,
+`total_material_qty_1` decimal(21,9) NOT NULL DEFAULT 0.0,
+`ordered_colours` text,
+`total_colours` int(11) NOT NULL DEFAULT 0,
+`ordered_size` text,
+`total_size` int(11) NOT NULL DEFAULT 0,
+`edit_item` tinyint(4) NOT NULL DEFAULT 0,
+`total_order_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`material_filter_by_order_name` tinyint(4) NOT NULL DEFAULT 0,
+`total_material_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`remarks` longtext,
+`process_abbr` varchar(140),
+`material_reference` varchar(140),
+`stock_reference` varchar(140),
+`supplier_address` text,
+`progress` decimal(21,9) NOT NULL DEFAULT 0.0,
+`amended_from` varchar(140),
+`_user_tags` text,
+`_comments` text,
+`_assign` text,
+`_liked_by` text,
+index `against_inward`(`against_inward`),
+index `amended_from`(`amended_from`),
+index creation(creation),
+index modified(modified))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-02-22 04:46:34,455 WARNING database DDL Query made to DB:
+create table `tabAccessories Charges` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`item_code` varchar(140),
+`qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`uom` varchar(140),
+`rate` decimal(21,9) NOT NULL DEFAULT 0.0,
+`amount` decimal(21,9) NOT NULL DEFAULT 0.0,
+parent varchar(140),
+parentfield varchar(140),
+parenttype varchar(140),
+index parent(parent))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-02-22 04:46:34,535 WARNING database DDL Query made to DB:
+create table `tabFabric Inward Ordered Items` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`item_code` varchar(140),
+`qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`rejected_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`remaining_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`received_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`uom` varchar(140),
+`rolls` decimal(21,9) NOT NULL DEFAULT 0.0,
+`bags` decimal(21,9) NOT NULL DEFAULT 0.0,
+`dia` decimal(21,9) NOT NULL DEFAULT 0.0,
+`k_dia` decimal(21,9) NOT NULL DEFAULT 0.0,
+`f_dia` decimal(21,9) NOT NULL DEFAULT 0.0,
+`gg` decimal(21,9) NOT NULL DEFAULT 0.0,
+`ll` decimal(21,9) NOT NULL DEFAULT 0.0,
+`stock_warehouse` varchar(140),
+`target_warehouse` varchar(140),
+`remarks` text,
+parent varchar(140),
+parentfield varchar(140),
+parenttype varchar(140),
+index parent(parent))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-02-22 04:46:34,599 WARNING database DDL Query made to DB:
+create table `tabFabric Planner` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`component` varchar(140),
+`garment_size` varchar(140),
+`piece_wt` decimal(21,9) NOT NULL DEFAULT 0.0,
+`remarks` text,
+parent varchar(140),
+parentfield varchar(140),
+parenttype varchar(140),
+index parent(parent))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-02-22 04:46:34,668 WARNING database DDL Query made to DB:
+create table `tabCheck List` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`item_code` varchar(140),
+`dia` decimal(21,9) NOT NULL DEFAULT 0.0,
+`roll_no` int(11) NOT NULL DEFAULT 0,
+`delivery_wt` decimal(21,9) NOT NULL DEFAULT 0.0,
+`accepted_wt` decimal(21,9) NOT NULL DEFAULT 0.0,
+`per_loss` decimal(21,9) NOT NULL DEFAULT 0.0,
+`remarks` text,
+parent varchar(140),
+parentfield varchar(140),
+parenttype varchar(140),
+index parent(parent))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-02-22 04:46:34,750 WARNING database DDL Query made to DB:
+create table `tabProcess Manager` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`process_name` varchar(140) UNIQUE,
+`process_abbr` varchar(140) UNIQUE,
+`process_category` varchar(140),
+`work_in_warehouse` varchar(140),
+`finished_warehouse` varchar(140),
+`rejected_warehouse` varchar(140),
+`priority_queue` int(11) NOT NULL DEFAULT 0,
+`_user_tags` text,
+`_comments` text,
+`_assign` text,
+`_liked_by` text,
+index `process_category`(`process_category`),
+index creation(creation),
+index modified(modified))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-02-22 04:46:34,945 WARNING database DDL Query made to DB:
+create table `tabOrder Manager` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`order_no` varchar(140) UNIQUE,
+`order_name` varchar(140),
+`customer` varchar(140),
+`company` varchar(140),
+`date` date,
+`required_date` date,
+`image` text,
+`measurement_unit` varchar(140),
+`remarks` text,
+`overhead_cost` decimal(21,9) NOT NULL DEFAULT 0.0,
+`margin` decimal(21,9) NOT NULL DEFAULT 0.0,
+`rejection` decimal(21,9) NOT NULL DEFAULT 0.0,
+`farbic_processing_loss_` decimal(21,9) NOT NULL DEFAULT 0.0,
+`fob` decimal(21,9) NOT NULL DEFAULT 0.0,
+`cif` decimal(21,9) NOT NULL DEFAULT 0.0,
+`piece_rate` decimal(21,9) NOT NULL DEFAULT 0.0,
+`default_currency` varchar(140),
+`convert_currency` varchar(140),
+`total_grammage_weight` decimal(21,9) NOT NULL DEFAULT 0.0,
+`total_yarn_charges` decimal(21,9) NOT NULL DEFAULT 0.0,
+`total_fabric_charges` decimal(21,9) NOT NULL DEFAULT 0.0,
+`total_production_charges` decimal(21,9) NOT NULL DEFAULT 0.0,
+`total_accessories_charges` decimal(21,9) NOT NULL DEFAULT 0.0,
+`select_warehouse` varchar(140),
+`total_actual_cutting_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`total_used_fabric_wt` decimal(21,9) NOT NULL DEFAULT 0.0,
+`total_avg_actual_piece_wt` decimal(21,9) NOT NULL DEFAULT 0.0,
+`total_avg_rib_piece_wt` decimal(21,9) NOT NULL DEFAULT 0.0,
+`item` varchar(140),
+`excess_production_percentage` decimal(21,9) NOT NULL DEFAULT 0.0,
+`cutting_percentage` decimal(21,9) NOT NULL DEFAULT 0.0,
+`ordered_colours` text,
+`total_colours` int(11) NOT NULL DEFAULT 0,
+`ordered_size` text,
+`total_size` int(11) NOT NULL DEFAULT 0,
+`_user_tags` text,
+`_comments` text,
+`_assign` text,
+`_liked_by` text,
+index creation(creation),
+index modified(modified))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-02-22 04:46:35,022 WARNING database DDL Query made to DB:
+create table `tabTags Link` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`tags` varchar(140),
+parent varchar(140),
+parentfield varchar(140),
+parenttype varchar(140),
+index parent(parent))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-02-22 04:46:35,190 WARNING database DDL Query made to DB:
+create table `tabFabric Inward` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`naming_series` varchar(140),
+`process_type` varchar(140),
+`order_name` varchar(140),
+`supplier` varchar(140),
+`supplier_dc` varchar(140),
+`date` date,
+`required_date` date,
+`against_delivery_challan` varchar(140),
+`click_to_edit` tinyint(4) NOT NULL DEFAULT 0,
+`internal_remarks` text,
+`company` varchar(140),
+`change_warehouse` tinyint(4) NOT NULL DEFAULT 0,
+`work_in_warehouse` varchar(140),
+`finished_warehouse` varchar(140),
+`rejected_warehouse` varchar(140),
+`total_order_rolls` decimal(21,9) NOT NULL DEFAULT 0.0,
+`total_order_bags` decimal(21,9) NOT NULL DEFAULT 0.0,
+`total_rejected_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`total_remaining_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`total_order_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`total_material_rolls` decimal(21,9) NOT NULL DEFAULT 0.0,
+`total_material_bags` decimal(21,9) NOT NULL DEFAULT 0.0,
+`total_material_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`remarks` longtext,
+`material_consumed_reference` varchar(140),
+`stock_entry_reference` varchar(140),
+`rejected_entry_reference` varchar(140),
+`process_abbr` varchar(140),
+`supplier_address` text,
+`amended_from` varchar(140),
+`_user_tags` text,
+`_comments` text,
+`_assign` text,
+`_liked_by` text,
+index `against_delivery_challan`(`against_delivery_challan`),
+index `amended_from`(`amended_from`),
+index creation(creation),
+index modified(modified))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-02-22 04:46:35,273 WARNING database DDL Query made to DB:
+create table `tabOrder Material Required` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`process_type` varchar(140),
+`item_code` varchar(140),
+`qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`uom` varchar(140),
+`stock_warehouse` varchar(140),
+`stock_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`remarks` text,
+parent varchar(140),
+parentfield varchar(140),
+parenttype varchar(140),
+index parent(parent))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-02-22 04:46:35,348 WARNING database DDL Query made to DB:
+create table `tabGarment DC Ordered Items` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`item_code` varchar(140),
+`qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`uom` varchar(140),
+`colour` varchar(140),
+`size` varchar(140),
+`stock_warehouse` varchar(140),
+`available_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`target_warehouse` varchar(140),
+`remarks` text,
+parent varchar(140),
+parentfield varchar(140),
+parenttype varchar(140),
+index parent(parent))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-02-22 04:46:35,433 WARNING database DDL Query made to DB:
+create table `tabFabric DC Ordered Items` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`item_code` varchar(140),
+`qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`uom` varchar(140),
+`received_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`available_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`rolls` decimal(21,9) NOT NULL DEFAULT 0.0,
+`bags` decimal(21,9) NOT NULL DEFAULT 0.0,
+`dia` decimal(21,9) NOT NULL DEFAULT 0.0,
+`k_dia` decimal(21,9) NOT NULL DEFAULT 0.0,
+`f_dia` decimal(21,9) NOT NULL DEFAULT 0.0,
+`gg` decimal(21,9) NOT NULL DEFAULT 0.0,
+`ll` decimal(21,9) NOT NULL DEFAULT 0.0,
+`stock_warehouse` varchar(140),
+`target_warehouse` varchar(140),
+`remarks` text,
+parent varchar(140),
+parentfield varchar(140),
+parenttype varchar(140),
+index parent(parent))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-02-22 04:46:35,511 WARNING database DDL Query made to DB:
+create table `tabGarment DC Material Required` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`item_code` varchar(140),
+`stock_warehouse` varchar(140),
+`qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`uom` varchar(140),
+`stock_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`target_warehouse` varchar(140),
+`remarks` text,
+parent varchar(140),
+parentfield varchar(140),
+parenttype varchar(140),
+index parent(parent))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-02-22 04:46:35,586 WARNING database DDL Query made to DB:
+create table `tabQuality Check Item` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`item_code` varchar(140),
+`colour` varchar(140),
+`size` varchar(140),
+`review_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`rejected_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`uom` varchar(140),
+`remarks` text,
+parent varchar(140),
+parentfield varchar(140),
+parenttype varchar(140),
+index parent(parent))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-02-22 04:46:35,669 WARNING database DDL Query made to DB:
+create table `tabFabric DC Material Required` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`item_code` varchar(140),
+`qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`uom` varchar(140),
+`received_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`available_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`stock_warehouse` varchar(140),
+`target_warehouse` varchar(140),
+`rolls` decimal(21,9) NOT NULL DEFAULT 0.0,
+`bags` decimal(21,9) NOT NULL DEFAULT 0.0,
+`dia` decimal(21,9) NOT NULL DEFAULT 0.0,
+`k_dia` decimal(21,9) NOT NULL DEFAULT 0.0,
+`f_dia` decimal(21,9) NOT NULL DEFAULT 0.0,
+`gg` decimal(21,9) NOT NULL DEFAULT 0.0,
+`ll` decimal(21,9) NOT NULL DEFAULT 0.0,
+`remarks` text,
+parent varchar(140),
+parentfield varchar(140),
+parenttype varchar(140),
+index parent(parent))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-02-22 04:46:35,728 WARNING database DDL Query made to DB:
+create table `tabAdditional Instructions` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`instruction` varchar(140),
+`description` varchar(140),
+parent varchar(140),
+parentfield varchar(140),
+parenttype varchar(140),
+index parent(parent))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-02-22 04:46:35,815 WARNING database DDL Query made to DB:
+create table `tabOrder Fabric Required` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`fabric` varchar(140),
+`fabric_stock_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`fabric_uom` varchar(140),
+`fabric_lay_wt` decimal(21,9) NOT NULL DEFAULT 0.0,
+`no_of_lay` decimal(21,9) NOT NULL DEFAULT 0.0,
+`plan_piece_wt` decimal(21,9) NOT NULL DEFAULT 0.0,
+`plan_fabric_wt` decimal(21,9) NOT NULL DEFAULT 0.0,
+`plan_cutting_qty` decimal(21,0) NOT NULL DEFAULT 0.0,
+`actual_cutting_qty` decimal(21,0) NOT NULL DEFAULT 0.0,
+`used_fabric_wt` decimal(21,9) NOT NULL DEFAULT 0.0,
+`actual_piece_wt` decimal(21,9) NOT NULL DEFAULT 0.0,
+`cutting_waste` decimal(21,9) NOT NULL DEFAULT 0.0,
+`rib` varchar(140),
+`rib_stock_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`rib_uom` varchar(140),
+`used_rib_wt` decimal(21,9) NOT NULL DEFAULT 0.0,
+`avg_rib_piece_wt` decimal(21,9) NOT NULL DEFAULT 0.0,
+`remarks` text,
+parent varchar(140),
+parentfield varchar(140),
+parenttype varchar(140),
+index parent(parent))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-02-22 04:46:35,882 WARNING database DDL Query made to DB:
+create table `tabProcess Category` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`process_category` varchar(140) UNIQUE,
+`_user_tags` text,
+`_comments` text,
+`_assign` text,
+`_liked_by` text,
+index creation(creation),
+index modified(modified))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-02-22 04:46:35,975 WARNING database DDL Query made to DB:
+create table `tabOrder Name Manager` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`octopos_order_name` varchar(140) UNIQUE,
+`edit_order_name` tinyint(4) NOT NULL DEFAULT 0,
+`customer` varchar(140),
+`customer_purchase_order_no` varchar(140),
+`remarks` text,
+`_user_tags` text,
+`_comments` text,
+`_assign` text,
+`_liked_by` text,
+index creation(creation),
+index modified(modified))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-02-22 04:46:36,188 WARNING database DDL Query made to DB:
+create table `tabFabric Delivery Challan` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`amended_from` varchar(140),
+`naming_series` varchar(140),
+`process_type` varchar(140),
+`order_name` varchar(140),
+`supplier` varchar(140),
+`date` date,
+`required_date` date,
+`is_material_from_po` tinyint(4) NOT NULL DEFAULT 0,
+`against_inward` varchar(140),
+`transfered_from` varchar(140),
+`click_to_edit` tinyint(4) NOT NULL DEFAULT 0,
+`transport` varchar(140),
+`vehicle_no` varchar(140),
+`internal_remarks` text,
+`item_filter` tinyint(4) NOT NULL DEFAULT 1,
+`company` varchar(140),
+`change_warehouse` tinyint(4) NOT NULL DEFAULT 0,
+`work_in_warehouse` varchar(140),
+`finished_warehouse` varchar(140),
+`total_material_rolls` decimal(21,9) NOT NULL DEFAULT 0.0,
+`total_material_bags` decimal(21,9) NOT NULL DEFAULT 0.0,
+`total_material_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`total_order_rolls` decimal(21,9) NOT NULL DEFAULT 0.0,
+`total_order_bags` decimal(21,9) NOT NULL DEFAULT 0.0,
+`total_order_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`remarks` longtext,
+`material_transfer_reference` varchar(140),
+`process_abbr` varchar(140),
+`supplier_address` text,
+`progress` decimal(21,9) NOT NULL DEFAULT 0.0,
+`_user_tags` text,
+`_comments` text,
+`_assign` text,
+`_liked_by` text,
+index `amended_from`(`amended_from`),
+index `against_inward`(`against_inward`),
+index creation(creation),
+index modified(modified))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-02-22 04:46:42,067 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPurchase Order Item` ADD COLUMN `octopos_k_dia` decimal(21,9) NOT NULL DEFAULT 0.0
+2026-02-22 04:46:42,180 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPurchase Order Item` ADD COLUMN `octopos_f_dia` decimal(21,9) NOT NULL DEFAULT 0.0
+2026-02-22 04:46:42,306 WARNING database DDL Query made to DB:
+ALTER TABLE `tabItem` ADD COLUMN `octopos_order_name` varchar(140)
+2026-02-22 04:46:42,421 WARNING database DDL Query made to DB:
+ALTER TABLE `tabItem` ADD COLUMN `octopos_prefix` varchar(140)
+2026-02-22 04:46:42,549 WARNING database DDL Query made to DB:
+ALTER TABLE `tabItem` ADD COLUMN `octopos_order_no` varchar(140)
+2026-02-22 04:46:42,698 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPurchase Invoice` ADD COLUMN `octopos_order_name` varchar(140)
+2026-02-22 04:46:42,844 WARNING database DDL Query made to DB:
+ALTER TABLE `tabStock Entry` ADD COLUMN `octopos_order_name` varchar(140)
+2026-02-22 04:46:42,944 WARNING database DDL Query made to DB:
+ALTER TABLE `tabStock Entry` ADD COLUMN `octopos_order_no` varchar(140)
+2026-02-22 04:46:43,103 WARNING database DDL Query made to DB:
+ALTER TABLE `tabSales Invoice` ADD COLUMN `octopos_lr_no` text
+2026-02-22 04:46:43,227 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPurchase Order` ADD COLUMN `octopos_order_name` varchar(140)
+2026-02-22 04:46:43,338 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPurchase Receipt Item` ADD COLUMN `octopos_roll` decimal(21,9) NOT NULL DEFAULT 0.0
+2026-02-22 04:46:43,448 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPurchase Order Item` ADD COLUMN `octopos_gsm` decimal(21,9) NOT NULL DEFAULT 0.0
+2026-02-22 04:46:43,562 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPurchase Receipt` ADD COLUMN `octopos_order_name` varchar(140)
+2026-02-22 04:46:43,719 WARNING database DDL Query made to DB:
+ALTER TABLE `tabSales Invoice` ADD COLUMN `octopos_lr_date` date
+2026-02-22 04:46:43,841 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPurchase Receipt Item` ADD COLUMN `octopos_bags` decimal(21,9) NOT NULL DEFAULT 0.0
+2026-02-22 04:46:43,955 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPurchase Order Item` ADD COLUMN `octopos_dia` decimal(21,9) NOT NULL DEFAULT 0.0
+2026-02-22 04:46:44,063 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPurchase Order Item` ADD COLUMN `octopos_roll` decimal(21,9) NOT NULL DEFAULT 0.0
+2026-02-22 04:46:44,172 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPurchase Order Item` ADD COLUMN `octopos_bags` decimal(21,9) NOT NULL DEFAULT 0.0
+2026-02-22 04:46:44,298 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPurchase Order` ADD COLUMN `octopos_check_delivery_list` tinyint(4) NOT NULL DEFAULT 1
+2026-02-22 04:46:44,418 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPurchase Order` ADD COLUMN `octopos_item_filter` tinyint(4) NOT NULL DEFAULT 1
+2026-02-22 04:46:44,539 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPurchase Order` ADD COLUMN `octopos_total_bags` decimal(21,9) NOT NULL DEFAULT 0.0
+2026-02-22 04:46:44,657 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPurchase Order` ADD COLUMN `octopos_total_roll` decimal(21,9) NOT NULL DEFAULT 0.0
+2026-02-22 04:46:45,222 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPurchase Order` ADD COLUMN `octopos_total_delivery_qty` decimal(21,9) NOT NULL DEFAULT 0.0
+2026-02-22 04:46:45,355 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPurchase Order` ADD COLUMN `octopos_total_delivery_bags` decimal(21,9) NOT NULL DEFAULT 0.0
+2026-02-22 04:46:45,597 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPurchase Order` ADD COLUMN `octopos_total_delivery_roll` decimal(21,9) NOT NULL DEFAULT 0.0
+2026-02-22 04:48:24,617 WARNING database DDL Query made to DB:
+DROP TABLE IF EXISTS `tabMulti Purchase Order`
+2026-02-22 04:48:24,699 WARNING database DDL Query made to DB:
+DROP TABLE IF EXISTS `tabFabric DC Material Required`
+2026-02-22 04:48:24,781 WARNING database DDL Query made to DB:
+DROP TABLE IF EXISTS `tabGarment Inward Ordered Items`
+2026-02-22 04:48:24,862 WARNING database DDL Query made to DB:
+DROP TABLE IF EXISTS `tabCheck List`
+2026-02-22 04:48:24,941 WARNING database DDL Query made to DB:
+DROP TABLE IF EXISTS `tabGarment Inward Material Consumed`
+2026-02-22 04:48:24,997 WARNING database DDL Query made to DB:
+DROP TABLE IF EXISTS `tabAccessories Charges`
+2026-02-22 04:48:25,060 WARNING database DDL Query made to DB:
+DROP TABLE IF EXISTS `tabProcess Manager`
+2026-02-22 04:48:25,135 WARNING database DDL Query made to DB:
+DROP TABLE IF EXISTS `tabGarment Ordered Items`
+2026-02-22 04:48:25,210 WARNING database DDL Query made to DB:
+DROP TABLE IF EXISTS `tabYarn Charges`
+2026-02-22 04:48:25,263 WARNING database DDL Query made to DB:
+DROP TABLE IF EXISTS `tabdummy`
+2026-02-22 04:48:25,337 WARNING database DDL Query made to DB:
+DROP TABLE IF EXISTS `tabPurchase Order Delivery Address List`
+2026-02-22 04:48:25,404 WARNING database DDL Query made to DB:
+DROP TABLE IF EXISTS `tabOrder Manager Fabric Process`
+2026-02-22 04:48:25,476 WARNING database DDL Query made to DB:
+DROP TABLE IF EXISTS `tabGrammage`
+2026-02-22 04:48:25,537 WARNING database DDL Query made to DB:
+DROP TABLE IF EXISTS `tabFabric Planner`
+2026-02-22 04:48:25,616 WARNING database DDL Query made to DB:
+DROP TABLE IF EXISTS `tabOrder Manager`
+2026-02-22 04:48:25,673 WARNING database DDL Query made to DB:
+DROP TABLE IF EXISTS `tabQuality Check Item`
+2026-02-22 04:48:25,734 WARNING database DDL Query made to DB:
+DROP TABLE IF EXISTS `tabProduction Charges`
+2026-02-22 04:48:25,796 WARNING database DDL Query made to DB:
+DROP TABLE IF EXISTS `tabAgainst Purchase Orders`
+2026-02-22 04:48:25,888 WARNING database DDL Query made to DB:
+DROP TABLE IF EXISTS `tabGarment Inward`
+2026-02-22 04:48:25,949 WARNING database DDL Query made to DB:
+DROP TABLE IF EXISTS `tabOrder Material Required`
+2026-02-22 04:48:26,006 WARNING database DDL Query made to DB:
+DROP TABLE IF EXISTS `tabComponent Grammage`
+2026-02-22 04:48:26,076 WARNING database DDL Query made to DB:
+DROP TABLE IF EXISTS `tabGarment DC Material Required`
+2026-02-22 04:48:26,142 WARNING database DDL Query made to DB:
+DROP TABLE IF EXISTS `tabFabric Inward`
+2026-02-22 04:48:26,211 WARNING database DDL Query made to DB:
+DROP TABLE IF EXISTS `tabAdditional Instructions`
+2026-02-22 04:48:26,280 WARNING database DDL Query made to DB:
+DROP TABLE IF EXISTS `tabGarment DC Ordered Items`
+2026-02-22 04:48:26,362 WARNING database DDL Query made to DB:
+DROP TABLE IF EXISTS `tabFabric Delivery Challan`
+2026-02-22 04:48:26,428 WARNING database DDL Query made to DB:
+DROP TABLE IF EXISTS `tabTags Link`
+2026-02-22 04:48:26,490 WARNING database DDL Query made to DB:
+DROP TABLE IF EXISTS `tabOrder Fabric Required`
+2026-02-22 04:48:26,553 WARNING database DDL Query made to DB:
+DROP TABLE IF EXISTS `tabOrder Process Costing`
+2026-02-22 04:48:26,617 WARNING database DDL Query made to DB:
+DROP TABLE IF EXISTS `tabFabric DC Ordered Items`
+2026-02-22 04:48:26,673 WARNING database DDL Query made to DB:
+DROP TABLE IF EXISTS `tabFabric Inward Material Consumed`
+2026-02-22 04:48:26,740 WARNING database DDL Query made to DB:
+DROP TABLE IF EXISTS `tabOrder Name Manager`
+2026-02-22 04:48:26,805 WARNING database DDL Query made to DB:
+DROP TABLE IF EXISTS `tabFabric Inward Ordered Items`
+2026-02-22 04:48:26,899 WARNING database DDL Query made to DB:
+DROP TABLE IF EXISTS `tabGarment Delivery Challan`
+2026-02-22 04:48:26,962 WARNING database DDL Query made to DB:
+DROP TABLE IF EXISTS `tabProcess Category`
+2026-02-22 04:48:27,037 WARNING database DDL Query made to DB:
+DROP TABLE IF EXISTS `tabQuality Check`
+2026-02-22 04:49:16,355 WARNING database DDL Query made to DB:
+create table `tabPayment Entry Transactions Record` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`transaction_date` date,
+`transaction_mode` varchar(140),
+`amounts` varchar(140),
+parent varchar(140),
+parentfield varchar(140),
+parenttype varchar(140),
+index parent(parent))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-02-22 04:49:35,377 WARNING database DDL Query made to DB:
+create table `tabMerch Purchase Items` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`item` varchar(140),
+`qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`uom` varchar(140),
+`rate` decimal(21,9) NOT NULL DEFAULT 0.0,
+`amount` decimal(21,9) NOT NULL DEFAULT 0.0,
+parent varchar(140),
+parentfield varchar(140),
+parenttype varchar(140),
+index parent(parent))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-02-22 04:49:35,535 WARNING database DDL Query made to DB:
+create table `tabMerch Sales` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`amended_from` varchar(140),
+`supplier` varchar(140),
+`order_no` varchar(140) UNIQUE,
+`location` varchar(140),
+`date` datetime(6),
+`remarks` text,
+`_user_tags` text,
+`_comments` text,
+`_assign` text,
+`_liked_by` text,
+index `amended_from`(`amended_from`),
+index creation(creation),
+index modified(modified))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-02-22 04:49:35,608 WARNING database DDL Query made to DB:
+create table `tabMerch Sales Items` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`item` varchar(140),
+`qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`uom` varchar(140),
+`rate` decimal(21,9) NOT NULL DEFAULT 0.0,
+`amount` decimal(21,9) NOT NULL DEFAULT 0.0,
+parent varchar(140),
+parentfield varchar(140),
+parenttype varchar(140),
+index parent(parent))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-02-22 04:49:35,704 WARNING database DDL Query made to DB:
+create table `tabMerch Purchase` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`amended_from` varchar(140),
+`supplier` varchar(140),
+`order_no` varchar(140) UNIQUE,
+`location` varchar(140),
+`date` datetime(6),
+`remarks` text,
+`_user_tags` text,
+`_comments` text,
+`_assign` text,
+`_liked_by` text,
+index `amended_from`(`amended_from`),
+index creation(creation),
+index modified(modified))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-02-22 04:53:36,471 WARNING database DDL Query made to DB:
+CREATE USER IF NOT EXISTS '_440651a3aec1c6dd'@'localhost' IDENTIFIED BY 'VnR3KKEogjvCogFr'
+2026-02-22 04:53:40,555 WARNING database DDL Query made to DB:
+DROP DATABASE IF EXISTS `_440651a3aec1c6dd`
+2026-02-22 04:53:40,557 WARNING database DDL Query made to DB:
+CREATE DATABASE `_440651a3aec1c6dd` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci
+2026-02-22 04:54:22,479 WARNING database DDL Query made to DB:
+create table if not exists `__Auth` (
+				`doctype` VARCHAR(140) NOT NULL,
+				`name` VARCHAR(255) NOT NULL,
+				`fieldname` VARCHAR(140) NOT NULL,
+				`password` TEXT NOT NULL,
+				`encrypted` TINYINT NOT NULL DEFAULT 0,
+				PRIMARY KEY (`doctype`, `name`, `fieldname`)
+			) ENGINE=InnoDB ROW_FORMAT=DYNAMIC CHARACTER SET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+2026-02-22 04:54:22,484 WARNING database DDL Query made to DB:
+create table if not exists __UserSettings (
+			`user` VARCHAR(180) NOT NULL,
+			`doctype` VARCHAR(180) NOT NULL,
+			`data` TEXT,
+			UNIQUE(user, doctype)
+			) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+2026-02-22 04:54:58,414 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPatch Log` MODIFY `skipped` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:54:58,691 WARNING database DDL Query made to DB:
+ALTER TABLE `tabInstalled Application` ADD COLUMN `has_setup_wizard` tinyint(4) NOT NULL DEFAULT 0, ADD COLUMN `is_setup_complete` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:54:58,902 WARNING database DDL Query made to DB:
+CREATE TABLE `tabOAuth Bearer Token temp_table` LIKE `tabOAuth Bearer Token`
+2026-02-22 04:54:58,913 WARNING database DDL Query made to DB:
+RENAME TABLE `tabOAuth Bearer Token` TO `tabOAuth Bearer Token backup_table`, `tabOAuth Bearer Token temp_table` TO `tabOAuth Bearer Token`
+2026-02-22 04:54:58,919 WARNING database DDL Query made to DB:
+DROP TABLE `tabOAuth Bearer Token backup_table`
+2026-02-22 04:54:58,936 WARNING database DDL Query made to DB:
+truncate `tabDesktop Icon`
+2026-02-22 04:55:00,152 WARNING database DDL Query made to DB:
+ALTER TABLE `tabEmail Account` ADD COLUMN `company` varchar(140)
+2026-02-22 04:55:00,181 WARNING database DDL Query made to DB:
+ALTER TABLE `tabEmail Account` MODIFY `enable_outgoing` tinyint(4) NOT NULL DEFAULT 0, MODIFY `enable_auto_reply` tinyint(4) NOT NULL DEFAULT 0, MODIFY `ascii_encode_password` tinyint(4) NOT NULL DEFAULT 0, MODIFY `use_tls` tinyint(4) NOT NULL DEFAULT 0, MODIFY `use_ssl_for_outgoing` tinyint(4) NOT NULL DEFAULT 0, MODIFY `default_outgoing` tinyint(4) NOT NULL DEFAULT 0, MODIFY `append_emails_to_sent_folder` tinyint(4) NOT NULL DEFAULT 0, MODIFY `awaiting_password` tinyint(4) NOT NULL DEFAULT 0, MODIFY `always_use_account_email_id_as_sender` tinyint(4) NOT NULL DEFAULT 0, MODIFY `login_id_is_different` tinyint(4) NOT NULL DEFAULT 0, MODIFY `always_use_account_name_as_sender_name` tinyint(4) NOT NULL DEFAULT 0, MODIFY `create_contact` tinyint(4) NOT NULL DEFAULT 1, MODIFY `send_unsubscribe_message` tinyint(4) NOT NULL DEFAULT 1, MODIFY `enable_incoming` tinyint(4) NOT NULL DEFAULT 0, MODIFY `enable_automatic_linking` tinyint(4) NOT NULL DEFAULT 0, MODIFY `track_email_status` tinyint(4) NOT NULL DEFAULT 1, MODIFY `default_incoming` tinyint(4) NOT NULL DEFAULT 0, MODIFY `notify_if_unreplied` tinyint(4) NOT NULL DEFAULT 0, MODIFY `no_smtp_authentication` tinyint(4) NOT NULL DEFAULT 0, MODIFY `use_imap` tinyint(4) NOT NULL DEFAULT 0, MODIFY `add_signature` tinyint(4) NOT NULL DEFAULT 0, MODIFY `use_ssl` tinyint(4) NOT NULL DEFAULT 0, MODIFY `use_starttls` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:00,245 WARNING database DDL Query made to DB:
+ALTER TABLE `tabCommunication` ADD COLUMN `company` varchar(140)
+2026-02-22 04:55:00,271 WARNING database DDL Query made to DB:
+ALTER TABLE `tabCommunication` MODIFY `read_by_recipient` tinyint(4) NOT NULL DEFAULT 0, MODIFY `read_receipt` tinyint(4) NOT NULL DEFAULT 0, MODIFY `unread_notification_sent` tinyint(4) NOT NULL DEFAULT 0, MODIFY `has_attachment` tinyint(4) NOT NULL DEFAULT 0, MODIFY `seen` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:00,627 WARNING database DDL Query made to DB:
+ALTER TABLE `tabDocField` ADD COLUMN `mask` tinyint(4) NOT NULL DEFAULT 0, ADD COLUMN `button_color` varchar(140), ADD COLUMN `show_on_timeline` tinyint(4) NOT NULL DEFAULT 0, ADD COLUMN `sticky` tinyint(4) NOT NULL DEFAULT 0, ADD COLUMN `make_attachment_public` tinyint(4) NOT NULL DEFAULT 0, ADD COLUMN `alignment` varchar(140), ADD COLUMN `placeholder` varchar(140), ADD COLUMN `show_description_on_click` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:00,926 WARNING database DDL Query made to DB:
+ALTER TABLE `tabDocField` MODIFY `in_global_search` tinyint(4) NOT NULL DEFAULT 0, MODIFY `print_hide` tinyint(4) NOT NULL DEFAULT 0, MODIFY `read_only` tinyint(4) NOT NULL DEFAULT 0, MODIFY `sort_options` tinyint(4) NOT NULL DEFAULT 0, MODIFY `print_hide_if_no_value` tinyint(4) NOT NULL DEFAULT 0, MODIFY `allow_on_submit` tinyint(4) NOT NULL DEFAULT 0, MODIFY `show_dashboard` tinyint(4) NOT NULL DEFAULT 0, MODIFY `print_width` varchar(64), MODIFY `report_hide` tinyint(4) NOT NULL DEFAULT 0, MODIFY `ignore_user_permissions` tinyint(4) NOT NULL DEFAULT 0, MODIFY `width` varchar(64), MODIFY `allow_bulk_edit` tinyint(4) NOT NULL DEFAULT 0, MODIFY `max_height` varchar(64), MODIFY `collapsible` tinyint(4) NOT NULL DEFAULT 0, MODIFY `non_negative` tinyint(4) NOT NULL DEFAULT 0, MODIFY `hide_days` tinyint(4) NOT NULL DEFAULT 0, MODIFY `fetch_if_empty` tinyint(4) NOT NULL DEFAULT 0, MODIFY `hide_border` tinyint(4) NOT NULL DEFAULT 0, MODIFY `hide_seconds` tinyint(4) NOT NULL DEFAULT 0, MODIFY `ignore_xss_filter` tinyint(4) NOT NULL DEFAULT 0, MODIFY `in_list_view` tinyint(4) NOT NULL DEFAULT 0, MODIFY `reqd` tinyint(4) NOT NULL DEFAULT 0, MODIFY `unique` tinyint(4) NOT NULL DEFAULT 0, MODIFY `hidden` tinyint(4) NOT NULL DEFAULT 0, MODIFY `in_standard_filter` tinyint(4) NOT NULL DEFAULT 0, MODIFY `is_virtual` tinyint(4) NOT NULL DEFAULT 0, MODIFY `no_copy` tinyint(4) NOT NULL DEFAULT 0, MODIFY `label` varchar(255), MODIFY `in_preview` tinyint(4) NOT NULL DEFAULT 0, MODIFY `search_index` tinyint(4) NOT NULL DEFAULT 0, MODIFY `set_only_once` tinyint(4) NOT NULL DEFAULT 0, MODIFY `bold` tinyint(4) NOT NULL DEFAULT 0, MODIFY `not_nullable` tinyint(4) NOT NULL DEFAULT 0, MODIFY `remember_last_selected_value` tinyint(4) NOT NULL DEFAULT 0, MODIFY `allow_in_quick_entry` tinyint(4) NOT NULL DEFAULT 0, MODIFY `in_filter` tinyint(4) NOT NULL DEFAULT 0, MODIFY `translatable` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:01,163 WARNING database DDL Query made to DB:
+ALTER TABLE `tabDocPerm` ADD COLUMN `mask` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:01,213 WARNING database DDL Query made to DB:
+ALTER TABLE `tabDocPerm` MODIFY `report` tinyint(4) NOT NULL DEFAULT 1, MODIFY `cancel` tinyint(4) NOT NULL DEFAULT 0, MODIFY `create` tinyint(4) NOT NULL DEFAULT 1, MODIFY `if_owner` tinyint(4) NOT NULL DEFAULT 0, MODIFY `select` tinyint(4) NOT NULL DEFAULT 0, MODIFY `print` tinyint(4) NOT NULL DEFAULT 1, MODIFY `export` tinyint(4) NOT NULL DEFAULT 1, MODIFY `amend` tinyint(4) NOT NULL DEFAULT 0, MODIFY `delete` tinyint(4) NOT NULL DEFAULT 1, MODIFY `read` tinyint(4) NOT NULL DEFAULT 1, MODIFY `email` tinyint(4) NOT NULL DEFAULT 1, MODIFY `import` tinyint(4) NOT NULL DEFAULT 0, MODIFY `submit` tinyint(4) NOT NULL DEFAULT 0, MODIFY `write` tinyint(4) NOT NULL DEFAULT 1, MODIFY `share` tinyint(4) NOT NULL DEFAULT 1
+2026-02-22 04:55:01,382 WARNING database DDL Query made to DB:
+ALTER TABLE `tabDocType Action` MODIFY `hidden` tinyint(4) NOT NULL DEFAULT 0, MODIFY `custom` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:01,554 WARNING database DDL Query made to DB:
+ALTER TABLE `tabDocType Link` MODIFY `hidden` tinyint(4) NOT NULL DEFAULT 0, MODIFY `is_child_table` tinyint(4) NOT NULL DEFAULT 0, MODIFY `custom` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:01,720 WARNING database DDL Query made to DB:
+ALTER TABLE `tabDocType State` MODIFY `custom` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:01,906 WARNING database DDL Query made to DB:
+ALTER TABLE `tabRole` MODIFY `disabled` tinyint(4) NOT NULL DEFAULT 0, MODIFY `is_custom` tinyint(4) NOT NULL DEFAULT 0, MODIFY `desk_access` tinyint(4) NOT NULL DEFAULT 1, MODIFY `two_factor_auth` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:02,332 WARNING database DDL Query made to DB:
+ALTER TABLE `tabDocType` ADD COLUMN `protect_attached_files` tinyint(4) NOT NULL DEFAULT 0, ADD COLUMN `grid_page_length` int(11) NOT NULL DEFAULT 50, ADD COLUMN `rows_threshold_for_grid_search` int(11) NOT NULL DEFAULT 20, ADD COLUMN `recipient_account_field` varchar(140), ADD COLUMN `row_format` varchar(140) DEFAULT 'Dynamic'
+2026-02-22 04:55:02,387 WARNING database DDL Query made to DB:
+ALTER TABLE `tabDocType` MODIFY `read_only` tinyint(4) NOT NULL DEFAULT 0, MODIFY `quick_entry` tinyint(4) NOT NULL DEFAULT 0, MODIFY `sort_field` varchar(140) DEFAULT 'creation', MODIFY `allow_rename` tinyint(4) NOT NULL DEFAULT 1, MODIFY `in_create` tinyint(4) NOT NULL DEFAULT 0, MODIFY `track_changes` tinyint(4) NOT NULL DEFAULT 0, MODIFY `has_web_view` tinyint(4) NOT NULL DEFAULT 0, MODIFY `hide_toolbar` tinyint(4) NOT NULL DEFAULT 0, MODIFY `force_re_route_to_default_view` tinyint(4) NOT NULL DEFAULT 0, MODIFY `track_seen` tinyint(4) NOT NULL DEFAULT 0, MODIFY `allow_guest_to_view` tinyint(4) NOT NULL DEFAULT 0, MODIFY `allow_copy` tinyint(4) NOT NULL DEFAULT 0, MODIFY `track_views` tinyint(4) NOT NULL DEFAULT 0, MODIFY `index_web_pages_for_search` tinyint(4) NOT NULL DEFAULT 1, MODIFY `allow_import` tinyint(4) NOT NULL DEFAULT 0, MODIFY `custom` tinyint(4) NOT NULL DEFAULT 0, MODIFY `allow_events_in_timeline` tinyint(4) NOT NULL DEFAULT 0, MODIFY `issingle` tinyint(4) NOT NULL DEFAULT 0, MODIFY `beta` tinyint(4) NOT NULL DEFAULT 0, MODIFY `allow_auto_repeat` tinyint(4) NOT NULL DEFAULT 0, MODIFY `istable` tinyint(4) NOT NULL DEFAULT 0, MODIFY `show_preview_popup` tinyint(4) NOT NULL DEFAULT 0, MODIFY `is_virtual` tinyint(4) NOT NULL DEFAULT 0, MODIFY `make_attachments_public` tinyint(4) NOT NULL DEFAULT 0, MODIFY `is_submittable` tinyint(4) NOT NULL DEFAULT 0, MODIFY `show_name_in_global_search` tinyint(4) NOT NULL DEFAULT 0, MODIFY `queue_in_background` tinyint(4) NOT NULL DEFAULT 0, MODIFY `show_title_field_in_link` tinyint(4) NOT NULL DEFAULT 0, MODIFY `is_tree` tinyint(4) NOT NULL DEFAULT 0, MODIFY `naming_rule` varchar(64), MODIFY `translated_doctype` tinyint(4) NOT NULL DEFAULT 0, MODIFY `is_calendar_and_gantt` tinyint(4) NOT NULL DEFAULT 0, MODIFY `email_append_to` tinyint(4) NOT NULL DEFAULT 0, MODIFY `editable_grid` tinyint(4) NOT NULL DEFAULT 1
+2026-02-22 04:55:02,729 WARNING database DDL Query made to DB:
+ALTER TABLE `tabUser` ADD COLUMN `code_editor_type` varchar(140) DEFAULT 'vscode', ADD COLUMN `search_bar` tinyint(4) NOT NULL DEFAULT 1, ADD COLUMN `notifications` tinyint(4) NOT NULL DEFAULT 1, ADD COLUMN `list_sidebar` tinyint(4) NOT NULL DEFAULT 1, ADD COLUMN `bulk_actions` tinyint(4) NOT NULL DEFAULT 1, ADD COLUMN `view_switcher` tinyint(4) NOT NULL DEFAULT 1, ADD COLUMN `form_sidebar` tinyint(4) NOT NULL DEFAULT 1, ADD COLUMN `form_navigation_buttons` tinyint(4) NOT NULL DEFAULT 0, ADD COLUMN `timeline` tinyint(4) NOT NULL DEFAULT 1, ADD COLUMN `dashboard` tinyint(4) NOT NULL DEFAULT 1, ADD COLUMN `show_absolute_datetime_in_timeline` tinyint(4) NOT NULL DEFAULT 0, ADD COLUMN `default_app` varchar(140)
+2026-02-22 04:55:02,763 WARNING database DDL Query made to DB:
+ALTER TABLE `tabUser` MODIFY `send_welcome_email` tinyint(4) NOT NULL DEFAULT 1, MODIFY `enabled` tinyint(4) NOT NULL DEFAULT 1, MODIFY `mute_sounds` tinyint(4) NOT NULL DEFAULT 0, MODIFY `send_me_a_copy` tinyint(4) NOT NULL DEFAULT 0, MODIFY `follow_shared_documents` tinyint(4) NOT NULL DEFAULT 0, MODIFY `follow_commented_documents` tinyint(4) NOT NULL DEFAULT 0, MODIFY `unsubscribed` tinyint(4) NOT NULL DEFAULT 0, MODIFY `document_follow_notify` tinyint(4) NOT NULL DEFAULT 0, MODIFY `allowed_in_mentions` tinyint(4) NOT NULL DEFAULT 1, MODIFY `email_signature` longtext, MODIFY `follow_liked_documents` tinyint(4) NOT NULL DEFAULT 0, MODIFY `bypass_restrict_ip_check_if_2fa_enabled` tinyint(4) NOT NULL DEFAULT 0, MODIFY `logout_all_sessions` tinyint(4) NOT NULL DEFAULT 1, MODIFY `thread_notify` tinyint(4) NOT NULL DEFAULT 1, MODIFY `follow_assigned_documents` tinyint(4) NOT NULL DEFAULT 0, MODIFY `follow_created_documents` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:02,779 WARNING database DDL Query made to DB:
+ALTER TABLE `tabUser` ADD INDEX `last_active_index`(`last_active`)
+2026-02-22 04:55:02,950 WARNING database DDL Query made to DB:
+ALTER TABLE `tabDocShare` MODIFY `notify_by_email` tinyint(4) NOT NULL DEFAULT 1, MODIFY `share` tinyint(4) NOT NULL DEFAULT 0, MODIFY `submit` tinyint(4) NOT NULL DEFAULT 0, MODIFY `read` tinyint(4) NOT NULL DEFAULT 0, MODIFY `everyone` tinyint(4) NOT NULL DEFAULT 0, MODIFY `write` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:03,098 WARNING database DDL Query made to DB:
+ALTER TABLE `tabCustom DocPerm` ADD COLUMN `mask` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:03,119 WARNING database DDL Query made to DB:
+ALTER TABLE `tabCustom DocPerm` MODIFY `export` tinyint(4) NOT NULL DEFAULT 1, MODIFY `amend` tinyint(4) NOT NULL DEFAULT 0, MODIFY `print` tinyint(4) NOT NULL DEFAULT 0, MODIFY `delete` tinyint(4) NOT NULL DEFAULT 0, MODIFY `read` tinyint(4) NOT NULL DEFAULT 1, MODIFY `if_owner` tinyint(4) NOT NULL DEFAULT 0, MODIFY `import` tinyint(4) NOT NULL DEFAULT 0, MODIFY `email` tinyint(4) NOT NULL DEFAULT 0, MODIFY `submit` tinyint(4) NOT NULL DEFAULT 0, MODIFY `write` tinyint(4) NOT NULL DEFAULT 0, MODIFY `share` tinyint(4) NOT NULL DEFAULT 0, MODIFY `report` tinyint(4) NOT NULL DEFAULT 0, MODIFY `cancel` tinyint(4) NOT NULL DEFAULT 0, MODIFY `create` tinyint(4) NOT NULL DEFAULT 0, MODIFY `select` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:03,194 WARNING database DDL Query made to DB:
+create table `tabPermission Type` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`perm_type` varchar(140),
+`doc_type` varchar(140),
+`_user_tags` text,
+`_comments` text,
+`_assign` text,
+`_liked_by` text,
+index creation(creation))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-02-22 04:55:03,413 WARNING database DDL Query made to DB:
+ALTER TABLE `tabCustom Field` ADD COLUMN `placeholder` varchar(140), ADD COLUMN `button_color` varchar(140), ADD COLUMN `alignment` varchar(140)
+2026-02-22 04:55:03,440 WARNING database DDL Query made to DB:
+ALTER TABLE `tabCustom Field` MODIFY `unique` tinyint(4) NOT NULL DEFAULT 0, MODIFY `in_global_search` tinyint(4) NOT NULL DEFAULT 0, MODIFY `is_virtual` tinyint(4) NOT NULL DEFAULT 0, MODIFY `in_preview` tinyint(4) NOT NULL DEFAULT 0, MODIFY `sort_options` tinyint(4) NOT NULL DEFAULT 0, MODIFY `read_only` tinyint(4) NOT NULL DEFAULT 0, MODIFY `bold` tinyint(4) NOT NULL DEFAULT 0, MODIFY `label` varchar(255), MODIFY `ignore_user_permissions` tinyint(4) NOT NULL DEFAULT 0, MODIFY `report_hide` tinyint(4) NOT NULL DEFAULT 0, MODIFY `fetch_if_empty` tinyint(4) NOT NULL DEFAULT 0, MODIFY `hidden` tinyint(4) NOT NULL DEFAULT 0, MODIFY `search_index` tinyint(4) NOT NULL DEFAULT 0, MODIFY `collapsible` tinyint(4) NOT NULL DEFAULT 0, MODIFY `print_hide` tinyint(4) NOT NULL DEFAULT 0, MODIFY `allow_in_quick_entry` tinyint(4) NOT NULL DEFAULT 0, MODIFY `print_hide_if_no_value` tinyint(4) NOT NULL DEFAULT 0, MODIFY `ignore_xss_filter` tinyint(4) NOT NULL DEFAULT 0, MODIFY `translatable` tinyint(4) NOT NULL DEFAULT 0, MODIFY `hide_border` tinyint(4) NOT NULL DEFAULT 0, MODIFY `no_copy` tinyint(4) NOT NULL DEFAULT 0, MODIFY `show_dashboard` tinyint(4) NOT NULL DEFAULT 0, MODIFY `allow_on_submit` tinyint(4) NOT NULL DEFAULT 0, MODIFY `non_negative` tinyint(4) NOT NULL DEFAULT 0, MODIFY `in_list_view` tinyint(4) NOT NULL DEFAULT 0, MODIFY `hide_seconds` tinyint(4) NOT NULL DEFAULT 0, MODIFY `reqd` tinyint(4) NOT NULL DEFAULT 0, MODIFY `in_standard_filter` tinyint(4) NOT NULL DEFAULT 0, MODIFY `is_system_generated` tinyint(4) NOT NULL DEFAULT 0, MODIFY `hide_days` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:03,642 WARNING database DDL Query made to DB:
+ALTER TABLE `tabProperty Setter` MODIFY `is_system_generated` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:03,834 WARNING database DDL Query made to DB:
+ALTER TABLE `tabWeb Form` ADD COLUMN `hide_navbar` tinyint(4) NOT NULL DEFAULT 0, ADD COLUMN `hide_footer` tinyint(4) NOT NULL DEFAULT 0, ADD COLUMN `allowed_embedding_domains` text
+2026-02-22 04:55:03,856 WARNING database DDL Query made to DB:
+ALTER TABLE `tabWeb Form` MODIFY `show_sidebar` tinyint(4) NOT NULL DEFAULT 0, MODIFY `published` tinyint(4) NOT NULL DEFAULT 0, MODIFY `allow_incomplete` tinyint(4) NOT NULL DEFAULT 0, MODIFY `allow_edit` tinyint(4) NOT NULL DEFAULT 0, MODIFY `anonymous` tinyint(4) NOT NULL DEFAULT 0, MODIFY `show_list` tinyint(4) NOT NULL DEFAULT 0, MODIFY `allow_comments` tinyint(4) NOT NULL DEFAULT 0, MODIFY `allow_multiple` tinyint(4) NOT NULL DEFAULT 0, MODIFY `login_required` tinyint(4) NOT NULL DEFAULT 0, MODIFY `is_standard` tinyint(4) NOT NULL DEFAULT 0, MODIFY `show_attachments` tinyint(4) NOT NULL DEFAULT 0, MODIFY `allow_print` tinyint(4) NOT NULL DEFAULT 0, MODIFY `allow_delete` tinyint(4) NOT NULL DEFAULT 0, MODIFY `apply_document_permissions` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:03,977 WARNING database DDL Query made to DB:
+ALTER TABLE `tabWeb Template` MODIFY `standard` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:04,111 WARNING database DDL Query made to DB:
+ALTER TABLE `tabWeb Form Field` ADD COLUMN `placeholder` varchar(140)
+2026-02-22 04:55:04,132 WARNING database DDL Query made to DB:
+ALTER TABLE `tabWeb Form Field` MODIFY `read_only` tinyint(4) NOT NULL DEFAULT 0, MODIFY `show_in_filter` tinyint(4) NOT NULL DEFAULT 0, MODIFY `allow_read_on_all_link_options` tinyint(4) NOT NULL DEFAULT 0, MODIFY `hidden` tinyint(4) NOT NULL DEFAULT 0, MODIFY `reqd` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:04,256 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPortal Menu Item` MODIFY `enabled` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:04,421 WARNING database DDL Query made to DB:
+ALTER TABLE `tabNumber Card` ADD COLUMN `currency` varchar(140), ADD COLUMN `show_full_number` tinyint(4) NOT NULL DEFAULT 0, ADD COLUMN `background_color` varchar(140)
+2026-02-22 04:55:04,445 WARNING database DDL Query made to DB:
+ALTER TABLE `tabNumber Card` MODIFY `is_public` tinyint(4) NOT NULL DEFAULT 0, MODIFY `show_percentage_stats` tinyint(4) NOT NULL DEFAULT 1, MODIFY `is_standard` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:04,610 WARNING database DDL Query made to DB:
+ALTER TABLE `tabDashboard Chart` ADD COLUMN `show_values_over_chart` tinyint(4) NOT NULL DEFAULT 0, ADD COLUMN `currency` varchar(140)
+2026-02-22 04:55:04,635 WARNING database DDL Query made to DB:
+ALTER TABLE `tabDashboard Chart` MODIFY `timeseries` tinyint(4) NOT NULL DEFAULT 0, MODIFY `is_public` tinyint(4) NOT NULL DEFAULT 0, MODIFY `use_report_chart` tinyint(4) NOT NULL DEFAULT 0, MODIFY `is_standard` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:04,775 WARNING database DDL Query made to DB:
+ALTER TABLE `tabDashboard` MODIFY `is_standard` tinyint(4) NOT NULL DEFAULT 0, MODIFY `is_default` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:05,028 WARNING database DDL Query made to DB:
+ALTER TABLE `tabOnboarding Step` MODIFY `is_single` tinyint(4) NOT NULL DEFAULT 0, MODIFY `show_full_form` tinyint(4) NOT NULL DEFAULT 0, MODIFY `is_skipped` tinyint(4) NOT NULL DEFAULT 0, MODIFY `is_complete` tinyint(4) NOT NULL DEFAULT 0, MODIFY `show_form_tour` tinyint(4) NOT NULL DEFAULT 0, MODIFY `validate_action` tinyint(4) NOT NULL DEFAULT 1
+2026-02-22 04:55:05,247 WARNING database DDL Query made to DB:
+ALTER TABLE `tabModule Onboarding` MODIFY `is_complete` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:05,367 WARNING database DDL Query made to DB:
+ALTER TABLE `tabWorkspace Link` ADD COLUMN `report_ref_doctype` varchar(140)
+2026-02-22 04:55:05,402 WARNING database DDL Query made to DB:
+ALTER TABLE `tabWorkspace Link` MODIFY `onboard` tinyint(4) NOT NULL DEFAULT 0, MODIFY `is_query_report` tinyint(4) NOT NULL DEFAULT 0, MODIFY `hidden` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:05,612 WARNING database DDL Query made to DB:
+ALTER TABLE `tabWorkspace Shortcut` ADD COLUMN `report_ref_doctype` varchar(140)
+2026-02-22 04:55:06,027 WARNING database DDL Query made to DB:
+ALTER TABLE `tabWorkspace` ADD COLUMN `app` varchar(140), ADD COLUMN `type` varchar(140) DEFAULT 'Workspace', ADD COLUMN `link_type` varchar(140), ADD COLUMN `link_to` varchar(140), ADD COLUMN `external_link` varchar(140)
+2026-02-22 04:55:06,057 WARNING database DDL Query made to DB:
+ALTER TABLE `tabWorkspace` MODIFY `hide_custom` tinyint(4) NOT NULL DEFAULT 0, MODIFY `public` tinyint(4) NOT NULL DEFAULT 0, MODIFY `is_hidden` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:06,156 WARNING database DDL Query made to DB:
+create table `tabWorkspace Sidebar` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`title` varchar(140) UNIQUE,
+`header_icon` varchar(140),
+`for_user` varchar(140),
+`module` text,
+`standard` tinyint(4) NOT NULL DEFAULT 0,
+`app` varchar(140),
+`_user_tags` text,
+`_comments` text,
+`_assign` text,
+`_liked_by` text,
+index creation(creation))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-02-22 04:55:06,249 WARNING database DDL Query made to DB:
+create table `tabWorkspace Sidebar Item` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`label` varchar(140),
+`link_type` varchar(140) DEFAULT 'DocType',
+`icon` varchar(140),
+`type` varchar(140) DEFAULT 'Link',
+`link_to` varchar(140),
+`child` tinyint(4) NOT NULL DEFAULT 0,
+`navigate_to_tab` varchar(140),
+`url` varchar(140),
+`collapsible` tinyint(4) NOT NULL DEFAULT 1,
+`indent` tinyint(4) NOT NULL DEFAULT 0,
+`keep_closed` tinyint(4) NOT NULL DEFAULT 0,
+`show_arrow` tinyint(4) NOT NULL DEFAULT 0,
+`display_depends_on` longtext,
+`filters` longtext,
+`route_options` longtext,
+parent varchar(140),
+parentfield varchar(140),
+parenttype varchar(140),
+index parent(parent))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-02-22 04:55:06,379 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPage` MODIFY `system_page` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:06,521 WARNING database DDL Query made to DB:
+ALTER TABLE `tabReport` ADD COLUMN `add_translate_data` tinyint(4) NOT NULL DEFAULT 0, ADD COLUMN `timeout` int(11) NOT NULL DEFAULT 0
+2026-02-22 04:55:06,549 WARNING database DDL Query made to DB:
+ALTER TABLE `tabReport` MODIFY `prepared_report` tinyint(4) NOT NULL DEFAULT 0, MODIFY `add_total_row` tinyint(4) NOT NULL DEFAULT 0, MODIFY `disabled` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:06,663 WARNING database DDL Query made to DB:
+ALTER TABLE `tabDashboard Chart Source` MODIFY `timeseries` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:06,834 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPrint Format` ADD COLUMN `print_format_for` varchar(140) DEFAULT 'DocType', ADD COLUMN `report` varchar(140), ADD COLUMN `pdf_generator` varchar(140) DEFAULT 'wkhtmltopdf'
+2026-02-22 04:55:06,875 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPrint Format` MODIFY `print_format_builder_beta` tinyint(4) NOT NULL DEFAULT 0, MODIFY `print_format_builder` tinyint(4) NOT NULL DEFAULT 0, MODIFY `show_section_headings` tinyint(4) NOT NULL DEFAULT 0, MODIFY `custom_format` tinyint(4) NOT NULL DEFAULT 0, MODIFY `line_breaks` tinyint(4) NOT NULL DEFAULT 0, MODIFY `raw_printing` tinyint(4) NOT NULL DEFAULT 0, MODIFY `disabled` tinyint(4) NOT NULL DEFAULT 0, MODIFY `absolute_value` tinyint(4) NOT NULL DEFAULT 0, MODIFY `align_labels_right` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:07,045 WARNING database DDL Query made to DB:
+ALTER TABLE `tabWeb Page` MODIFY `published` tinyint(4) NOT NULL DEFAULT 1, MODIFY `full_width` tinyint(4) NOT NULL DEFAULT 1, MODIFY `insert_style` tinyint(4) NOT NULL DEFAULT 0, MODIFY `enable_comments` tinyint(4) NOT NULL DEFAULT 0, MODIFY `dynamic_template` tinyint(4) NOT NULL DEFAULT 0, MODIFY `show_sidebar` tinyint(4) NOT NULL DEFAULT 0, MODIFY `show_title` tinyint(4) NOT NULL DEFAULT 0, MODIFY `idx` int(11) NOT NULL DEFAULT 0, MODIFY `dynamic_route` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:07,185 WARNING database DDL Query made to DB:
+ALTER TABLE `tabWebsite Theme` MODIFY `custom` tinyint(4) NOT NULL DEFAULT 1, MODIFY `button_rounded_corners` tinyint(4) NOT NULL DEFAULT 1, MODIFY `button_shadows` tinyint(4) NOT NULL DEFAULT 0, MODIFY `button_gradients` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:07,347 WARNING database DDL Query made to DB:
+ALTER TABLE `tabNotification` ADD COLUMN `datetime_changed` varchar(140), ADD COLUMN `minutes_offset` int(11) NOT NULL DEFAULT 0, ADD COLUMN `datetime_last_run` datetime(6), ADD COLUMN `condition_type` varchar(140) DEFAULT 'Python', ADD COLUMN `filters` longtext, ADD COLUMN `attach_files` varchar(140), ADD COLUMN `from_attach_field` varchar(140)
+2026-02-22 04:55:07,369 WARNING database DDL Query made to DB:
+ALTER TABLE `tabNotification` MODIFY `send_system_notification` tinyint(4) NOT NULL DEFAULT 0, MODIFY `attach_print` tinyint(4) NOT NULL DEFAULT 0, MODIFY `send_to_all_assignees` tinyint(4) NOT NULL DEFAULT 0, MODIFY `is_standard` tinyint(4) NOT NULL DEFAULT 0, MODIFY `enabled` tinyint(4) NOT NULL DEFAULT 1
+2026-02-22 04:55:07,485 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPrint Style` MODIFY `standard` tinyint(4) NOT NULL DEFAULT 0, MODIFY `disabled` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:07,621 WARNING database DDL Query made to DB:
+ALTER TABLE `tabForm Tour` MODIFY `save_on_complete` tinyint(4) NOT NULL DEFAULT 0, MODIFY `ui_tour` tinyint(4) NOT NULL DEFAULT 0, MODIFY `first_document` tinyint(4) NOT NULL DEFAULT 0, MODIFY `track_steps` tinyint(4) NOT NULL DEFAULT 0, MODIFY `include_name_field` tinyint(4) NOT NULL DEFAULT 0, MODIFY `is_standard` tinyint(4) NOT NULL DEFAULT 0, MODIFY `new_document_form` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:07,742 WARNING database DDL Query made to DB:
+ALTER TABLE `tabClient Script` MODIFY `enabled` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:07,878 WARNING database DDL Query made to DB:
+ALTER TABLE `tabServer Script` MODIFY `allow_guest` tinyint(4) NOT NULL DEFAULT 0, MODIFY `enable_rate_limit` tinyint(4) NOT NULL DEFAULT 0, MODIFY `disabled` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:08,014 WARNING database DDL Query made to DB:
+ALTER TABLE `tabCustom DocPerm` ADD COLUMN `impersonate` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:08,082 WARNING database DDL Query made to DB:
+ALTER TABLE `tabDocPerm` ADD COLUMN `impersonate` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:08,173 WARNING database DDL Query made to DB:
+ALTER TABLE `tabDocShare` ADD COLUMN `impersonate` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:08,258 WARNING database DDL Query made to DB:
+ALTER TABLE `tabData Import Log` MODIFY `success` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:08,338 WARNING database DDL Query made to DB:
+create table `tabAPI Request Log` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`path` varchar(140),
+`method` varchar(140),
+`user` varchar(140),
+`_user_tags` text,
+`_comments` text,
+`_assign` text,
+`_liked_by` text,
+index creation(creation))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-02-22 04:55:09,168 WARNING database DDL Query made to DB:
+ALTER TABLE `tabComment` MODIFY `seen` tinyint(4) NOT NULL DEFAULT 0, MODIFY `published` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:10,014 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPackage Release` MODIFY `publish` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:10,237 WARNING database DDL Query made to DB:
+ALTER TABLE `tabUser Document Type` ADD COLUMN `email` tinyint(4) NOT NULL DEFAULT 1, ADD COLUMN `share` tinyint(4) NOT NULL DEFAULT 1, ADD COLUMN `print` tinyint(4) NOT NULL DEFAULT 1
+2026-02-22 04:55:10,255 WARNING database DDL Query made to DB:
+ALTER TABLE `tabUser Document Type` MODIFY `cancel` tinyint(4) NOT NULL DEFAULT 0, MODIFY `read` tinyint(4) NOT NULL DEFAULT 1, MODIFY `delete` tinyint(4) NOT NULL DEFAULT 0, MODIFY `submit` tinyint(4) NOT NULL DEFAULT 0, MODIFY `is_custom` tinyint(4) NOT NULL DEFAULT 0, MODIFY `create` tinyint(4) NOT NULL DEFAULT 0, MODIFY `amend` tinyint(4) NOT NULL DEFAULT 0, MODIFY `write` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:10,614 WARNING database DDL Query made to DB:
+create table `tabScheduler Event` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`scheduled_against` varchar(140),
+`method` varchar(140),
+`_user_tags` text,
+`_comments` text,
+`_assign` text,
+`_liked_by` text,
+index creation(creation))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-02-22 04:55:10,893 WARNING database DDL Query made to DB:
+ALTER TABLE `tabReport Filter` MODIFY `wildcard_filter` tinyint(4) NOT NULL DEFAULT 0, MODIFY `mandatory` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:11,092 WARNING database DDL Query made to DB:
+ALTER TABLE `tabNavbar Item` ADD COLUMN `condition` longtext
+2026-02-22 04:55:11,111 WARNING database DDL Query made to DB:
+ALTER TABLE `tabNavbar Item` MODIFY `is_standard` tinyint(4) NOT NULL DEFAULT 0, MODIFY `hidden` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:11,234 WARNING database DDL Query made to DB:
+ALTER TABLE `tabUser Permission` MODIFY `hide_descendants` tinyint(4) NOT NULL DEFAULT 0, MODIFY `is_default` tinyint(4) NOT NULL DEFAULT 0, MODIFY `apply_to_all_doctypes` tinyint(4) NOT NULL DEFAULT 1
+2026-02-22 04:55:11,748 WARNING database DDL Query made to DB:
+create table `tabPermission Log` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`changed_by` varchar(140),
+`status` varchar(140),
+`for_doctype` varchar(140),
+`for_document` varchar(140),
+`reference_type` varchar(140),
+`reference` varchar(140),
+`changes` text,
+`_user_tags` text,
+`_comments` text,
+`_assign` text,
+`_liked_by` text,
+index creation(creation),
+index modified(modified))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-02-22 04:55:12,520 WARNING database DDL Query made to DB:
+ALTER TABLE `tabDeleted Document` MODIFY `restored` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:12,687 WARNING database DDL Query made to DB:
+ALTER TABLE `tabFile` MODIFY `uploaded_to_google_drive` tinyint(4) NOT NULL DEFAULT 0, MODIFY `folder` varchar(255), MODIFY `is_private` tinyint(4) NOT NULL DEFAULT 0, MODIFY `is_attachments_folder` tinyint(4) NOT NULL DEFAULT 0, MODIFY `uploaded_to_dropbox` tinyint(4) NOT NULL DEFAULT 0, MODIFY `is_home_folder` tinyint(4) NOT NULL DEFAULT 0, MODIFY `is_folder` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:12,723 WARNING database DDL Query made to DB:
+ALTER TABLE `tabFile`
+				ADD INDEX IF NOT EXISTS `file_url_index`(file_url(100))
+2026-02-22 04:55:13,010 WARNING database DDL Query made to DB:
+ALTER TABLE `tabLanguage` ADD COLUMN `date_format` varchar(140), ADD COLUMN `time_format` varchar(140), ADD COLUMN `number_format` varchar(140), ADD COLUMN `first_day_of_the_week` varchar(140)
+2026-02-22 04:55:13,034 WARNING database DDL Query made to DB:
+ALTER TABLE `tabLanguage` MODIFY `enabled` tinyint(4) NOT NULL DEFAULT 1
+2026-02-22 04:55:13,225 WARNING database DDL Query made to DB:
+ALTER TABLE `tabCommunication`
+				ADD INDEX IF NOT EXISTS `comm_ref_type_date_idx`(reference_doctype, reference_name, communication_date, communication_type)
+2026-02-22 04:55:13,421 WARNING database DDL Query made to DB:
+ALTER TABLE `tabSMS Parameter` MODIFY `header` tinyint(4) NOT NULL DEFAULT 0, MODIFY `value` varchar(255)
+2026-02-22 04:55:13,621 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPrepared Report` ADD COLUMN `peak_memory_usage` int(11) NOT NULL DEFAULT 0
+2026-02-22 04:55:13,647 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPrepared Report` MODIFY `error_message` longtext
+2026-02-22 04:55:13,959 WARNING database DDL Query made to DB:
+ALTER TABLE `tabModule Def` MODIFY `custom` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:14,349 WARNING database DDL Query made to DB:
+create table `tabUser Invitation` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`email` varchar(140),
+`app_name` varchar(140),
+`redirect_to_path` varchar(140),
+`status` varchar(140) DEFAULT 'Pending',
+`invited_by` varchar(140),
+`key` varchar(140),
+`user` varchar(140),
+`email_sent_at` datetime(6),
+`accepted_at` datetime(6),
+`_user_tags` text,
+`_comments` text,
+`_assign` text,
+`_liked_by` text,
+index creation(creation))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-02-22 04:55:14,421 WARNING database DDL Query made to DB:
+create table `tabUser Role` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`role` varchar(140),
+parent varchar(140),
+parentfield varchar(140),
+parenttype varchar(140),
+index parent(parent))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-02-22 04:55:14,648 WARNING database DDL Query made to DB:
+ALTER TABLE `tabUser Type` MODIFY `is_standard` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:14,913 WARNING database DDL Query made to DB:
+ALTER TABLE `tabUser Email` MODIFY `awaiting_password` tinyint(4) NOT NULL DEFAULT 0, MODIFY `enable_outgoing` tinyint(4) NOT NULL DEFAULT 0, MODIFY `used_oauth` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:15,036 WARNING database DDL Query made to DB:
+ALTER TABLE `tabTranslation` MODIFY `contributed` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:15,184 WARNING database DDL Query made to DB:
+ALTER TABLE `tabScheduled Job Type` ADD COLUMN `scheduler_event` varchar(140)
+2026-02-22 04:55:15,209 WARNING database DDL Query made to DB:
+ALTER TABLE `tabScheduled Job Type` MODIFY `create_log` tinyint(4) NOT NULL DEFAULT 0, MODIFY `stopped` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:15,437 WARNING database DDL Query made to DB:
+ALTER TABLE `tabCommunication Link` ADD COLUMN `communication_date` datetime(6)
+2026-02-22 04:55:15,472 WARNING database DDL Query made to DB:
+ALTER TABLE `tabCommunication Link`
+				ADD INDEX IF NOT EXISTS `link_doctype_link_name_communication_date_parent_index`(link_doctype, link_name, communication_date, parent)
+2026-02-22 04:55:15,839 WARNING database DDL Query made to DB:
+ALTER TABLE `tabError Log` ADD COLUMN `metadata` longtext
+2026-02-22 04:55:15,850 WARNING database DDL Query made to DB:
+ALTER TABLE `tabError Log` MODIFY `seen` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:15,860 WARNING database DDL Query made to DB:
+ALTER TABLE `tabError Log` ADD INDEX `reference_name_index`(`reference_name`)
+2026-02-22 04:55:15,870 WARNING database DDL Query made to DB:
+ALTER TABLE `tabError Log` DROP INDEX `reference_doctype`
+2026-02-22 04:55:16,224 WARNING database DDL Query made to DB:
+ALTER TABLE `tabData Import` ADD COLUMN `use_csv_sniffer` tinyint(4) NOT NULL DEFAULT 0, ADD COLUMN `custom_delimiters` tinyint(4) NOT NULL DEFAULT 0, ADD COLUMN `delimiter_options` varchar(140) DEFAULT ',;\\t|'
+2026-02-22 04:55:16,245 WARNING database DDL Query made to DB:
+ALTER TABLE `tabData Import` MODIFY `show_failed_logs` tinyint(4) NOT NULL DEFAULT 0, MODIFY `submit_after_import` tinyint(4) NOT NULL DEFAULT 0, MODIFY `mute_emails` tinyint(4) NOT NULL DEFAULT 1
+2026-02-22 04:55:16,364 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPackage Import` MODIFY `force` tinyint(4) NOT NULL DEFAULT 0, MODIFY `activate` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:17,502 WARNING database DDL Query made to DB:
+create table `tabUTM Source` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`slug` varchar(140) UNIQUE,
+`description` text,
+`_user_tags` text,
+`_comments` text,
+`_assign` text,
+`_liked_by` text,
+index creation(creation),
+index modified(modified))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-02-22 04:55:17,836 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPersonal Data Deletion Step` MODIFY `partial` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:18,727 WARNING database DDL Query made to DB:
+ALTER TABLE `tabWeb Page View` ADD INDEX `path_index`(`path`)
+2026-02-22 04:55:18,846 WARNING database DDL Query made to DB:
+ALTER TABLE `tabWeb Template Field` MODIFY `reqd` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:19,004 WARNING database DDL Query made to DB:
+create table `tabUTM Campaign` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`slug` varchar(140) UNIQUE,
+`campaign_description` text,
+`_user_tags` text,
+`_comments` text,
+`_assign` text,
+`_liked_by` text,
+index creation(creation))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-02-22 04:55:19,232 WARNING database DDL Query made to DB:
+ALTER TABLE `tabWeb Page Block` MODIFY `hide_block` tinyint(4) NOT NULL DEFAULT 0, MODIFY `add_background_image` tinyint(4) NOT NULL DEFAULT 0, MODIFY `add_top_padding` tinyint(4) NOT NULL DEFAULT 1, MODIFY `add_shade` tinyint(4) NOT NULL DEFAULT 0, MODIFY `add_container` tinyint(4) NOT NULL DEFAULT 1, MODIFY `add_border_at_top` tinyint(4) NOT NULL DEFAULT 0, MODIFY `add_bottom_padding` tinyint(4) NOT NULL DEFAULT 1, MODIFY `add_border_at_bottom` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:19,348 WARNING database DDL Query made to DB:
+ALTER TABLE `tabHelp Category` MODIFY `published` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:19,472 WARNING database DDL Query made to DB:
+ALTER TABLE `tabTop Bar Item` MODIFY `right` tinyint(4) NOT NULL DEFAULT 1, MODIFY `open_in_new_tab` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:19,578 WARNING database DDL Query made to DB:
+ALTER TABLE `tabWebsite Route Redirect` ADD COLUMN `forward_query_parameters` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:20,042 WARNING database DDL Query made to DB:
+ALTER TABLE `tabHelp Article` MODIFY `published` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:20,109 WARNING database DDL Query made to DB:
+create table `tabUTM Medium` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`slug` varchar(140) UNIQUE,
+`description` text,
+`_user_tags` text,
+`_comments` text,
+`_assign` text,
+`_liked_by` text,
+index creation(creation),
+index modified(modified))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-02-22 04:55:20,312 WARNING database DDL Query made to DB:
+ALTER TABLE `tabWeb Form List Column` ADD COLUMN `options` text
+2026-02-22 04:55:20,575 WARNING database DDL Query made to DB:
+create table `tabWorkflow Transition Tasks` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`_user_tags` text,
+`_comments` text,
+`_assign` text,
+`_liked_by` text,
+index creation(creation))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-02-22 04:55:20,774 WARNING database DDL Query made to DB:
+ALTER TABLE `tabWorkflow` ADD COLUMN `enable_action_confirmation` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:20,791 WARNING database DDL Query made to DB:
+ALTER TABLE `tabWorkflow` MODIFY `is_active` tinyint(4) NOT NULL DEFAULT 0, MODIFY `send_email_alert` tinyint(4) NOT NULL DEFAULT 0, MODIFY `override_status` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:21,040 WARNING database DDL Query made to DB:
+create table `tabWorkflow Transition Task` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`task` varchar(140),
+`asynchronous` tinyint(4) NOT NULL DEFAULT 0,
+`enabled` tinyint(4) NOT NULL DEFAULT 1,
+`link` varchar(140),
+parent varchar(140),
+parentfield varchar(140),
+parenttype varchar(140),
+index parent(parent))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-02-22 04:55:21,159 WARNING database DDL Query made to DB:
+ALTER TABLE `tabWorkflow Document State` ADD COLUMN `evaluate_as_expression` tinyint(4) NOT NULL DEFAULT 0, ADD COLUMN `send_email` tinyint(4) NOT NULL DEFAULT 1
+2026-02-22 04:55:21,178 WARNING database DDL Query made to DB:
+ALTER TABLE `tabWorkflow Document State` MODIFY `is_optional_state` tinyint(4) NOT NULL DEFAULT 0, MODIFY `avoid_status_override` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:21,301 WARNING database DDL Query made to DB:
+ALTER TABLE `tabWorkflow Transition` ADD COLUMN `send_email_to_creator` tinyint(4) NOT NULL DEFAULT 0, ADD COLUMN `transition_tasks` varchar(140)
+2026-02-22 04:55:21,317 WARNING database DDL Query made to DB:
+ALTER TABLE `tabWorkflow Transition` MODIFY `allow_self_approval` tinyint(4) NOT NULL DEFAULT 1
+2026-02-22 04:55:21,531 WARNING database DDL Query made to DB:
+ALTER TABLE `tabEmail Account` ADD COLUMN `frappe_mail_site` varchar(140) DEFAULT 'https://frappemail.com', ADD COLUMN `backend_app_flow` tinyint(4) NOT NULL DEFAULT 0, ADD COLUMN `api_key` varchar(140), ADD COLUMN `api_secret` text, ADD COLUMN `last_received_at` datetime(6), ADD COLUMN `validate_ssl_certificate` tinyint(4) NOT NULL DEFAULT 1, ADD COLUMN `sent_folder_name` varchar(140), ADD COLUMN `add_x_original_from` tinyint(4) NOT NULL DEFAULT 1, ADD COLUMN `add_reply_to_header` tinyint(4) NOT NULL DEFAULT 1, ADD COLUMN `dsn_notify_type` varchar(140), ADD COLUMN `always_bcc` varchar(140)
+2026-02-22 04:55:21,546 WARNING database DDL Query made to DB:
+ALTER TABLE `tabEmail Account` ADD INDEX `domain_index`(`domain`)
+2026-02-22 04:55:21,558 WARNING database DDL Query made to DB:
+ALTER TABLE `tabEmail Account` DROP INDEX `email_id`
+2026-02-22 04:55:21,595 WARNING database DDL Query made to DB:
+alter table `tabEmail Account`
+					add unique `unique_email_account_type`(email_id, enable_incoming, enable_outgoing)
+2026-02-22 04:55:21,798 WARNING database DDL Query made to DB:
+ALTER TABLE `tabEmail Domain` ADD COLUMN `validate_ssl_certificate` tinyint(4) NOT NULL DEFAULT 1, ADD COLUMN `validate_ssl_certificate_for_outgoing` tinyint(4) NOT NULL DEFAULT 1, ADD COLUMN `sent_folder_name` varchar(140) DEFAULT 'Sent'
+2026-02-22 04:55:21,820 WARNING database DDL Query made to DB:
+ALTER TABLE `tabEmail Domain` MODIFY `use_tls` tinyint(4) NOT NULL DEFAULT 0, MODIFY `use_ssl` tinyint(4) NOT NULL DEFAULT 0, MODIFY `append_emails_to_sent_folder` tinyint(4) NOT NULL DEFAULT 0, MODIFY `use_ssl_for_outgoing` tinyint(4) NOT NULL DEFAULT 0, MODIFY `use_starttls` tinyint(4) NOT NULL DEFAULT 0, MODIFY `use_imap` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:21,930 WARNING database DDL Query made to DB:
+ALTER TABLE `tabEmail Unsubscribe` MODIFY `global_unsubscribe` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:21,993 WARNING database DDL Query made to DB:
+create table `tabReply To Address` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`_name` varchar(140),
+`email` varchar(140),
+parent varchar(140),
+parentfield varchar(140),
+parenttype varchar(140),
+index parent(parent))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-02-22 04:55:22,111 WARNING database DDL Query made to DB:
+ALTER TABLE `tabEmail Template` MODIFY `use_html` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:22,237 WARNING database DDL Query made to DB:
+ALTER TABLE `tabEmail Group Member` MODIFY `unsubscribed` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:22,443 WARNING database DDL Query made to DB:
+ALTER TABLE `tabEmail Rule` MODIFY `is_spam` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:22,669 WARNING database DDL Query made to DB:
+ALTER TABLE `tabEmail Queue` ADD COLUMN `unsubscribe_params` longtext, ADD COLUMN `raw_html` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:22,693 WARNING database DDL Query made to DB:
+ALTER TABLE `tabEmail Queue` MODIFY `add_unsubscribe_link` tinyint(4) NOT NULL DEFAULT 1
+2026-02-22 04:55:22,893 WARNING database DDL Query made to DB:
+ALTER TABLE `tabEmail Flag Queue` MODIFY `is_completed` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:23,129 WARNING database DDL Query made to DB:
+ALTER TABLE `tabAuto Email Report` MODIFY `send_if_data` tinyint(4) NOT NULL DEFAULT 1, MODIFY `use_first_day_of_period` tinyint(4) NOT NULL DEFAULT 0, MODIFY `enabled` tinyint(4) NOT NULL DEFAULT 1
+2026-02-22 04:55:23,251 WARNING database DDL Query made to DB:
+ALTER TABLE `tabEmail Group` MODIFY `add_query_parameters` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:23,697 WARNING database DDL Query made to DB:
+ALTER TABLE `tabCustomize Form Field` ADD COLUMN `mask` tinyint(4) NOT NULL DEFAULT 0, ADD COLUMN `button_color` varchar(140), ADD COLUMN `placeholder` varchar(140), ADD COLUMN `alignment` varchar(140)
+2026-02-22 04:55:23,722 WARNING database DDL Query made to DB:
+ALTER TABLE `tabCustomize Form Field` MODIFY `allow_on_submit` tinyint(4) NOT NULL DEFAULT 0, MODIFY `in_standard_filter` tinyint(4) NOT NULL DEFAULT 0, MODIFY `print_hide` tinyint(4) NOT NULL DEFAULT 0, MODIFY `sort_options` tinyint(4) NOT NULL DEFAULT 0, MODIFY `report_hide` tinyint(4) NOT NULL DEFAULT 0, MODIFY `in_global_search` tinyint(4) NOT NULL DEFAULT 0, MODIFY `print_hide_if_no_value` tinyint(4) NOT NULL DEFAULT 0, MODIFY `remember_last_selected_value` tinyint(4) NOT NULL DEFAULT 0, MODIFY `in_preview` tinyint(4) NOT NULL DEFAULT 0, MODIFY `fetch_if_empty` tinyint(4) NOT NULL DEFAULT 0, MODIFY `hide_border` tinyint(4) NOT NULL DEFAULT 0, MODIFY `bold` tinyint(4) NOT NULL DEFAULT 0, MODIFY `show_dashboard` tinyint(4) NOT NULL DEFAULT 0, MODIFY `is_system_generated` tinyint(4) NOT NULL DEFAULT 0, MODIFY `ignore_xss_filter` tinyint(4) NOT NULL DEFAULT 0, MODIFY `no_copy` tinyint(4) NOT NULL DEFAULT 0, MODIFY `label` varchar(255), MODIFY `allow_in_quick_entry` tinyint(4) NOT NULL DEFAULT 0, MODIFY `translatable` tinyint(4) NOT NULL DEFAULT 1, MODIFY `is_custom_field` tinyint(4) NOT NULL DEFAULT 0, MODIFY `hidden` tinyint(4) NOT NULL DEFAULT 0, MODIFY `read_only` tinyint(4) NOT NULL DEFAULT 0, MODIFY `non_negative` tinyint(4) NOT NULL DEFAULT 0, MODIFY `in_filter` tinyint(4) NOT NULL DEFAULT 0, MODIFY `collapsible` tinyint(4) NOT NULL DEFAULT 0, MODIFY `reqd` tinyint(4) NOT NULL DEFAULT 0, MODIFY `hide_seconds` tinyint(4) NOT NULL DEFAULT 0, MODIFY `allow_bulk_edit` tinyint(4) NOT NULL DEFAULT 0, MODIFY `unique` tinyint(4) NOT NULL DEFAULT 0, MODIFY `hide_days` tinyint(4) NOT NULL DEFAULT 0, MODIFY `is_virtual` tinyint(4) NOT NULL DEFAULT 0, MODIFY `ignore_user_permissions` tinyint(4) NOT NULL DEFAULT 0, MODIFY `in_list_view` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:23,969 WARNING database DDL Query made to DB:
+ALTER TABLE `tabCurrency` MODIFY `symbol_on_right` tinyint(4) NOT NULL DEFAULT 0, MODIFY `enabled` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:24,128 WARNING database DDL Query made to DB:
+ALTER TABLE `tabCountry` MODIFY `code` varchar(64)
+2026-02-22 04:55:24,397 WARNING database DDL Query made to DB:
+create table `tabSidebar Item Group` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`sidebar` varchar(140) UNIQUE,
+`app` varchar(140),
+`_user_tags` text,
+`_comments` text,
+`_assign` text,
+`_liked_by` text,
+index creation(creation))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-02-22 04:55:24,504 WARNING database DDL Query made to DB:
+ALTER TABLE `tabEvent Participants` ADD COLUMN `attending` varchar(140)
+2026-02-22 04:55:24,626 WARNING database DDL Query made to DB:
+ALTER TABLE `tabNotification Log` ADD COLUMN `email_header` varchar(140)
+2026-02-22 04:55:24,646 WARNING database DDL Query made to DB:
+ALTER TABLE `tabNotification Log` MODIFY `link` text, MODIFY `read` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:24,857 WARNING database DDL Query made to DB:
+ALTER TABLE `tabNote` MODIFY `expire_notification_on` datetime(6), MODIFY `notify_on_every_login` tinyint(4) NOT NULL DEFAULT 0, MODIFY `public` tinyint(4) NOT NULL DEFAULT 0, MODIFY `notify_on_login` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:24,974 WARNING database DDL Query made to DB:
+ALTER TABLE `tabKanban Board` MODIFY `private` tinyint(4) NOT NULL DEFAULT 0, MODIFY `show_labels` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:25,105 WARNING database DDL Query made to DB:
+ALTER TABLE `tabTag Link`
+				ADD INDEX IF NOT EXISTS `document_type_document_name_index`(document_type, document_name)
+2026-02-22 04:55:25,216 WARNING database DDL Query made to DB:
+ALTER TABLE `tabNotification Settings` MODIFY `enable_email_assignment` tinyint(4) NOT NULL DEFAULT 1, MODIFY `enable_email_notifications` tinyint(4) NOT NULL DEFAULT 1, MODIFY `enable_email_threads_on_assigned_document` tinyint(4) NOT NULL DEFAULT 1, MODIFY `enabled` tinyint(4) NOT NULL DEFAULT 1, MODIFY `seen` tinyint(4) NOT NULL DEFAULT 0, MODIFY `enable_email_share` tinyint(4) NOT NULL DEFAULT 1, MODIFY `enable_email_mention` tinyint(4) NOT NULL DEFAULT 1, MODIFY `enable_email_event_reminders` tinyint(4) NOT NULL DEFAULT 1
+2026-02-22 04:55:25,282 WARNING database DDL Query made to DB:
+create table `tabDesktop Layout` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`user` varchar(140) UNIQUE,
+`layout` longtext,
+`_user_tags` text,
+`_comments` text,
+`_assign` text,
+`_liked_by` text,
+index creation(creation))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-02-22 04:55:25,440 WARNING database DDL Query made to DB:
+create table `tabEvent Notifications` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`type` varchar(140) DEFAULT 'Notification',
+`before` int(11) NOT NULL DEFAULT 0,
+`interval` varchar(140),
+`time` time(6),
+parent varchar(140),
+parentfield varchar(140),
+parenttype varchar(140),
+index parent(parent))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-02-22 04:55:25,507 WARNING database DDL Query made to DB:
+create table `tabChangelog Feed` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`title` varchar(140),
+`app_name` varchar(140),
+`link` longtext,
+`posting_timestamp` datetime(6),
+`_user_tags` text,
+`_comments` text,
+`_assign` text,
+`_liked_by` text,
+index `posting_timestamp`(`posting_timestamp`),
+index creation(creation))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-02-22 04:55:25,788 WARNING database DDL Query made to DB:
+ALTER TABLE `tabList View Settings` ADD COLUMN `disable_automatic_recency_filters` tinyint(4) NOT NULL DEFAULT 0, ADD COLUMN `show_tags` tinyint(4) NOT NULL DEFAULT 0, ADD COLUMN `disable_scrolling` tinyint(4) NOT NULL DEFAULT 0, ADD COLUMN `allow_edit` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:25,808 WARNING database DDL Query made to DB:
+ALTER TABLE `tabList View Settings` MODIFY `disable_comment_count` tinyint(4) NOT NULL DEFAULT 0, MODIFY `disable_auto_refresh` tinyint(4) NOT NULL DEFAULT 0, MODIFY `disable_sidebar_stats` tinyint(4) NOT NULL DEFAULT 0, MODIFY `disable_count` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:26,051 WARNING database DDL Query made to DB:
+ALTER TABLE `tabEvent` ADD COLUMN `location` varchar(140), ADD COLUMN `attending` varchar(140), ADD COLUMN `reference_doctype` varchar(140), ADD COLUMN `reference_docname` varchar(140)
+2026-02-22 04:55:26,070 WARNING database DDL Query made to DB:
+ALTER TABLE `tabEvent` MODIFY `google_meet_link` text, MODIFY `all_day` tinyint(4) NOT NULL DEFAULT 0, MODIFY `sunday` tinyint(4) NOT NULL DEFAULT 0, MODIFY `thursday` tinyint(4) NOT NULL DEFAULT 0, MODIFY `monday` tinyint(4) NOT NULL DEFAULT 0, MODIFY `pulled_from_google_calendar` tinyint(4) NOT NULL DEFAULT 0, MODIFY `send_reminder` tinyint(4) NOT NULL DEFAULT 1, MODIFY `sync_with_google_calendar` tinyint(4) NOT NULL DEFAULT 0, MODIFY `friday` tinyint(4) NOT NULL DEFAULT 0, MODIFY `tuesday` tinyint(4) NOT NULL DEFAULT 0, MODIFY `google_calendar_event_id` varchar(320), MODIFY `add_video_conferencing` tinyint(4) NOT NULL DEFAULT 0, MODIFY `saturday` tinyint(4) NOT NULL DEFAULT 0, MODIFY `wednesday` tinyint(4) NOT NULL DEFAULT 0, MODIFY `repeat_this_event` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:26,222 WARNING database DDL Query made to DB:
+ALTER TABLE `tabForm Tour Step` MODIFY `modal_trigger` tinyint(4) NOT NULL DEFAULT 0, MODIFY `ui_tour` tinyint(4) NOT NULL DEFAULT 0, MODIFY `hide_buttons` tinyint(4) NOT NULL DEFAULT 0, MODIFY `is_table_field` tinyint(4) NOT NULL DEFAULT 0, MODIFY `popover_element` tinyint(4) NOT NULL DEFAULT 0, MODIFY `has_next_condition` tinyint(4) NOT NULL DEFAULT 0, MODIFY `next_on_click` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:26,434 WARNING database DDL Query made to DB:
+ALTER TABLE `tabConsole Log` MODIFY `committed` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:26,873 WARNING database DDL Query made to DB:
+ALTER TABLE `tabDesktop Icon` ADD COLUMN `icon_type` varchar(140), ADD COLUMN `link_type` varchar(140), ADD COLUMN `link_to` varchar(140), ADD COLUMN `parent_icon` varchar(140), ADD COLUMN `sidebar` varchar(140), ADD COLUMN `icon_image` text, ADD COLUMN `logo_url` varchar(140), ADD COLUMN `restrict_removal` tinyint(4) NOT NULL DEFAULT 0, ADD COLUMN `bg_color` varchar(140)
+2026-02-22 04:55:26,895 WARNING database DDL Query made to DB:
+ALTER TABLE `tabDesktop Icon` MODIFY `standard` tinyint(4) NOT NULL DEFAULT 0, MODIFY `idx` int(11) NOT NULL DEFAULT 0, MODIFY `hidden` tinyint(4) NOT NULL DEFAULT 0, ADD UNIQUE INDEX IF NOT EXISTS label (`label`)
+2026-02-22 04:55:27,271 WARNING database DDL Query made to DB:
+ALTER TABLE `tabCalendar View` MODIFY `all_day` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:27,526 WARNING database DDL Query made to DB:
+create table `tabSidebar Item Group Link` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`report` varchar(140),
+parent varchar(140),
+parentfield varchar(140),
+parenttype varchar(140),
+index parent(parent))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-02-22 04:55:27,646 WARNING database DDL Query made to DB:
+ALTER TABLE `tabCustom HTML Block` MODIFY `private` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:28,173 WARNING database DDL Query made to DB:
+ALTER TABLE `tabSlack Webhook URL` MODIFY `show_document_link` tinyint(4) NOT NULL DEFAULT 1
+2026-02-22 04:55:28,283 WARNING database DDL Query made to DB:
+ALTER TABLE `tabWebhook Request Log` ADD COLUMN `reference_doctype` varchar(140)
+2026-02-22 04:55:28,299 WARNING database DDL Query made to DB:
+ALTER TABLE `tabWebhook Request Log` MODIFY `url` text
+2026-02-22 04:55:28,311 WARNING database DDL Query made to DB:
+ALTER TABLE `tabWebhook Request Log` ADD INDEX `webhook_index`(`webhook`)
+2026-02-22 04:55:28,371 WARNING database DDL Query made to DB:
+create table `tabOAuth Client Role` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`role` varchar(140),
+parent varchar(140),
+parentfield varchar(140),
+parenttype varchar(140),
+index parent(parent))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-02-22 04:55:28,600 WARNING database DDL Query made to DB:
+ALTER TABLE `tabOAuth Client` ADD COLUMN `client_uri` varchar(140), ADD COLUMN `software_id` varchar(140), ADD COLUMN `tos_uri` varchar(140), ADD COLUMN `contacts` text, ADD COLUMN `logo_uri` varchar(140), ADD COLUMN `software_version` varchar(140), ADD COLUMN `policy_uri` varchar(140), ADD COLUMN `token_endpoint_auth_method` varchar(140) DEFAULT 'Client Secret Basic'
+2026-02-22 04:55:28,617 WARNING database DDL Query made to DB:
+ALTER TABLE `tabOAuth Client` MODIFY `skip_authorization` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:28,983 WARNING database DDL Query made to DB:
+ALTER TABLE `tabIntegration Request` ADD COLUMN `response_headers` longtext
+2026-02-22 04:55:29,001 WARNING database DDL Query made to DB:
+ALTER TABLE `tabIntegration Request` MODIFY `is_remote_request` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:29,304 WARNING database DDL Query made to DB:
+ALTER TABLE `tabSocial Login Key` ADD COLUMN `show_in_resource_metadata` tinyint(4) NOT NULL DEFAULT 1
+2026-02-22 04:55:29,320 WARNING database DDL Query made to DB:
+ALTER TABLE `tabSocial Login Key` MODIFY `enable_social_login` tinyint(4) NOT NULL DEFAULT 0, MODIFY `custom_base_url` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:29,465 WARNING database DDL Query made to DB:
+ALTER TABLE `tabWebhook` MODIFY `is_dynamic_url` tinyint(4) NOT NULL DEFAULT 0, MODIFY `enable_security` tinyint(4) NOT NULL DEFAULT 0, MODIFY `enabled` tinyint(4) NOT NULL DEFAULT 1
+2026-02-22 04:55:29,822 WARNING database DDL Query made to DB:
+ALTER TABLE `tabGoogle Contacts` MODIFY `enable` tinyint(4) NOT NULL DEFAULT 0, MODIFY `pull_from_google_contacts` tinyint(4) NOT NULL DEFAULT 0, MODIFY `push_to_google_contacts` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:30,715 WARNING database DDL Query made to DB:
+ALTER TABLE `tabOAuth Bearer Token` MODIFY `user` varchar(140) NOT NULL DEFAULT ''
+2026-02-22 04:55:30,732 WARNING database DDL Query made to DB:
+ALTER TABLE `tabOAuth Bearer Token` ADD INDEX `user_index`(`user`), ADD INDEX `expiration_time_index`(`expiration_time`)
+2026-02-22 04:55:30,856 WARNING database DDL Query made to DB:
+ALTER TABLE `tabGoogle Calendar` ADD COLUMN `sync_as_public` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:30,875 WARNING database DDL Query made to DB:
+ALTER TABLE `tabGoogle Calendar` MODIFY `push_to_google_calendar` tinyint(4) NOT NULL DEFAULT 1, MODIFY `pull_from_google_calendar` tinyint(4) NOT NULL DEFAULT 1, MODIFY `enable` tinyint(4) NOT NULL DEFAULT 1
+2026-02-22 04:55:31,237 WARNING database DDL Query made to DB:
+ALTER TABLE `tabLetter Head` MODIFY `is_default` tinyint(4) NOT NULL DEFAULT 0, MODIFY `disabled` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:31,467 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPrint Format Field Template` MODIFY `standard` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:31,664 WARNING database DDL Query made to DB:
+ALTER TABLE `tabContact` MODIFY `unsubscribed` tinyint(4) NOT NULL DEFAULT 0, MODIFY `is_primary_contact` tinyint(4) NOT NULL DEFAULT 0, MODIFY `sync_with_google_contacts` tinyint(4) NOT NULL DEFAULT 0, MODIFY `is_billing_contact` tinyint(4) NOT NULL DEFAULT 0, MODIFY `pulled_from_google_contacts` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:31,818 WARNING database DDL Query made to DB:
+ALTER TABLE `tabContact Phone` MODIFY `is_primary_phone` tinyint(4) NOT NULL DEFAULT 0, MODIFY `is_primary_mobile_no` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:32,046 WARNING database DDL Query made to DB:
+ALTER TABLE `tabAddress` MODIFY `disabled` tinyint(4) NOT NULL DEFAULT 0, MODIFY `is_your_company_address` tinyint(4) NOT NULL DEFAULT 0, MODIFY `is_primary_address` tinyint(4) NOT NULL DEFAULT 0, MODIFY `is_shipping_address` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:32,177 WARNING database DDL Query made to DB:
+ALTER TABLE `tabAddress Template` MODIFY `is_default` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:32,376 WARNING database DDL Query made to DB:
+ALTER TABLE `tabContact Email` MODIFY `is_primary` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:32,442 WARNING database DDL Query made to DB:
+create table `tabAuto Repeat User` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`user` varchar(140),
+parent varchar(140),
+parentfield varchar(140),
+parenttype varchar(140),
+index parent(parent))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-02-22 04:55:32,738 WARNING database DDL Query made to DB:
+ALTER TABLE `tabMilestone Tracker` MODIFY `disabled` tinyint(4) NOT NULL DEFAULT 0

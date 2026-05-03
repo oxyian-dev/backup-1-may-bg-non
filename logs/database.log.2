@@ -1,0 +1,1231 @@
+2026-02-22 04:55:33,046 WARNING database DDL Query made to DB:
+ALTER TABLE `tabAssignment Rule` MODIFY `disabled` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:33,163 WARNING database DDL Query made to DB:
+ALTER TABLE `tabReminder` MODIFY `notified` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:33,304 WARNING database DDL Query made to DB:
+ALTER TABLE `tabAuto Repeat` ADD COLUMN `generate_separate_documents_for_each_assignee` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:33,324 WARNING database DDL Query made to DB:
+ALTER TABLE `tabAuto Repeat` MODIFY `disabled` tinyint(4) NOT NULL DEFAULT 0, MODIFY `submit_on_creation` tinyint(4) NOT NULL DEFAULT 0, MODIFY `notify_by_email` tinyint(4) NOT NULL DEFAULT 0, MODIFY `repeat_on_last_day` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:33,729 WARNING database DDL Query made to DB:
+ALTER TABLE `tabDunning Letter Text` MODIFY `is_default_language` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:33,959 WARNING database DDL Query made to DB:
+ALTER TABLE `tabFiscal Year` MODIFY `is_short_year` tinyint(4) NOT NULL DEFAULT 0, MODIFY `disabled` tinyint(4) NOT NULL DEFAULT 0, MODIFY `auto_created` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:34,113 WARNING database DDL Query made to DB:
+ALTER TABLE `tabDunning Type` MODIFY `is_default` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:34,237 WARNING database DDL Query made to DB:
+ALTER TABLE `tabAccounting Dimension Filter` ADD COLUMN `fieldname` varchar(140)
+2026-02-22 04:55:34,255 WARNING database DDL Query made to DB:
+ALTER TABLE `tabAccounting Dimension Filter` MODIFY `apply_restriction_on_values` tinyint(4) NOT NULL DEFAULT 1, MODIFY `disabled` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:34,593 WARNING database DDL Query made to DB:
+create table `tabTax Withholding Entry` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`company` varchar(140),
+`party_type` varchar(140),
+`party` varchar(140),
+`tax_id` varchar(140),
+`tax_withholding_category` varchar(140),
+`tax_withholding_group` varchar(140),
+`taxable_amount` decimal(21,9) NOT NULL DEFAULT 0.0,
+`tax_rate` decimal(21,9) NOT NULL DEFAULT 0.0,
+`withholding_amount` decimal(21,9) NOT NULL DEFAULT 0.0,
+`taxable_doctype` varchar(140),
+`taxable_name` varchar(140),
+`taxable_date` date,
+`currency` varchar(140),
+`conversion_rate` decimal(21,9) NOT NULL DEFAULT 0.0,
+`under_withheld_reason` varchar(140),
+`lower_deduction_certificate` varchar(140),
+`withholding_doctype` varchar(140),
+`withholding_name` varchar(140),
+`withholding_date` date,
+`status` varchar(140),
+`created_by_migration` tinyint(4) NOT NULL DEFAULT 0,
+parent varchar(140),
+parentfield varchar(140),
+parenttype varchar(140),
+index parent(parent))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-02-22 04:55:34,742 WARNING database DDL Query made to DB:
+ALTER TABLE `tabCoupon Code` ADD COLUMN `from_external_ecomm_platform` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:35,334 WARNING database DDL Query made to DB:
+ALTER TABLE `tabGL Entry` ADD COLUMN `reporting_currency_exchange_rate` decimal(21,9) NOT NULL DEFAULT 0.0, ADD COLUMN `debit_in_reporting_currency` decimal(21,9) NOT NULL DEFAULT 0.0, ADD COLUMN `credit_in_reporting_currency` decimal(21,9) NOT NULL DEFAULT 0.0
+2026-02-22 04:55:39,979 WARNING database DDL Query made to DB:
+ALTER TABLE `tabGL Entry` MODIFY `to_rename` tinyint(4) NOT NULL DEFAULT 1, MODIFY `is_cancelled` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:40,224 WARNING database DDL Query made to DB:
+ALTER TABLE `tabGL Entry` ADD INDEX `cost_center_index`(`cost_center`)
+2026-02-22 04:55:40,510 WARNING database DDL Query made to DB:
+ALTER TABLE `tabGL Entry`
+				ADD INDEX IF NOT EXISTS `posting_date_company_index`(posting_date, company)
+2026-02-22 04:55:40,756 WARNING database DDL Query made to DB:
+ALTER TABLE `tabGL Entry`
+				ADD INDEX IF NOT EXISTS `party_type_party_index`(party_type, party)
+2026-02-22 04:55:41,231 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPOS Invoice` ADD COLUMN `company_contact_person` varchar(140), ADD COLUMN `utm_source` varchar(140), ADD COLUMN `utm_campaign` varchar(140), ADD COLUMN `utm_medium` varchar(140)
+2026-02-22 04:55:41,260 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPOS Invoice` MODIFY `update_billed_amount_in_delivery_note` tinyint(4) NOT NULL DEFAULT 1, MODIFY `is_pos` tinyint(4) NOT NULL DEFAULT 1, MODIFY `group_same_items` tinyint(4) NOT NULL DEFAULT 0, MODIFY `allocate_advances_automatically` tinyint(4) NOT NULL DEFAULT 0, MODIFY `redeem_loyalty_points` tinyint(4) NOT NULL DEFAULT 0, MODIFY `is_discounted` tinyint(4) NOT NULL DEFAULT 0, MODIFY `set_posting_time` tinyint(4) NOT NULL DEFAULT 0, MODIFY `update_stock` tinyint(4) NOT NULL DEFAULT 0, MODIFY `is_return` tinyint(4) NOT NULL DEFAULT 0, MODIFY `write_off_outstanding_amount_automatically` tinyint(4) NOT NULL DEFAULT 0, MODIFY `update_billed_amount_in_sales_order` tinyint(4) NOT NULL DEFAULT 0, MODIFY `ignore_pricing_rule` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:41,644 WARNING database DDL Query made to DB:
+ALTER TABLE `tabTax Category` MODIFY `disabled` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:41,854 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPOS Profile` ADD COLUMN `utm_source` varchar(140), ADD COLUMN `utm_campaign` varchar(140), ADD COLUMN `utm_medium` varchar(140), ADD COLUMN `print_receipt_on_order_complete` tinyint(4) NOT NULL DEFAULT 0, ADD COLUMN `action_on_new_invoice` varchar(140) DEFAULT 'Always Ask', ADD COLUMN `set_grand_total_to_default_mop` tinyint(4) NOT NULL DEFAULT 1, ADD COLUMN `allow_partial_payment` tinyint(4) NOT NULL DEFAULT 0, ADD COLUMN `project` varchar(140)
+2026-02-22 04:55:41,873 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPOS Profile` MODIFY `auto_add_item_to_cart` tinyint(4) NOT NULL DEFAULT 0, MODIFY `disable_rounded_total` tinyint(4) NOT NULL DEFAULT 0, MODIFY `disabled` tinyint(4) NOT NULL DEFAULT 0, MODIFY `ignore_pricing_rule` tinyint(4) NOT NULL DEFAULT 0, MODIFY `hide_images` tinyint(4) NOT NULL DEFAULT 0, MODIFY `validate_stock_on_save` tinyint(4) NOT NULL DEFAULT 0, MODIFY `update_stock` tinyint(4) NOT NULL DEFAULT 1, MODIFY `allow_discount_change` tinyint(4) NOT NULL DEFAULT 0, MODIFY `hide_unavailable_items` tinyint(4) NOT NULL DEFAULT 0, MODIFY `allow_rate_change` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:41,944 WARNING database DDL Query made to DB:
+create table `tabProcess Statement Of Accounts CC` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`cc` varchar(140),
+parent varchar(140),
+parentfield varchar(140),
+parenttype varchar(140),
+index parent(parent))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-02-22 04:55:42,147 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPayment Request` ADD COLUMN `company` varchar(140), ADD COLUMN `party_name` varchar(140), ADD COLUMN `outstanding_amount` decimal(21,9) NOT NULL DEFAULT 0.0, ADD COLUMN `party_account_currency` varchar(140), ADD COLUMN `phone_number` varchar(140)
+2026-02-22 04:55:42,166 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPayment Request` MODIFY `mute_email` tinyint(4) NOT NULL DEFAULT 0, MODIFY `is_a_subscription` tinyint(4) NOT NULL DEFAULT 0, MODIFY `make_sales_invoice` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:42,183 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPayment Request` ADD INDEX `reference_name_index`(`reference_name`)
+2026-02-22 04:55:42,306 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPOS Profile User` MODIFY `default` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:42,426 WARNING database DDL Query made to DB:
+ALTER TABLE `tabItem Tax Template` MODIFY `disabled` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:42,551 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPayment Entry Deduction` ADD COLUMN `is_exchange_gain_loss` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:42,693 WARNING database DDL Query made to DB:
+create table `tabItem Wise Tax Detail` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`item_row` varchar(140),
+`tax_row` varchar(140),
+`rate` decimal(21,9) NOT NULL DEFAULT 0.0,
+`amount` decimal(21,9) NOT NULL DEFAULT 0.0,
+`taxable_amount` decimal(21,9) NOT NULL DEFAULT 0.0,
+parent varchar(140),
+parentfield varchar(140),
+parenttype varchar(140),
+index parent(parent))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-02-22 04:55:43,348 WARNING database DDL Query made to DB:
+ALTER TABLE `tabRepost Allowed Types` MODIFY `allowed` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:43,520 WARNING database DDL Query made to DB:
+create table `tabProcess Period Closing Voucher Detail` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`processing_date` date,
+`report_type` varchar(140) DEFAULT 'Profit and Loss',
+`status` varchar(140) DEFAULT 'Queued',
+`closing_balance` json,
+parent varchar(140),
+parentfield varchar(140),
+parenttype varchar(140),
+index parent(parent))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-02-22 04:55:43,737 WARNING database DDL Query made to DB:
+ALTER TABLE `tabAccounting Dimension` MODIFY `disabled` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:43,753 WARNING database DDL Query made to DB:
+ALTER TABLE `tabAccounting Dimension` ADD INDEX `document_type_index`(`document_type`)
+2026-02-22 04:55:43,990 WARNING database DDL Query made to DB:
+ALTER TABLE `tabSales Taxes and Charges` ADD COLUMN `set_by_item_tax_template` tinyint(4) NOT NULL DEFAULT 0, ADD COLUMN `is_tax_withholding_account` tinyint(4) NOT NULL DEFAULT 0, ADD COLUMN `project` varchar(140), ADD COLUMN `net_amount` decimal(21,9) NOT NULL DEFAULT 0.0, ADD COLUMN `base_net_amount` decimal(21,9) NOT NULL DEFAULT 0.0
+2026-02-22 04:55:44,010 WARNING database DDL Query made to DB:
+ALTER TABLE `tabSales Taxes and Charges` MODIFY `included_in_paid_amount` tinyint(4) NOT NULL DEFAULT 0, MODIFY `included_in_print_rate` tinyint(4) NOT NULL DEFAULT 0, MODIFY `dont_recompute_tax` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:44,652 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPurchase Invoice` ADD COLUMN `claimed_landed_cost_amount` decimal(21,9) NOT NULL DEFAULT 0.0, ADD COLUMN `tax_withholding_group` varchar(140), ADD COLUMN `ignore_tax_withholding_threshold` tinyint(4) NOT NULL DEFAULT 0, ADD COLUMN `override_tax_withholding_entries` tinyint(4) NOT NULL DEFAULT 0, ADD COLUMN `dispatch_address` varchar(140), ADD COLUMN `dispatch_address_display` longtext, ADD COLUMN `sender` varchar(140)
+2026-02-22 04:55:45,365 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPurchase Invoice` MODIFY `ignore_default_payment_terms_template` tinyint(4) NOT NULL DEFAULT 0, MODIFY `is_return` tinyint(4) NOT NULL DEFAULT 0, MODIFY `is_paid` tinyint(4) NOT NULL DEFAULT 0, MODIFY `is_internal_supplier` tinyint(4) NOT NULL DEFAULT 0, MODIFY `on_hold` tinyint(4) NOT NULL DEFAULT 0, MODIFY `only_include_allocated_payments` tinyint(4) NOT NULL DEFAULT 0, MODIFY `set_posting_time` tinyint(4) NOT NULL DEFAULT 0, MODIFY `use_company_roundoff_cost_center` tinyint(4) NOT NULL DEFAULT 0, MODIFY `allocate_advances_automatically` tinyint(4) NOT NULL DEFAULT 0, MODIFY `use_transaction_date_exchange_rate` tinyint(4) NOT NULL DEFAULT 0, MODIFY `update_stock` tinyint(4) NOT NULL DEFAULT 0, MODIFY `group_same_items` tinyint(4) NOT NULL DEFAULT 0, MODIFY `apply_tds` tinyint(4) NOT NULL DEFAULT 0, MODIFY `is_subcontracted` tinyint(4) NOT NULL DEFAULT 0, MODIFY `update_billed_amount_in_purchase_receipt` tinyint(4) NOT NULL DEFAULT 1, MODIFY `is_old_subcontracting_flow` tinyint(4) NOT NULL DEFAULT 0, MODIFY `update_billed_amount_in_purchase_order` tinyint(4) NOT NULL DEFAULT 0, MODIFY `ignore_pricing_rule` tinyint(4) NOT NULL DEFAULT 0, MODIFY `update_outstanding_for_self` tinyint(4) NOT NULL DEFAULT 1, MODIFY `disable_rounded_total` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:45,418 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPurchase Invoice` ADD INDEX `release_date_index`(`release_date`)
+2026-02-22 04:55:45,558 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPOS Invoice Reference` MODIFY `is_return` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:45,787 WARNING database DDL Query made to DB:
+ALTER TABLE `tabApplicable On Account` MODIFY `is_mandatory` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:46,034 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPOS Invoice Item` ADD COLUMN `distributed_discount_amount` decimal(21,9) NOT NULL DEFAULT 0.0
+2026-02-22 04:55:46,060 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPOS Invoice Item` MODIFY `allow_zero_valuation_rate` tinyint(4) NOT NULL DEFAULT 0, MODIFY `page_break` tinyint(4) NOT NULL DEFAULT 0, MODIFY `delivered_by_supplier` tinyint(4) NOT NULL DEFAULT 0, MODIFY `discount_percentage` decimal(21,2) NOT NULL DEFAULT 0.0, MODIFY `grant_commission` tinyint(4) NOT NULL DEFAULT 0, MODIFY `enable_deferred_revenue` tinyint(4) NOT NULL DEFAULT 0, MODIFY `is_fixed_asset` tinyint(4) NOT NULL DEFAULT 0, MODIFY `has_item_scanned` tinyint(4) NOT NULL DEFAULT 0, MODIFY `use_serial_batch_fields` tinyint(4) NOT NULL DEFAULT 0, MODIFY `is_free_item` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:46,127 WARNING database DDL Query made to DB:
+create table `tabPegged Currency Details` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`source_currency` varchar(140),
+`pegged_against` varchar(140),
+`pegged_exchange_rate` varchar(140),
+parent varchar(140),
+parentfield varchar(140),
+parenttype varchar(140),
+index parent(parent))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-02-22 04:55:46,406 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPayment Gateway Account` ADD COLUMN `company` varchar(140)
+2026-02-22 04:55:46,426 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPayment Gateway Account` MODIFY `is_default` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:46,914 WARNING database DDL Query made to DB:
+ALTER TABLE `tabBank Transaction` ADD COLUMN `included_fee` decimal(21,9) NOT NULL DEFAULT 0.0, ADD COLUMN `excluded_fee` decimal(21,9) NOT NULL DEFAULT 0.0
+2026-02-22 04:55:46,934 WARNING database DDL Query made to DB:
+ALTER TABLE `tabBank Transaction` MODIFY `transaction_type` varchar(64), MODIFY `reference_number` text
+2026-02-22 04:55:46,947 WARNING database DDL Query made to DB:
+ALTER TABLE `tabBank Transaction` DROP INDEX `transaction_id`
+2026-02-22 04:55:47,057 WARNING database DDL Query made to DB:
+create table `tabProcess Period Closing Voucher` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`parent_pcv` varchar(140),
+`status` varchar(140) DEFAULT 'Queued',
+`p_l_closing_balance` json,
+`bs_closing_balance` json,
+`amended_from` varchar(140),
+`_user_tags` text,
+`_comments` text,
+`_assign` text,
+`_liked_by` text,
+index `amended_from`(`amended_from`),
+index creation(creation))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-02-22 04:55:47,190 WARNING database DDL Query made to DB:
+ALTER TABLE `tabJournal Entry Template Account` ADD COLUMN `party_type` varchar(140), ADD COLUMN `party` varchar(140), ADD COLUMN `cost_center` varchar(140), ADD COLUMN `project` varchar(140)
+2026-02-22 04:55:47,386 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPayment Terms Template` MODIFY `allocate_payment_based_on_payment_terms` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:47,571 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPayment Schedule` ADD COLUMN `due_date_based_on` varchar(140), ADD COLUMN `credit_days` int(11) NOT NULL DEFAULT 0, ADD COLUMN `credit_months` int(11) NOT NULL DEFAULT 0, ADD COLUMN `discount_validity_based_on` varchar(140), ADD COLUMN `discount_validity` int(11) NOT NULL DEFAULT 0, ADD COLUMN `base_outstanding` decimal(21,9) NOT NULL DEFAULT 0.0, ADD COLUMN `base_paid_amount` decimal(21,9) NOT NULL DEFAULT 0.0
+2026-02-22 04:55:47,795 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPromotional Scheme Product Discount` ADD COLUMN `round_free_qty` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:47,810 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPromotional Scheme Product Discount` MODIFY `disable` tinyint(4) NOT NULL DEFAULT 0, MODIFY `is_recursive` tinyint(4) NOT NULL DEFAULT 0, MODIFY `apply_multiple_pricing_rules` tinyint(4) NOT NULL DEFAULT 0, MODIFY `same_item` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:48,075 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPurchase Taxes and Charges` ADD COLUMN `is_tax_withholding_account` tinyint(4) NOT NULL DEFAULT 0, ADD COLUMN `set_by_item_tax_template` tinyint(4) NOT NULL DEFAULT 0, ADD COLUMN `project` varchar(140), ADD COLUMN `net_amount` decimal(21,9) NOT NULL DEFAULT 0.0, ADD COLUMN `base_net_amount` decimal(21,9) NOT NULL DEFAULT 0.0, ADD COLUMN `dont_recompute_tax` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:48,097 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPurchase Taxes and Charges` MODIFY `included_in_paid_amount` tinyint(4) NOT NULL DEFAULT 0, MODIFY `included_in_print_rate` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:48,330 WARNING database DDL Query made to DB:
+ALTER TABLE `tabRepost Payment Ledger` MODIFY `add_manually` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:48,482 WARNING database DDL Query made to DB:
+ALTER TABLE `tabCashier Closing` MODIFY `returns` decimal(21,2) NOT NULL DEFAULT 0.0
+2026-02-22 04:55:48,691 WARNING database DDL Query made to DB:
+ALTER TABLE `tabSales Invoice Advance` ADD COLUMN `difference_posting_date` date
+2026-02-22 04:55:48,813 WARNING database DDL Query made to DB:
+ALTER TABLE `tabSales Taxes and Charges Template` MODIFY `disabled` tinyint(4) NOT NULL DEFAULT 0, MODIFY `is_default` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:48,931 WARNING database DDL Query made to DB:
+create table `tabSales Invoice Reference` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`sales_invoice` varchar(140),
+`posting_date` date,
+`customer` varchar(140),
+`grand_total` decimal(21,9) NOT NULL DEFAULT 0.0,
+`is_return` tinyint(4) NOT NULL DEFAULT 0,
+`return_against` varchar(140),
+parent varchar(140),
+parentfield varchar(140),
+parenttype varchar(140),
+index parent(parent))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-02-22 04:55:49,189 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPromotional Scheme Price Discount` ADD COLUMN `for_price_list` varchar(140)
+2026-02-22 04:55:49,208 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPromotional Scheme Price Discount` MODIFY `apply_discount_on_rate` tinyint(4) NOT NULL DEFAULT 0, MODIFY `disable` tinyint(4) NOT NULL DEFAULT 0, MODIFY `validate_applied_rule` tinyint(4) NOT NULL DEFAULT 0, MODIFY `apply_multiple_pricing_rules` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:49,344 WARNING database DDL Query made to DB:
+ALTER TABLE `tabShipping Rule` ADD COLUMN `project` varchar(140)
+2026-02-22 04:55:49,365 WARNING database DDL Query made to DB:
+ALTER TABLE `tabShipping Rule` MODIFY `disabled` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:49,588 WARNING database DDL Query made to DB:
+ALTER TABLE `tabBisect Nodes` MODIFY `generated` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:49,717 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPOS Opening Entry` MODIFY `set_posting_date` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:49,791 WARNING database DDL Query made to DB:
+create table `tabAccount Category` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`account_category_name` varchar(140) UNIQUE,
+`description` text,
+`_user_tags` text,
+`_comments` text,
+`_assign` text,
+`_liked_by` text,
+index creation(creation))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-02-22 04:55:49,967 WARNING database DDL Query made to DB:
+create table `tabLedger Health Monitor Company` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`company` varchar(140),
+parent varchar(140),
+parentfield varchar(140),
+parenttype varchar(140),
+index parent(parent))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-02-22 04:55:50,216 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPayment Entry Reference` ADD COLUMN `payment_term_outstanding` decimal(21,9) NOT NULL DEFAULT 0.0, ADD COLUMN `account_type` varchar(140), ADD COLUMN `payment_type` varchar(140), ADD COLUMN `reconcile_effect_on` date, ADD COLUMN `payment_request` varchar(140), ADD COLUMN `advance_voucher_type` varchar(140), ADD COLUMN `advance_voucher_no` varchar(140)
+2026-02-22 04:55:50,482 WARNING database DDL Query made to DB:
+ALTER TABLE `tabAccount` ADD COLUMN `account_category` varchar(140)
+2026-02-22 04:55:50,521 WARNING database DDL Query made to DB:
+ALTER TABLE `tabAccount` MODIFY `is_group` tinyint(4) NOT NULL DEFAULT 0, MODIFY `disabled` tinyint(4) NOT NULL DEFAULT 0, MODIFY `include_in_gross` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:50,537 WARNING database DDL Query made to DB:
+ALTER TABLE `tabAccount` ADD INDEX `account_type_index`(`account_type`)
+2026-02-22 04:55:50,686 WARNING database DDL Query made to DB:
+ALTER TABLE `tabAccount Closing Balance` ADD COLUMN `reporting_currency_exchange_rate` decimal(21,9) NOT NULL DEFAULT 0.0, ADD COLUMN `debit_in_reporting_currency` decimal(21,9) NOT NULL DEFAULT 0.0, ADD COLUMN `credit_in_reporting_currency` decimal(21,9) NOT NULL DEFAULT 0.0
+2026-02-22 04:55:50,714 WARNING database DDL Query made to DB:
+ALTER TABLE `tabAccount Closing Balance` MODIFY `is_period_closing_voucher_entry` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:50,845 WARNING database DDL Query made to DB:
+ALTER TABLE `tabTax Withholding Category` ADD COLUMN `tax_deduction_basis` varchar(140) DEFAULT 'Net Total', ADD COLUMN `disable_cumulative_threshold` tinyint(4) NOT NULL DEFAULT 0, ADD COLUMN `disable_transaction_threshold` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:50,863 WARNING database DDL Query made to DB:
+ALTER TABLE `tabTax Withholding Category` MODIFY `round_off_tax_amount` tinyint(4) NOT NULL DEFAULT 0, MODIFY `tax_on_excess_amount` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:51,135 WARNING database DDL Query made to DB:
+ALTER TABLE `tabBank Account` MODIFY `disabled` tinyint(4) NOT NULL DEFAULT 0, MODIFY `is_company_account` tinyint(4) NOT NULL DEFAULT 0, MODIFY `iban` varchar(64), MODIFY `is_default` tinyint(4) NOT NULL DEFAULT 0, MODIFY `bank_account_no` varchar(64)
+2026-02-22 04:55:51,288 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPOS Closing Entry` ADD COLUMN `total_taxes_and_charges` decimal(21,9) NOT NULL DEFAULT 0.0
+2026-02-22 04:55:51,421 WARNING database DDL Query made to DB:
+ALTER TABLE `tabOpening Invoice Creation Tool Item` ADD COLUMN `supplier_invoice_date` date
+2026-02-22 04:55:51,743 WARNING database DDL Query made to DB:
+ALTER TABLE `tabLoyalty Program` ADD COLUMN `project` varchar(140)
+2026-02-22 04:55:51,763 WARNING database DDL Query made to DB:
+ALTER TABLE `tabLoyalty Program` MODIFY `auto_opt_in` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:52,008 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPromotional Scheme` MODIFY `buying` tinyint(4) NOT NULL DEFAULT 0, MODIFY `disable` tinyint(4) NOT NULL DEFAULT 0, MODIFY `is_cumulative` tinyint(4) NOT NULL DEFAULT 0, MODIFY `mixed_conditions` tinyint(4) NOT NULL DEFAULT 0, MODIFY `selling` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:52,177 WARNING database DDL Query made to DB:
+ALTER TABLE `tabSubscription` MODIFY `generate_new_invoices_past_due_date` tinyint(4) NOT NULL DEFAULT 0, MODIFY `submit_invoice` tinyint(4) NOT NULL DEFAULT 1, MODIFY `cancel_at_period_end` tinyint(4) NOT NULL DEFAULT 0, MODIFY `follow_calendar_months` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:52,314 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPOS Invoice Merge Log` ADD COLUMN `company` varchar(140)
+2026-02-22 04:55:52,488 WARNING database DDL Query made to DB:
+ALTER TABLE `tabCheque Print Template` MODIFY `payer_name_from_left_edge` decimal(21,2) NOT NULL DEFAULT 3.0, MODIFY `amt_in_figures_from_left_edge` decimal(21,2) NOT NULL DEFAULT 16.0, MODIFY `amt_in_words_line_spacing` decimal(21,2) NOT NULL DEFAULT 0.5, MODIFY `amt_in_words_from_top_edge` decimal(21,2) NOT NULL DEFAULT 3.0, MODIFY `cheque_height` decimal(21,2) NOT NULL DEFAULT 9.0, MODIFY `payer_name_from_top_edge` decimal(21,2) NOT NULL DEFAULT 2.0, MODIFY `signatory_from_top_edge` decimal(21,2) NOT NULL DEFAULT 6.0, MODIFY `acc_no_dist_from_top_edge` decimal(21,2) NOT NULL DEFAULT 5.0, MODIFY `amt_in_word_width` decimal(21,2) NOT NULL DEFAULT 15.0, MODIFY `acc_no_dist_from_left_edge` decimal(21,2) NOT NULL DEFAULT 4.0, MODIFY `date_dist_from_left_edge` decimal(21,2) NOT NULL DEFAULT 15.0, MODIFY `signatory_from_left_edge` decimal(21,2) NOT NULL DEFAULT 15.0, MODIFY `date_dist_from_top_edge` decimal(21,2) NOT NULL DEFAULT 1.0, MODIFY `has_print_format` tinyint(4) NOT NULL DEFAULT 0, MODIFY `amt_in_words_from_left_edge` decimal(21,2) NOT NULL DEFAULT 4.0, MODIFY `acc_pay_dist_from_top_edge` decimal(21,2) NOT NULL DEFAULT 1.0, MODIFY `is_account_payable` tinyint(4) NOT NULL DEFAULT 1, MODIFY `cheque_width` decimal(21,2) NOT NULL DEFAULT 20.0, MODIFY `amt_in_figures_from_top_edge` decimal(21,2) NOT NULL DEFAULT 3.5, MODIFY `starting_position_from_top_edge` decimal(21,2) NOT NULL DEFAULT 0.0, MODIFY `acc_pay_dist_from_left_edge` decimal(21,2) NOT NULL DEFAULT 9.0, ADD UNIQUE INDEX IF NOT EXISTS bank_name (`bank_name`)
+2026-02-22 04:55:52,926 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPurchase Invoice Item` ADD COLUMN `distributed_discount_amount` decimal(21,9) NOT NULL DEFAULT 0.0, ADD COLUMN `tax_withholding_category` varchar(140), ADD COLUMN `sales_incoming_rate` decimal(21,9) NOT NULL DEFAULT 0.0, ADD COLUMN `material_request` varchar(140), ADD COLUMN `material_request_item` varchar(140)
+2026-02-22 04:55:53,657 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPurchase Invoice Item` MODIFY `valuation_rate` decimal(21,6) NOT NULL DEFAULT 0.0, MODIFY `use_serial_batch_fields` tinyint(4) NOT NULL DEFAULT 0, MODIFY `allow_zero_valuation_rate` tinyint(4) NOT NULL DEFAULT 0, MODIFY `include_exploded_items` tinyint(4) NOT NULL DEFAULT 0, MODIFY `page_break` tinyint(4) NOT NULL DEFAULT 0, MODIFY `conversion_factor` decimal(21,9) NOT NULL DEFAULT 0.0, MODIFY `apply_tds` tinyint(4) NOT NULL DEFAULT 1, MODIFY `is_fixed_asset` tinyint(4) NOT NULL DEFAULT 0, MODIFY `rate` decimal(21,4) NOT NULL DEFAULT 0.0, MODIFY `is_free_item` tinyint(4) NOT NULL DEFAULT 0, MODIFY `enable_deferred_expense` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:53,752 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPurchase Invoice Item` ADD INDEX `rejected_serial_and_batch_bundle_index`(`rejected_serial_and_batch_bundle`), ADD INDEX `material_request_index`(`material_request`), ADD INDEX `material_request_item_index`(`material_request_item`), ADD INDEX `project_index`(`project`)
+2026-02-22 04:55:54,258 WARNING database DDL Query made to DB:
+ALTER TABLE `tabTax Rule` MODIFY `use_for_shopping_cart` tinyint(4) NOT NULL DEFAULT 1
+2026-02-22 04:55:54,573 WARNING database DDL Query made to DB:
+ALTER TABLE `tabBudget` ADD COLUMN `account` varchar(140), ADD COLUMN `from_fiscal_year` varchar(140), ADD COLUMN `to_fiscal_year` varchar(140), ADD COLUMN `budget_start_date` date, ADD COLUMN `budget_end_date` date, ADD COLUMN `distribution_frequency` varchar(140) DEFAULT 'Monthly', ADD COLUMN `budget_amount` decimal(21,9) NOT NULL DEFAULT 0.0, ADD COLUMN `distribute_equally` tinyint(4) NOT NULL DEFAULT 1, ADD COLUMN `budget_distribution_total` decimal(21,9) NOT NULL DEFAULT 0.0, ADD COLUMN `applicable_on_cumulative_expense` tinyint(4) NOT NULL DEFAULT 0, ADD COLUMN `action_if_annual_exceeded_on_cumulative_expense` varchar(140), ADD COLUMN `action_if_accumulated_monthly_exceeded_on_cumulative_expense` varchar(140), ADD COLUMN `revision_of` varchar(140)
+2026-02-22 04:55:54,593 WARNING database DDL Query made to DB:
+ALTER TABLE `tabBudget` MODIFY `applicable_on_purchase_order` tinyint(4) NOT NULL DEFAULT 0, MODIFY `applicable_on_booking_actual_expenses` tinyint(4) NOT NULL DEFAULT 0, MODIFY `applicable_on_material_request` tinyint(4) NOT NULL DEFAULT 0, MODIFY `naming_series` varchar(140) DEFAULT 'BUDGET-.########'
+2026-02-22 04:55:54,715 WARNING database DDL Query made to DB:
+ALTER TABLE `tabShare Balance` MODIFY `is_company` tinyint(4) NOT NULL DEFAULT 0, MODIFY `rate` decimal(21,9) NOT NULL DEFAULT 0.0, MODIFY `amount` decimal(21,9) NOT NULL DEFAULT 0.0
+2026-02-22 04:55:54,828 WARNING database DDL Query made to DB:
+ALTER TABLE `tabRepost Accounting Ledger` MODIFY `delete_cancelled_entries` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:55,027 WARNING database DDL Query made to DB:
+ALTER TABLE `tabDunning` MODIFY `dunning_fee` decimal(21,2) NOT NULL DEFAULT 0.0, MODIFY `total_interest` decimal(21,2) NOT NULL DEFAULT 0.0, MODIFY `grand_total` decimal(21,2) NOT NULL DEFAULT 0.0
+2026-02-22 04:55:55,366 WARNING database DDL Query made to DB:
+ALTER TABLE `tabShareholder` MODIFY `is_company` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:55,982 WARNING database DDL Query made to DB:
+ALTER TABLE `tabFinance Book` ADD UNIQUE INDEX IF NOT EXISTS finance_book_name (`finance_book_name`)
+2026-02-22 04:55:56,300 WARNING database DDL Query made to DB:
+ALTER TABLE `tabTransaction Deletion Record Details` MODIFY `done` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:56,957 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPayment Entry` ADD COLUMN `reconcile_on_advance_payment_date` tinyint(4) NOT NULL DEFAULT 0, ADD COLUMN `apply_tds` tinyint(4) NOT NULL DEFAULT 0, ADD COLUMN `tax_withholding_group` varchar(140), ADD COLUMN `ignore_tax_withholding_threshold` tinyint(4) NOT NULL DEFAULT 0, ADD COLUMN `override_tax_withholding_entries` tinyint(4) NOT NULL DEFAULT 0, ADD COLUMN `is_opening` varchar(140) DEFAULT 'No'
+2026-02-22 04:55:57,665 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPayment Entry` MODIFY `book_advance_payments_in_separate_party_account` tinyint(4) NOT NULL DEFAULT 0, MODIFY `custom_remarks` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:57,724 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPayment Entry` ADD INDEX `is_opening_index`(`is_opening`)
+2026-02-22 04:55:57,866 WARNING database DDL Query made to DB:
+ALTER TABLE `tabExchange Rate Revaluation Account` MODIFY `zero_balance` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:58,286 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPricing Rule` ADD COLUMN `dont_enforce_free_item_qty` tinyint(4) NOT NULL DEFAULT 0, ADD COLUMN `has_priority` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:58,306 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPricing Rule` MODIFY `buying` tinyint(4) NOT NULL DEFAULT 0, MODIFY `same_item` tinyint(4) NOT NULL DEFAULT 0, MODIFY `coupon_code_based` tinyint(4) NOT NULL DEFAULT 0, MODIFY `validate_applied_rule` tinyint(4) NOT NULL DEFAULT 0, MODIFY `disable` tinyint(4) NOT NULL DEFAULT 0, MODIFY `is_recursive` tinyint(4) NOT NULL DEFAULT 0, MODIFY `apply_multiple_pricing_rules` tinyint(4) NOT NULL DEFAULT 0, MODIFY `mixed_conditions` tinyint(4) NOT NULL DEFAULT 0, MODIFY `apply_discount_on_rate` tinyint(4) NOT NULL DEFAULT 0, MODIFY `round_free_qty` tinyint(4) NOT NULL DEFAULT 0, MODIFY `selling` tinyint(4) NOT NULL DEFAULT 0, MODIFY `is_cumulative` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:58,435 WARNING database DDL Query made to DB:
+ALTER TABLE `tabLedger Merge Accounts` MODIFY `merged` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:58,510 WARNING database DDL Query made to DB:
+create table `tabAdvance Payment Ledger Entry` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`company` varchar(140),
+`voucher_type` varchar(140),
+`voucher_no` varchar(140),
+`against_voucher_type` varchar(140),
+`against_voucher_no` varchar(140),
+`currency` varchar(140),
+`exchange_rate` decimal(21,9) NOT NULL DEFAULT 0.0,
+`amount` decimal(21,9) NOT NULL DEFAULT 0.0,
+`base_amount` decimal(21,9) NOT NULL DEFAULT 0.0,
+`event` varchar(140),
+`delinked` tinyint(4) NOT NULL DEFAULT 0,
+`_user_tags` text,
+`_comments` text,
+`_assign` text,
+`_liked_by` text,
+index creation(creation))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-02-22 04:55:58,557 WARNING database DDL Query made to DB:
+ALTER TABLE `tabAdvance Payment Ledger Entry`
+				ADD INDEX IF NOT EXISTS `against_voucher_type_against_voucher_no_index`(against_voucher_type, against_voucher_no)
+2026-02-22 04:55:58,572 WARNING database DDL Query made to DB:
+ALTER TABLE `tabAdvance Payment Ledger Entry`
+				ADD INDEX IF NOT EXISTS `voucher_type_voucher_no_index`(voucher_type, voucher_no)
+2026-02-22 04:55:58,679 WARNING database DDL Query made to DB:
+ALTER TABLE `tabProcess Payment Reconciliation Log` MODIFY `allocated` tinyint(4) NOT NULL DEFAULT 0, MODIFY `reconciled` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:58,790 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPOS Payment Method` MODIFY `allow_in_returns` tinyint(4) NOT NULL DEFAULT 0, MODIFY `default` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:55:59,236 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPayment Ledger Entry` ADD COLUMN `project` varchar(140)
+2026-02-22 04:56:01,451 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPayment Ledger Entry` MODIFY `delinked` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:01,803 WARNING database DDL Query made to DB:
+ALTER TABLE `tabJournal Entry` ADD COLUMN `for_all_stock_asset_accounts` tinyint(4) NOT NULL DEFAULT 1, ADD COLUMN `stock_asset_account` varchar(140), ADD COLUMN `periodic_entry_difference_account` varchar(140), ADD COLUMN `tax_withholding_group` varchar(140), ADD COLUMN `ignore_tax_withholding_threshold` tinyint(4) NOT NULL DEFAULT 0, ADD COLUMN `override_tax_withholding_entries` tinyint(4) NOT NULL DEFAULT 0, ADD COLUMN `party_not_required` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:02,061 WARNING database DDL Query made to DB:
+ALTER TABLE `tabJournal Entry` MODIFY `is_system_generated` tinyint(4) NOT NULL DEFAULT 0, MODIFY `multi_currency` tinyint(4) NOT NULL DEFAULT 0, MODIFY `apply_tds` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:02,099 WARNING database DDL Query made to DB:
+ALTER TABLE `tabJournal Entry` ADD INDEX `cheque_no_index`(`cheque_no`)
+2026-02-22 04:56:02,543 WARNING database DDL Query made to DB:
+ALTER TABLE `tabLoyalty Point Entry` ADD COLUMN `discretionary_reason` varchar(140)
+2026-02-22 04:56:02,685 WARNING database DDL Query made to DB:
+ALTER TABLE `tabUnreconcile Payment Entries` MODIFY `unlinked` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:02,890 WARNING database DDL Query made to DB:
+ALTER TABLE `tabProcess Statement Of Accounts` ADD COLUMN `categorize_by` varchar(140) DEFAULT 'Categorize by Voucher (Consolidated)', ADD COLUMN `ignore_cr_dr_notes` tinyint(4) NOT NULL DEFAULT 0, ADD COLUMN `show_remarks` tinyint(4) NOT NULL DEFAULT 0, ADD COLUMN `show_future_payments` tinyint(4) NOT NULL DEFAULT 0, ADD COLUMN `print_format` varchar(140)
+2026-02-22 04:56:02,911 WARNING database DDL Query made to DB:
+ALTER TABLE `tabProcess Statement Of Accounts` MODIFY `show_net_values_in_party_account` tinyint(4) NOT NULL DEFAULT 0, MODIFY `include_ageing` tinyint(4) NOT NULL DEFAULT 0, MODIFY `based_on_payment_terms` tinyint(4) NOT NULL DEFAULT 0, MODIFY `enable_auto_email` tinyint(4) NOT NULL DEFAULT 0, MODIFY `ignore_exchange_rate_revaluation_journals` tinyint(4) NOT NULL DEFAULT 0, MODIFY `primary_mandatory` tinyint(4) NOT NULL DEFAULT 1, MODIFY `include_break` tinyint(4) NOT NULL DEFAULT 1
+2026-02-22 04:56:03,070 WARNING database DDL Query made to DB:
+ALTER TABLE `tabSales Invoice Payment` MODIFY `default` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:03,924 WARNING database DDL Query made to DB:
+ALTER TABLE `tabSales Invoice` ADD COLUMN `apply_tds` tinyint(4) NOT NULL DEFAULT 0, ADD COLUMN `is_created_using_pos` tinyint(4) NOT NULL DEFAULT 0, ADD COLUMN `pos_closing_entry` varchar(140), ADD COLUMN `has_subcontracted` tinyint(4) NOT NULL DEFAULT 0, ADD COLUMN `tax_withholding_group` varchar(140), ADD COLUMN `ignore_tax_withholding_threshold` tinyint(4) NOT NULL DEFAULT 0, ADD COLUMN `override_tax_withholding_entries` tinyint(4) NOT NULL DEFAULT 0, ADD COLUMN `company_contact_person` varchar(140), ADD COLUMN `utm_source` varchar(140), ADD COLUMN `utm_campaign` varchar(140), ADD COLUMN `utm_medium` varchar(140), ADD COLUMN `utm_content` varchar(140)
+2026-02-22 04:56:04,834 WARNING database DDL Query made to DB:
+ALTER TABLE `tabSales Invoice` MODIFY `redeem_loyalty_points` tinyint(4) NOT NULL DEFAULT 0, MODIFY `language` varchar(140), MODIFY `is_internal_customer` tinyint(4) NOT NULL DEFAULT 0, MODIFY `is_discounted` tinyint(4) NOT NULL DEFAULT 0, MODIFY `apply_discount_on` varchar(64) DEFAULT 'Grand Total', MODIFY `is_pos` tinyint(4) NOT NULL DEFAULT 0, MODIFY `is_opening` varchar(64) DEFAULT 'No', MODIFY `dont_create_loyalty_points` tinyint(4) NOT NULL DEFAULT 0, MODIFY `custom_is_payment_invoice` tinyint(4) NOT NULL DEFAULT 0, MODIFY `ignore_pricing_rule` tinyint(4) NOT NULL DEFAULT 0, MODIFY `is_consolidated` tinyint(4) NOT NULL DEFAULT 0, MODIFY `use_company_roundoff_cost_center` tinyint(4) NOT NULL DEFAULT 0, MODIFY `is_cash_or_non_trade_discount` tinyint(4) NOT NULL DEFAULT 0, MODIFY `allocate_advances_automatically` tinyint(4) NOT NULL DEFAULT 0, MODIFY `status` varchar(64) DEFAULT 'Draft', MODIFY `is_return` tinyint(4) NOT NULL DEFAULT 0, MODIFY `only_include_allocated_payments` tinyint(4) NOT NULL DEFAULT 0, MODIFY `update_stock` tinyint(4) NOT NULL DEFAULT 0, MODIFY `update_outstanding_for_self` tinyint(4) NOT NULL DEFAULT 1, MODIFY `ignore_default_payment_terms_template` tinyint(4) NOT NULL DEFAULT 0, MODIFY `update_billed_amount_in_sales_order` tinyint(4) NOT NULL DEFAULT 0, MODIFY `write_off_outstanding_amount_automatically` tinyint(4) NOT NULL DEFAULT 0, MODIFY `update_billed_amount_in_delivery_note` tinyint(4) NOT NULL DEFAULT 1, MODIFY `disable_rounded_total` tinyint(4) NOT NULL DEFAULT 0, MODIFY `custom_change_invoice_no` tinyint(4) NOT NULL DEFAULT 0, MODIFY `set_posting_time` tinyint(4) NOT NULL DEFAULT 0, MODIFY `is_debit_note` tinyint(4) NOT NULL DEFAULT 0, MODIFY `group_same_items` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:04,931 WARNING database DDL Query made to DB:
+ALTER TABLE `tabSales Invoice` ADD INDEX `project_index`(`project`)
+2026-02-22 04:56:05,104 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPurchase Invoice Advance` ADD COLUMN `difference_posting_date` date
+2026-02-22 04:56:05,294 WARNING database DDL Query made to DB:
+ALTER TABLE `tabAdvance Taxes and Charges` ADD COLUMN `set_by_item_tax_template` tinyint(4) NOT NULL DEFAULT 0, ADD COLUMN `is_tax_withholding_account` tinyint(4) NOT NULL DEFAULT 0, ADD COLUMN `project` varchar(140), ADD COLUMN `net_amount` decimal(21,9) NOT NULL DEFAULT 0.0, ADD COLUMN `base_net_amount` decimal(21,9) NOT NULL DEFAULT 0.0
+2026-02-22 04:56:05,317 WARNING database DDL Query made to DB:
+ALTER TABLE `tabAdvance Taxes and Charges` MODIFY `included_in_paid_amount` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:05,798 WARNING database DDL Query made to DB:
+ALTER TABLE `tabJournal Entry Template` MODIFY `multi_currency` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:06,015 WARNING database DDL Query made to DB:
+create table `tabTax Withholding Group` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`group_name` varchar(140) UNIQUE,
+`_user_tags` text,
+`_comments` text,
+`_assign` text,
+`_liked_by` text,
+index creation(creation))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-02-22 04:56:06,320 WARNING database DDL Query made to DB:
+create table `tabFinancial Report Row` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`reference_code` varchar(140),
+`display_name` varchar(140),
+`indentation_level` int(11) NOT NULL DEFAULT 0,
+`data_source` varchar(140),
+`balance_type` varchar(140),
+`fieldtype` varchar(140),
+`color` varchar(140),
+`bold_text` tinyint(4) NOT NULL DEFAULT 0,
+`italic_text` tinyint(4) NOT NULL DEFAULT 0,
+`hidden_calculation` tinyint(4) NOT NULL DEFAULT 0,
+`hide_when_empty` tinyint(4) NOT NULL DEFAULT 0,
+`reverse_sign` tinyint(4) NOT NULL DEFAULT 0,
+`include_in_charts` tinyint(4) NOT NULL DEFAULT 0,
+`advanced_filtering` tinyint(4) NOT NULL DEFAULT 0,
+`calculation_formula` longtext,
+parent varchar(140),
+parentfield varchar(140),
+parenttype varchar(140),
+index parent(parent))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-02-22 04:56:06,437 WARNING database DDL Query made to DB:
+ALTER TABLE `tabAccounting Period` ADD COLUMN `disabled` tinyint(4) NOT NULL DEFAULT 0, ADD COLUMN `exempted_role` varchar(140)
+2026-02-22 04:56:06,455 WARNING database DDL Query made to DB:
+ALTER TABLE `tabAccounting Period` ADD UNIQUE INDEX IF NOT EXISTS period_name (`period_name`)
+2026-02-22 04:56:06,732 WARNING database DDL Query made to DB:
+ALTER TABLE `tabJournal Entry Account` ADD COLUMN `advance_voucher_type` varchar(140), ADD COLUMN `advance_voucher_no` varchar(140), ADD COLUMN `is_tax_withholding_account` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:06,831 WARNING database DDL Query made to DB:
+ALTER TABLE `tabJournal Entry Account` ADD INDEX `advance_voucher_type_index`(`advance_voucher_type`), ADD INDEX `advance_voucher_no_index`(`advance_voucher_no`)
+2026-02-22 04:56:07,098 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPricing Rule Detail` MODIFY `rule_applied` tinyint(4) NOT NULL DEFAULT 1
+2026-02-22 04:56:07,205 WARNING database DDL Query made to DB:
+create table `tabBudget Distribution` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`start_date` date,
+`end_date` date,
+`amount` decimal(21,9) NOT NULL DEFAULT 0.0,
+`percent` decimal(21,9) NOT NULL DEFAULT 0.0,
+index `start_date`(`start_date`),
+parent varchar(140),
+parentfield varchar(140),
+parenttype varchar(140),
+index parent(parent))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-02-22 04:56:07,358 WARNING database DDL Query made to DB:
+ALTER TABLE `tabProcess Payment Reconciliation Log Allocations` ADD COLUMN `gain_loss_posting_date` date
+2026-02-22 04:56:07,375 WARNING database DDL Query made to DB:
+ALTER TABLE `tabProcess Payment Reconciliation Log Allocations` MODIFY `reconciled` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:07,519 WARNING database DDL Query made to DB:
+ALTER TABLE `tabAccounting Dimension Detail` MODIFY `mandatory_for_pl` tinyint(4) NOT NULL DEFAULT 0, MODIFY `automatically_post_balancing_accounting_entry` tinyint(4) NOT NULL DEFAULT 0, MODIFY `mandatory_for_bs` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:07,655 WARNING database DDL Query made to DB:
+ALTER TABLE `tabClosed Document` MODIFY `closed` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:08,036 WARNING database DDL Query made to DB:
+ALTER TABLE `tabTax Withholding Rate` ADD COLUMN `tax_withholding_group` varchar(140)
+2026-02-22 04:56:08,364 WARNING database DDL Query made to DB:
+ALTER TABLE `tabBank Statement Import` ADD COLUMN `import_mt940_fromat` tinyint(4) NOT NULL DEFAULT 0, ADD COLUMN `custom_delimiters` tinyint(4) NOT NULL DEFAULT 0, ADD COLUMN `delimiter_options` varchar(140) DEFAULT ',;\\t|', ADD COLUMN `use_csv_sniffer` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:08,384 WARNING database DDL Query made to DB:
+ALTER TABLE `tabBank Statement Import` MODIFY `mute_emails` tinyint(4) NOT NULL DEFAULT 1, MODIFY `submit_after_import` tinyint(4) NOT NULL DEFAULT 1, MODIFY `show_failed_logs` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:08,566 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPurchase Taxes and Charges Template` MODIFY `disabled` tinyint(4) NOT NULL DEFAULT 0, MODIFY `is_default` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:08,744 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPeriod Closing Voucher` ADD COLUMN `period_start_date` date, ADD COLUMN `period_end_date` date
+2026-02-22 04:56:08,987 WARNING database DDL Query made to DB:
+create sequence if not exists ledger_health_id_seq nocache nocycle
+2026-02-22 04:56:09,001 WARNING database DDL Query made to DB:
+create table `tabLedger Health` (
+			name bigint primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`voucher_type` varchar(140),
+`voucher_no` varchar(140),
+`checked_on` datetime(6),
+`debit_credit_mismatch` tinyint(4) NOT NULL DEFAULT 0,
+`general_and_payment_ledger_mismatch` tinyint(4) NOT NULL DEFAULT 0,
+`_user_tags` text,
+`_comments` text,
+`_assign` text,
+`_liked_by` text,
+index creation(creation),
+index modified(modified))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-02-22 04:56:09,247 WARNING database DDL Query made to DB:
+create table `tabFinancial Report Template` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`template_name` varchar(140) UNIQUE,
+`report_type` varchar(140),
+`module` varchar(140),
+`disabled` tinyint(4) NOT NULL DEFAULT 0,
+`_user_tags` text,
+`_comments` text,
+`_assign` text,
+`_liked_by` text,
+index creation(creation))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-02-22 04:56:09,403 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPOS Field` MODIFY `reqd` tinyint(4) NOT NULL DEFAULT 0, MODIFY `read_only` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:09,681 WARNING database DDL Query made to DB:
+ALTER TABLE `tabProcess Payment Reconciliation` ADD COLUMN `default_advance_account` varchar(140)
+2026-02-22 04:56:10,058 WARNING database DDL Query made to DB:
+ALTER TABLE `tabLedger Merge` MODIFY `is_group` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:10,638 WARNING database DDL Query made to DB:
+ALTER TABLE `tabSales Invoice Item` ADD COLUMN `distributed_discount_amount` decimal(21,9) NOT NULL DEFAULT 0.0, ADD COLUMN `tax_withholding_category` varchar(140), ADD COLUMN `apply_tds` tinyint(4) NOT NULL DEFAULT 1, ADD COLUMN `company_total_stock` decimal(21,9) NOT NULL DEFAULT 0.0, ADD COLUMN `pos_invoice` varchar(140), ADD COLUMN `pos_invoice_item` varchar(140), ADD COLUMN `scio_detail` varchar(140)
+2026-02-22 04:56:12,231 WARNING database DDL Query made to DB:
+ALTER TABLE `tabSales Invoice Item` MODIFY `is_free_item` tinyint(4) NOT NULL DEFAULT 0, MODIFY `has_item_scanned` tinyint(4) NOT NULL DEFAULT 0, MODIFY `enable_deferred_revenue` tinyint(4) NOT NULL DEFAULT 0, MODIFY `page_break` tinyint(4) NOT NULL DEFAULT 0, MODIFY `use_serial_batch_fields` tinyint(4) NOT NULL DEFAULT 0, MODIFY `delivered_by_supplier` tinyint(4) NOT NULL DEFAULT 0, MODIFY `allow_zero_valuation_rate` tinyint(4) NOT NULL DEFAULT 0, MODIFY `grant_commission` tinyint(4) NOT NULL DEFAULT 0, MODIFY `is_fixed_asset` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:12,437 WARNING database DDL Query made to DB:
+ALTER TABLE `tabSales Invoice Item` ADD INDEX `pos_invoice_index`(`pos_invoice`), ADD INDEX `purchase_order_index`(`purchase_order`), ADD INDEX `project_index`(`project`)
+2026-02-22 04:56:12,588 WARNING database DDL Query made to DB:
+ALTER TABLE `tabMode of Payment` MODIFY `enabled` tinyint(4) NOT NULL DEFAULT 1
+2026-02-22 04:56:12,907 WARNING database DDL Query made to DB:
+ALTER TABLE `tabCost Center` MODIFY `is_group` tinyint(4) NOT NULL DEFAULT 0, MODIFY `disabled` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:17,138 WARNING database DDL Query made to DB:
+ALTER TABLE `tabLead` ADD COLUMN `utm_source` varchar(140), ADD COLUMN `utm_content` varchar(140), ADD COLUMN `utm_campaign` varchar(140), ADD COLUMN `utm_medium` varchar(140)
+2026-02-22 04:56:17,163 WARNING database DDL Query made to DB:
+ALTER TABLE `tabLead` MODIFY `disabled` tinyint(4) NOT NULL DEFAULT 0, MODIFY `unsubscribed` tinyint(4) NOT NULL DEFAULT 0, MODIFY `blog_subscriber` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:17,323 WARNING database DDL Query made to DB:
+ALTER TABLE `tabContract Fulfilment Checklist` MODIFY `fulfilled` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:17,632 WARNING database DDL Query made to DB:
+ALTER TABLE `tabOpportunity` ADD COLUMN `utm_source` varchar(140), ADD COLUMN `utm_content` varchar(140), ADD COLUMN `utm_campaign` varchar(140), ADD COLUMN `utm_medium` varchar(140)
+2026-02-22 04:56:17,643 WARNING database DDL Query made to DB:
+ALTER TABLE `tabOpportunity` MODIFY `opportunity_type` varchar(140)
+2026-02-22 04:56:17,840 WARNING database DDL Query made to DB:
+ALTER TABLE `tabContract` ADD COLUMN `party_full_name` varchar(140)
+2026-02-22 04:56:17,858 WARNING database DDL Query made to DB:
+ALTER TABLE `tabContract` MODIFY `requires_fulfilment` tinyint(4) NOT NULL DEFAULT 0, MODIFY `is_signed` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:18,131 WARNING database DDL Query made to DB:
+ALTER TABLE `tabContract Template` MODIFY `requires_fulfilment` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:18,664 WARNING database DDL Query made to DB:
+ALTER TABLE `tabSupplier Scorecard Standing` MODIFY `prevent_pos` tinyint(4) NOT NULL DEFAULT 0, MODIFY `warn_rfqs` tinyint(4) NOT NULL DEFAULT 0, MODIFY `notify_supplier` tinyint(4) NOT NULL DEFAULT 0, MODIFY `warn_pos` tinyint(4) NOT NULL DEFAULT 0, MODIFY `notify_employee` tinyint(4) NOT NULL DEFAULT 0, MODIFY `prevent_rfqs` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:18,742 WARNING database DDL Query made to DB:
+create table `tabCustomer Number At Supplier` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`company` varchar(140),
+`customer_number` varchar(140),
+parent varchar(140),
+parentfield varchar(140),
+parenttype varchar(140),
+index parent(parent))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-02-22 04:56:19,133 WARNING database DDL Query made to DB:
+ALTER TABLE `tabSupplier Quotation Item` ADD COLUMN `margin_type` varchar(140), ADD COLUMN `margin_rate_or_amount` decimal(21,9) NOT NULL DEFAULT 0.0, ADD COLUMN `rate_with_margin` decimal(21,9) NOT NULL DEFAULT 0.0, ADD COLUMN `distributed_discount_amount` decimal(21,9) NOT NULL DEFAULT 0.0
+2026-02-22 04:56:19,164 WARNING database DDL Query made to DB:
+ALTER TABLE `tabSupplier Quotation Item` MODIFY `page_break` tinyint(4) NOT NULL DEFAULT 0, MODIFY `is_free_item` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:19,694 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPurchase Order Item` ADD COLUMN `subcontracted_qty` decimal(21,9) NOT NULL DEFAULT 0.0, ADD COLUMN `distributed_discount_amount` decimal(21,9) NOT NULL DEFAULT 0.0, ADD COLUMN `job_card` varchar(140)
+2026-02-22 04:56:19,799 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPurchase Order Item` MODIFY `is_fixed_asset` tinyint(4) NOT NULL DEFAULT 0, MODIFY `include_exploded_items` tinyint(4) NOT NULL DEFAULT 0, MODIFY `is_free_item` tinyint(4) NOT NULL DEFAULT 0, MODIFY `delivered_by_supplier` tinyint(4) NOT NULL DEFAULT 0, MODIFY `page_break` tinyint(4) NOT NULL DEFAULT 0, MODIFY `against_blanket_order` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:19,818 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPurchase Order Item` ADD INDEX `job_card_index`(`job_card`)
+2026-02-22 04:56:20,296 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPurchase Order` ADD COLUMN `mps` varchar(140), ADD COLUMN `has_unit_price_items` tinyint(4) NOT NULL DEFAULT 0, ADD COLUMN `supplier_group` varchar(140), ADD COLUMN `dispatch_address` varchar(140), ADD COLUMN `dispatch_address_display` longtext
+2026-02-22 04:56:20,352 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPurchase Order` MODIFY `is_subcontracted` tinyint(4) NOT NULL DEFAULT 0, MODIFY `is_old_subcontracting_flow` tinyint(4) NOT NULL DEFAULT 0, MODIFY `ignore_pricing_rule` tinyint(4) NOT NULL DEFAULT 0, MODIFY `is_internal_supplier` tinyint(4) NOT NULL DEFAULT 0, MODIFY `group_same_items` tinyint(4) NOT NULL DEFAULT 0, MODIFY `disable_rounded_total` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:20,753 WARNING database DDL Query made to DB:
+ALTER TABLE `tabSupplier Quotation` ADD COLUMN `has_unit_price_items` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:20,779 WARNING database DDL Query made to DB:
+ALTER TABLE `tabSupplier Quotation` MODIFY `ignore_pricing_rule` tinyint(4) NOT NULL DEFAULT 0, MODIFY `group_same_items` tinyint(4) NOT NULL DEFAULT 0, MODIFY `disable_rounded_total` tinyint(4) NOT NULL DEFAULT 0, MODIFY `is_subcontracted` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:20,982 WARNING database DDL Query made to DB:
+ALTER TABLE `tabRequest for Quotation Item` MODIFY `page_break` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:21,135 WARNING database DDL Query made to DB:
+ALTER TABLE `tabSupplier Scorecard Variable` MODIFY `is_custom` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:21,675 WARNING database DDL Query made to DB:
+ALTER TABLE `tabSupplier Scorecard` MODIFY `prevent_rfqs` tinyint(4) NOT NULL DEFAULT 0, MODIFY `prevent_pos` tinyint(4) NOT NULL DEFAULT 0, MODIFY `warn_rfqs` tinyint(4) NOT NULL DEFAULT 0, MODIFY `notify_supplier` tinyint(4) NOT NULL DEFAULT 0, MODIFY `warn_pos` tinyint(4) NOT NULL DEFAULT 0, MODIFY `notify_employee` tinyint(4) NOT NULL DEFAULT 0, ADD UNIQUE INDEX IF NOT EXISTS supplier (`supplier`)
+2026-02-22 04:56:22,046 WARNING database DDL Query made to DB:
+ALTER TABLE `tabRequest for Quotation` ADD COLUMN `has_unit_price_items` tinyint(4) NOT NULL DEFAULT 0, ADD COLUMN `subject` varchar(140) NOT NULL DEFAULT 'Request for Quotation'
+2026-02-22 04:56:22,070 WARNING database DDL Query made to DB:
+ALTER TABLE `tabRequest for Quotation` MODIFY `message_for_supplier` longtext DEFAULT 'Please supply the specified items at the best possible rates', MODIFY `send_attached_files` tinyint(4) NOT NULL DEFAULT 1, MODIFY `send_document_print` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:22,411 WARNING database DDL Query made to DB:
+ALTER TABLE `tabSupplier` ADD COLUMN `tax_withholding_group` varchar(140)
+2026-02-22 04:56:22,454 WARNING database DDL Query made to DB:
+ALTER TABLE `tabSupplier` MODIFY `allow_purchase_invoice_creation_without_purchase_order` tinyint(4) NOT NULL DEFAULT 0, MODIFY `prevent_pos` tinyint(4) NOT NULL DEFAULT 0, MODIFY `warn_rfqs` tinyint(4) NOT NULL DEFAULT 0, MODIFY `allow_purchase_invoice_creation_without_purchase_receipt` tinyint(4) NOT NULL DEFAULT 0, MODIFY `is_internal_supplier` tinyint(4) NOT NULL DEFAULT 0, MODIFY `primary_address` longtext, MODIFY `on_hold` tinyint(4) NOT NULL DEFAULT 0, MODIFY `warn_pos` tinyint(4) NOT NULL DEFAULT 0, MODIFY `is_frozen` tinyint(4) NOT NULL DEFAULT 0, MODIFY `is_transporter` tinyint(4) NOT NULL DEFAULT 0, MODIFY `prevent_rfqs` tinyint(4) NOT NULL DEFAULT 0, MODIFY `disabled` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:22,805 WARNING database DDL Query made to DB:
+ALTER TABLE `tabSupplier Scorecard Scoring Standing` MODIFY `prevent_rfqs` tinyint(4) NOT NULL DEFAULT 0, MODIFY `prevent_pos` tinyint(4) NOT NULL DEFAULT 0, MODIFY `warn_rfqs` tinyint(4) NOT NULL DEFAULT 0, MODIFY `notify_supplier` tinyint(4) NOT NULL DEFAULT 0, MODIFY `warn_pos` tinyint(4) NOT NULL DEFAULT 0, MODIFY `notify_employee` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:22,944 WARNING database DDL Query made to DB:
+ALTER TABLE `tabRequest for Quotation Supplier` MODIFY `send_email` tinyint(4) NOT NULL DEFAULT 1, MODIFY `email_sent` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:23,495 WARNING database DDL Query made to DB:
+ALTER TABLE `tabProject Template` ADD COLUMN `disabled` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:23,764 WARNING database DDL Query made to DB:
+ALTER TABLE `tabProject Update` MODIFY `sent` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:23,905 WARNING database DDL Query made to DB:
+ALTER TABLE `tabProject Type` ADD UNIQUE INDEX IF NOT EXISTS project_type (`project_type`)
+2026-02-22 04:56:24,201 WARNING database DDL Query made to DB:
+ALTER TABLE `tabProject User` ADD COLUMN `hide_timesheets` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:24,223 WARNING database DDL Query made to DB:
+ALTER TABLE `tabProject User` MODIFY `welcome_email_sent` tinyint(4) NOT NULL DEFAULT 0, MODIFY `view_attachments` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:24,569 WARNING database DDL Query made to DB:
+ALTER TABLE `tabTask` MODIFY `is_group` tinyint(4) NOT NULL DEFAULT 0, MODIFY `is_template` tinyint(4) NOT NULL DEFAULT 0, MODIFY `is_milestone` tinyint(4) NOT NULL DEFAULT 0, MODIFY `exp_end_date` datetime(6), MODIFY `exp_start_date` datetime(6)
+2026-02-22 04:56:24,846 WARNING database DDL Query made to DB:
+ALTER TABLE `tabProject` ADD COLUMN `subject` varchar(140)
+2026-02-22 04:56:24,875 WARNING database DDL Query made to DB:
+ALTER TABLE `tabProject` MODIFY `collect_progress` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:25,071 WARNING database DDL Query made to DB:
+ALTER TABLE `tabTimesheet Detail` MODIFY `completed` tinyint(4) NOT NULL DEFAULT 0, MODIFY `is_billable` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:25,214 WARNING database DDL Query made to DB:
+ALTER TABLE `tabActivity Type` MODIFY `disabled` tinyint(4) NOT NULL DEFAULT 0, ADD UNIQUE INDEX IF NOT EXISTS activity_type (`activity_type`)
+2026-02-22 04:56:25,947 WARNING database DDL Query made to DB:
+ALTER TABLE `tabCustomer Credit Limit` MODIFY `bypass_credit_limit_check` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:26,556 WARNING database DDL Query made to DB:
+ALTER TABLE `tabCustomer` ADD COLUMN `prospect_name` varchar(140), ADD COLUMN `first_name` varchar(140), ADD COLUMN `last_name` varchar(140), ADD COLUMN `tax_withholding_group` varchar(140)
+2026-02-22 04:56:26,586 WARNING database DDL Query made to DB:
+ALTER TABLE `tabCustomer` MODIFY `is_frozen` tinyint(4) NOT NULL DEFAULT 0, MODIFY `disabled` tinyint(4) NOT NULL DEFAULT 0, MODIFY `so_required` tinyint(4) NOT NULL DEFAULT 0, MODIFY `dn_required` tinyint(4) NOT NULL DEFAULT 0, MODIFY `primary_address` longtext, MODIFY `is_internal_customer` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:27,130 WARNING database DDL Query made to DB:
+ALTER TABLE `tabSales Order` ADD COLUMN `has_unit_price_items` tinyint(4) NOT NULL DEFAULT 0, ADD COLUMN `is_subcontracted` tinyint(4) NOT NULL DEFAULT 0, ADD COLUMN `company_contact_person` varchar(140), ADD COLUMN `utm_source` varchar(140), ADD COLUMN `utm_campaign` varchar(140), ADD COLUMN `utm_medium` varchar(140), ADD COLUMN `utm_content` varchar(140)
+2026-02-22 04:56:27,157 WARNING database DDL Query made to DB:
+ALTER TABLE `tabSales Order` MODIFY `reserve_stock` tinyint(4) NOT NULL DEFAULT 0, MODIFY `ignore_pricing_rule` tinyint(4) NOT NULL DEFAULT 0, MODIFY `disable_rounded_total` tinyint(4) NOT NULL DEFAULT 0, MODIFY `skip_delivery_note` tinyint(4) NOT NULL DEFAULT 0, MODIFY `is_internal_customer` tinyint(4) NOT NULL DEFAULT 0, MODIFY `group_same_items` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:27,177 WARNING database DDL Query made to DB:
+ALTER TABLE `tabSales Order` ADD INDEX `project_index`(`project`), ADD INDEX `inter_company_order_reference_index`(`inter_company_order_reference`)
+2026-02-22 04:56:28,036 WARNING database DDL Query made to DB:
+ALTER TABLE `tabQuotation` ADD COLUMN `has_unit_price_items` tinyint(4) NOT NULL DEFAULT 0, ADD COLUMN `disable_rounded_total` tinyint(4) NOT NULL DEFAULT 0, ADD COLUMN `company_contact_person` varchar(140), ADD COLUMN `utm_source` varchar(140), ADD COLUMN `utm_campaign` varchar(140), ADD COLUMN `utm_medium` varchar(140), ADD COLUMN `utm_content` varchar(140)
+2026-02-22 04:56:28,059 WARNING database DDL Query made to DB:
+ALTER TABLE `tabQuotation` MODIFY `ignore_pricing_rule` tinyint(4) NOT NULL DEFAULT 0, MODIFY `group_same_items` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:28,226 WARNING database DDL Query made to DB:
+ALTER TABLE `tabProduct Bundle` MODIFY `disabled` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:28,689 WARNING database DDL Query made to DB:
+ALTER TABLE `tabQuotation Item` ADD COLUMN `ordered_qty` decimal(21,9) NOT NULL DEFAULT 0.0, ADD COLUMN `company_total_stock` decimal(21,9) NOT NULL DEFAULT 0.0, ADD COLUMN `distributed_discount_amount` decimal(21,9) NOT NULL DEFAULT 0.0
+2026-02-22 04:56:28,713 WARNING database DDL Query made to DB:
+ALTER TABLE `tabQuotation Item` MODIFY `is_free_item` tinyint(4) NOT NULL DEFAULT 0, MODIFY `page_break` tinyint(4) NOT NULL DEFAULT 0, MODIFY `is_alternative` tinyint(4) NOT NULL DEFAULT 0, MODIFY `has_alternative_item` tinyint(4) NOT NULL DEFAULT 0, MODIFY `against_blanket_order` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:29,215 WARNING database DDL Query made to DB:
+ALTER TABLE `tabSales Order Item` ADD COLUMN `fg_item` varchar(140), ADD COLUMN `fg_item_qty` decimal(21,9) NOT NULL DEFAULT 0.0, ADD COLUMN `subcontracted_qty` decimal(21,9) NOT NULL DEFAULT 0.0, ADD COLUMN `distributed_discount_amount` decimal(21,9) NOT NULL DEFAULT 0.0, ADD COLUMN `company_total_stock` decimal(21,9) NOT NULL DEFAULT 0.0, ADD COLUMN `cost_center` varchar(140), ADD COLUMN `project` varchar(140)
+2026-02-22 04:56:29,243 WARNING database DDL Query made to DB:
+ALTER TABLE `tabSales Order Item` MODIFY `page_break` tinyint(4) NOT NULL DEFAULT 0, MODIFY `delivered_by_supplier` tinyint(4) NOT NULL DEFAULT 0, MODIFY `against_blanket_order` tinyint(4) NOT NULL DEFAULT 0, MODIFY `is_free_item` tinyint(4) NOT NULL DEFAULT 0, MODIFY `ensure_delivery_based_on_produced_serial_no` tinyint(4) NOT NULL DEFAULT 0, MODIFY `is_stock_item` tinyint(4) NOT NULL DEFAULT 0, MODIFY `grant_commission` tinyint(4) NOT NULL DEFAULT 0, MODIFY `reserve_stock` tinyint(4) NOT NULL DEFAULT 1
+2026-02-22 04:56:29,259 WARNING database DDL Query made to DB:
+ALTER TABLE `tabSales Order Item` ADD INDEX `project_index`(`project`)
+2026-02-22 04:56:29,438 WARNING database DDL Query made to DB:
+create table `tabDelivery Schedule Item` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`item_code` varchar(140),
+`warehouse` varchar(140),
+`delivery_date` date,
+`sales_order` varchar(140),
+`sales_order_item` varchar(140),
+`qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`uom` varchar(140),
+`conversion_factor` decimal(21,9) NOT NULL DEFAULT 0.0,
+`stock_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`stock_uom` varchar(140),
+`_user_tags` text,
+`_comments` text,
+`_assign` text,
+`_liked_by` text,
+index `sales_order`(`sales_order`),
+index `sales_order_item`(`sales_order_item`),
+index creation(creation))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-02-22 04:56:29,535 WARNING database DDL Query made to DB:
+create table `tabSupplier Number At Customer` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`company` varchar(140),
+`supplier_number` varchar(140),
+parent varchar(140),
+parentfield varchar(140),
+parenttype varchar(140),
+index parent(parent))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-02-22 04:56:30,335 WARNING database DDL Query made to DB:
+ALTER TABLE `tabEmployee` MODIFY `create_user_permission` tinyint(4) NOT NULL DEFAULT 1, MODIFY `unsubscribed` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:30,509 WARNING database DDL Query made to DB:
+ALTER TABLE `tabTransaction Deletion Record` ADD COLUMN `delete_bin_data_status` varchar(140) DEFAULT 'Pending', ADD COLUMN `delete_leads_and_addresses_status` varchar(140) DEFAULT 'Pending', ADD COLUMN `reset_company_default_values_status` varchar(140) DEFAULT 'Pending', ADD COLUMN `clear_notifications_status` varchar(140) DEFAULT 'Pending', ADD COLUMN `initialize_doctypes_table_status` varchar(140) DEFAULT 'Pending', ADD COLUMN `delete_transactions_status` varchar(140) DEFAULT 'Pending'
+2026-02-22 04:56:30,533 WARNING database DDL Query made to DB:
+ALTER TABLE `tabTransaction Deletion Record` MODIFY `process_in_single_transaction` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:30,815 WARNING database DDL Query made to DB:
+ALTER TABLE `tabTerritory` MODIFY `is_group` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:31,140 WARNING database DDL Query made to DB:
+ALTER TABLE `tabVehicle` ADD COLUMN `company` varchar(140)
+2026-02-22 04:56:31,438 WARNING database DDL Query made to DB:
+ALTER TABLE `tabDepartment` MODIFY `is_group` tinyint(4) NOT NULL DEFAULT 0, MODIFY `disabled` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:31,584 WARNING database DDL Query made to DB:
+ALTER TABLE `tabHoliday` ADD COLUMN `is_half_day` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:31,603 WARNING database DDL Query made to DB:
+ALTER TABLE `tabHoliday` MODIFY `weekly_off` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:31,770 WARNING database DDL Query made to DB:
+ALTER TABLE `tabItem Group` MODIFY `is_group` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:31,919 WARNING database DDL Query made to DB:
+ALTER TABLE `tabParty Type` ADD UNIQUE INDEX IF NOT EXISTS party_type (`party_type`)
+2026-02-22 04:56:32,630 WARNING database DDL Query made to DB:
+ALTER TABLE `tabCompany` ADD COLUMN `reporting_currency` varchar(140), ADD COLUMN `round_off_for_opening` varchar(140), ADD COLUMN `reconcile_on_advance_payment_date` tinyint(4) NOT NULL DEFAULT 0, ADD COLUMN `reconciliation_takes_effect_on` varchar(140) DEFAULT 'Oldest Of Invoice Or Advance', ADD COLUMN `accounts_frozen_till_date` date, ADD COLUMN `role_allowed_for_frozen_entries` varchar(140), ADD COLUMN `default_sales_contact` varchar(140), ADD COLUMN `purchase_expense_account` varchar(140), ADD COLUMN `service_expense_account` varchar(140), ADD COLUMN `purchase_expense_contra_account` varchar(140), ADD COLUMN `enable_item_wise_inventory_account` tinyint(4) NOT NULL DEFAULT 0, ADD COLUMN `valuation_method` varchar(140) DEFAULT 'FIFO', ADD COLUMN `default_operating_cost_account` varchar(140), ADD COLUMN `default_wip_warehouse` varchar(140), ADD COLUMN `default_fg_warehouse` varchar(140), ADD COLUMN `default_scrap_warehouse` varchar(140)
+2026-02-22 04:56:32,659 WARNING database DDL Query made to DB:
+ALTER TABLE `tabCompany` MODIFY `enable_perpetual_inventory` tinyint(4) NOT NULL DEFAULT 1, MODIFY `is_group` tinyint(4) NOT NULL DEFAULT 0, MODIFY `auto_exchange_rate_revaluation` tinyint(4) NOT NULL DEFAULT 0, MODIFY `allow_account_creation_against_child_company` tinyint(4) NOT NULL DEFAULT 0, MODIFY `enable_provisional_accounting_for_non_stock_items` tinyint(4) NOT NULL DEFAULT 0, MODIFY `book_advance_payments_in_separate_party_account` tinyint(4) NOT NULL DEFAULT 0, MODIFY `submit_err_jv` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:32,867 WARNING database DDL Query made to DB:
+ALTER TABLE `tabSales Person` MODIFY `enabled` tinyint(4) NOT NULL DEFAULT 1, MODIFY `is_group` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:33,206 WARNING database DDL Query made to DB:
+ALTER TABLE `tabEmail Digest` MODIFY `bank_balance` tinyint(4) NOT NULL DEFAULT 0, MODIFY `pending_quotations` tinyint(4) NOT NULL DEFAULT 0, MODIFY `credit_balance` tinyint(4) NOT NULL DEFAULT 0, MODIFY `issue` tinyint(4) NOT NULL DEFAULT 0, MODIFY `invoiced_amount` tinyint(4) NOT NULL DEFAULT 0, MODIFY `project` tinyint(4) NOT NULL DEFAULT 0, MODIFY `payables` tinyint(4) NOT NULL DEFAULT 0, MODIFY `purchase_orders_items_overdue` tinyint(4) NOT NULL DEFAULT 0, MODIFY `sales_orders_to_bill` tinyint(4) NOT NULL DEFAULT 0, MODIFY `calendar_events` tinyint(4) NOT NULL DEFAULT 0, MODIFY `enabled` tinyint(4) NOT NULL DEFAULT 0, MODIFY `purchase_orders_to_bill` tinyint(4) NOT NULL DEFAULT 0, MODIFY `todo_list` tinyint(4) NOT NULL DEFAULT 0, MODIFY `sales_order` tinyint(4) NOT NULL DEFAULT 0, MODIFY `notifications` tinyint(4) NOT NULL DEFAULT 0, MODIFY `purchase_order` tinyint(4) NOT NULL DEFAULT 0, MODIFY `add_quote` tinyint(4) NOT NULL DEFAULT 0, MODIFY `sales_orders_to_deliver` tinyint(4) NOT NULL DEFAULT 0, MODIFY `income` tinyint(4) NOT NULL DEFAULT 0, MODIFY `purchase_orders_to_receive` tinyint(4) NOT NULL DEFAULT 0, MODIFY `expenses_booked` tinyint(4) NOT NULL DEFAULT 0, MODIFY `sales_invoice` tinyint(4) NOT NULL DEFAULT 0, MODIFY `income_year_to_date` tinyint(4) NOT NULL DEFAULT 0, MODIFY `purchase_invoice` tinyint(4) NOT NULL DEFAULT 0, MODIFY `expense_year_to_date` tinyint(4) NOT NULL DEFAULT 0, MODIFY `new_quotations` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:33,486 WARNING database DDL Query made to DB:
+ALTER TABLE `tabHoliday List` ADD COLUMN `is_half_day` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:33,641 WARNING database DDL Query made to DB:
+ALTER TABLE `tabUOM` MODIFY `common_code` varchar(64), MODIFY `enabled` tinyint(4) NOT NULL DEFAULT 1, MODIFY `must_be_whole_number` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:33,893 WARNING database DDL Query made to DB:
+ALTER TABLE `tabBranch` ADD UNIQUE INDEX IF NOT EXISTS branch (`branch`)
+2026-02-22 04:56:34,073 WARNING database DDL Query made to DB:
+ALTER TABLE `tabCustomer Group` MODIFY `is_group` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:34,482 WARNING database DDL Query made to DB:
+ALTER TABLE `tabDriver` ADD COLUMN `user` varchar(140)
+2026-02-22 04:56:35,031 WARNING database DDL Query made to DB:
+create table `tabTransaction Deletion Record To Delete` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`doctype_name` varchar(140),
+`company_field` varchar(140),
+`document_count` int(11) NOT NULL DEFAULT 0,
+`child_doctypes` text,
+`deleted` tinyint(4) NOT NULL DEFAULT 0,
+parent varchar(140),
+parentfield varchar(140),
+parenttype varchar(140),
+index parent(parent))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-02-22 04:56:35,347 WARNING database DDL Query made to DB:
+ALTER TABLE `tabSupplier Group` MODIFY `is_group` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:35,615 WARNING database DDL Query made to DB:
+ALTER TABLE `tabTerms and Conditions` MODIFY `disabled` tinyint(4) NOT NULL DEFAULT 0, MODIFY `buying` tinyint(4) NOT NULL DEFAULT 1, MODIFY `selling` tinyint(4) NOT NULL DEFAULT 1
+2026-02-22 04:56:35,806 WARNING database DDL Query made to DB:
+ALTER TABLE `tabSales Partner` MODIFY `show_in_website` tinyint(4) NOT NULL DEFAULT 0, MODIFY `referral_code` varchar(64)
+2026-02-22 04:56:36,152 WARNING database DDL Query made to DB:
+create table `tabWorkstation Cost` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`operating_component` varchar(140),
+`operating_cost` decimal(21,9) NOT NULL DEFAULT 0.0,
+parent varchar(140),
+parentfield varchar(140),
+parenttype varchar(140),
+index parent(parent))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-02-22 04:56:36,493 WARNING database DDL Query made to DB:
+ALTER TABLE `tabJob Card` ADD COLUMN `is_subcontracted` tinyint(4) NOT NULL DEFAULT 0, ADD COLUMN `finished_good` varchar(140), ADD COLUMN `semi_fg_bom` varchar(140), ADD COLUMN `manufactured_qty` decimal(21,9) NOT NULL DEFAULT 0.0, ADD COLUMN `source_warehouse` varchar(140), ADD COLUMN `skip_material_transfer` tinyint(4) NOT NULL DEFAULT 0, ADD COLUMN `backflush_from_wip_warehouse` tinyint(4) NOT NULL DEFAULT 0, ADD COLUMN `target_warehouse` varchar(140), ADD COLUMN `operation_row_id` int(11) NOT NULL DEFAULT 0, ADD COLUMN `is_paused` tinyint(4) NOT NULL DEFAULT 0, ADD COLUMN `track_semi_finished_goods` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:36,516 WARNING database DDL Query made to DB:
+ALTER TABLE `tabJob Card` MODIFY `is_corrective_job_card` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:36,749 WARNING database DDL Query made to DB:
+create table `tabSales Forecast Item` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`item_code` varchar(140),
+`item_name` varchar(140),
+`uom` varchar(140),
+`delivery_date` date,
+`forecast_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`adjust_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`demand_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`warehouse` varchar(140),
+parent varchar(140),
+parentfield varchar(140),
+parenttype varchar(140),
+index parent(parent))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-02-22 04:56:37,166 WARNING database DDL Query made to DB:
+ALTER TABLE `tabProduction Plan Item` MODIFY `include_exploded_items` tinyint(4) NOT NULL DEFAULT 1
+2026-02-22 04:56:37,359 WARNING database DDL Query made to DB:
+ALTER TABLE `tabBOM Item` ADD COLUMN `operation_row_id` int(11) NOT NULL DEFAULT 0, ADD COLUMN `is_sub_assembly_item` tinyint(4) NOT NULL DEFAULT 0, ADD COLUMN `is_phantom_item` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:37,381 WARNING database DDL Query made to DB:
+ALTER TABLE `tabBOM Item` MODIFY `allow_alternative_item` tinyint(4) NOT NULL DEFAULT 0, MODIFY `do_not_explode` tinyint(4) NOT NULL DEFAULT 0, MODIFY `is_stock_item` tinyint(4) NOT NULL DEFAULT 0, MODIFY `sourced_by_supplier` tinyint(4) NOT NULL DEFAULT 0, MODIFY `has_variants` tinyint(4) NOT NULL DEFAULT 0, MODIFY `include_item_in_manufacturing` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:37,641 WARNING database DDL Query made to DB:
+ALTER TABLE `tabProduction Plan` ADD COLUMN `reserve_stock` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:37,665 WARNING database DDL Query made to DB:
+ALTER TABLE `tabProduction Plan` MODIFY `include_safety_stock` tinyint(4) NOT NULL DEFAULT 0, MODIFY `include_non_stock_items` tinyint(4) NOT NULL DEFAULT 1, MODIFY `ignore_existing_ordered_qty` tinyint(4) NOT NULL DEFAULT 1, MODIFY `include_subcontracted_items` tinyint(4) NOT NULL DEFAULT 1, MODIFY `skip_available_sub_assembly_item` tinyint(4) NOT NULL DEFAULT 1, MODIFY `consider_minimum_order_qty` tinyint(4) NOT NULL DEFAULT 0, MODIFY `combine_sub_items` tinyint(4) NOT NULL DEFAULT 0, MODIFY `combine_items` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:37,828 WARNING database DDL Query made to DB:
+create table `tabSales Forecast` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`naming_series` varchar(140) DEFAULT 'SF.YY.-.######',
+`company` varchar(140),
+`posting_date` date,
+`from_date` date,
+`frequency` varchar(140) DEFAULT 'Monthly',
+`demand_number` int(11) NOT NULL DEFAULT 6,
+`parent_warehouse` varchar(140),
+`amended_from` varchar(140),
+`status` varchar(140),
+`_user_tags` text,
+`_comments` text,
+`_assign` text,
+`_liked_by` text,
+index `amended_from`(`amended_from`),
+index creation(creation))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-02-22 04:56:37,931 WARNING database DDL Query made to DB:
+create table `tabWorkstation Operating Component` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`component_name` varchar(140) UNIQUE,
+`_user_tags` text,
+`_comments` text,
+`_assign` text,
+`_liked_by` text,
+index creation(creation))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-02-22 04:56:38,105 WARNING database DDL Query made to DB:
+ALTER TABLE `tabBOM Explosion Item` ADD COLUMN `is_sub_assembly_item` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:38,126 WARNING database DDL Query made to DB:
+ALTER TABLE `tabBOM Explosion Item` MODIFY `include_item_in_manufacturing` tinyint(4) NOT NULL DEFAULT 0, MODIFY `sourced_by_supplier` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:38,597 WARNING database DDL Query made to DB:
+ALTER TABLE `tabProduction Plan Sales Order` ADD COLUMN `status` varchar(140)
+2026-02-22 04:56:38,879 WARNING database DDL Query made to DB:
+ALTER TABLE `tabBOM` ADD COLUMN `is_phantom_bom` tinyint(4) NOT NULL DEFAULT 0, ADD COLUMN `track_semi_finished_goods` tinyint(4) NOT NULL DEFAULT 0, ADD COLUMN `default_source_warehouse` varchar(140), ADD COLUMN `default_target_warehouse` varchar(140)
+2026-02-22 04:56:38,901 WARNING database DDL Query made to DB:
+ALTER TABLE `tabBOM` MODIFY `with_operations` tinyint(4) NOT NULL DEFAULT 0, MODIFY `is_default` tinyint(4) NOT NULL DEFAULT 1, MODIFY `fg_based_operating_cost` tinyint(4) NOT NULL DEFAULT 0, MODIFY `show_in_website` tinyint(4) NOT NULL DEFAULT 0, MODIFY `has_variants` tinyint(4) NOT NULL DEFAULT 0, MODIFY `allow_alternative_item` tinyint(4) NOT NULL DEFAULT 0, MODIFY `show_items` tinyint(4) NOT NULL DEFAULT 0, MODIFY `show_operations` tinyint(4) NOT NULL DEFAULT 0, MODIFY `inspection_required` tinyint(4) NOT NULL DEFAULT 0, MODIFY `set_rate_of_sub_assembly_item_based_on_bom` tinyint(4) NOT NULL DEFAULT 1, MODIFY `is_active` tinyint(4) NOT NULL DEFAULT 1
+2026-02-22 04:56:38,919 WARNING database DDL Query made to DB:
+ALTER TABLE `tabBOM` ADD INDEX `bom_creator_index`(`bom_creator`), ADD INDEX `bom_creator_item_index`(`bom_creator_item`)
+2026-02-22 04:56:39,091 WARNING database DDL Query made to DB:
+ALTER TABLE `tabWorkstation Working Hour` MODIFY `enabled` tinyint(4) NOT NULL DEFAULT 1
+2026-02-22 04:56:39,317 WARNING database DDL Query made to DB:
+ALTER TABLE `tabMaterial Request Plan Item` ADD COLUMN `from_bom` varchar(140), ADD COLUMN `main_item_code` varchar(140), ADD COLUMN `stock_reserved_qty` decimal(21,9) NOT NULL DEFAULT 0.0, ADD COLUMN `sub_assembly_item_reference` varchar(140)
+2026-02-22 04:56:39,502 WARNING database DDL Query made to DB:
+ALTER TABLE `tabProduction Plan Sub Assembly Item` ADD COLUMN `required_qty` decimal(21,9) NOT NULL DEFAULT 0.0, ADD COLUMN `sales_order` varchar(140), ADD COLUMN `sales_order_item` varchar(140), ADD COLUMN `stock_reserved_qty` decimal(21,9) NOT NULL DEFAULT 0.0, ADD COLUMN `ordered_qty` decimal(21,9) NOT NULL DEFAULT 0.0
+2026-02-22 04:56:39,761 WARNING database DDL Query made to DB:
+ALTER TABLE `tabProduction Plan Item Reference` MODIFY `qty` decimal(21,9) NOT NULL DEFAULT 0.0
+2026-02-22 04:56:39,897 WARNING database DDL Query made to DB:
+ALTER TABLE `tabRouting` MODIFY `disabled` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:40,103 WARNING database DDL Query made to DB:
+ALTER TABLE `tabWork Order Operation` ADD COLUMN `bom_no` varchar(140), ADD COLUMN `finished_good` varchar(140), ADD COLUMN `is_subcontracted` tinyint(4) NOT NULL DEFAULT 0, ADD COLUMN `skip_material_transfer` tinyint(4) NOT NULL DEFAULT 0, ADD COLUMN `backflush_from_wip_warehouse` tinyint(4) NOT NULL DEFAULT 0, ADD COLUMN `source_warehouse` varchar(140), ADD COLUMN `wip_warehouse` varchar(140), ADD COLUMN `fg_warehouse` varchar(140)
+2026-02-22 04:56:40,289 WARNING database DDL Query made to DB:
+ALTER TABLE `tabWorkstation` ADD COLUMN `disabled` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:40,490 WARNING database DDL Query made to DB:
+ALTER TABLE `tabBOM Operation` ADD COLUMN `finished_good` varchar(140), ADD COLUMN `finished_good_qty` decimal(21,9) NOT NULL DEFAULT 1.0, ADD COLUMN `bom_no` varchar(140), ADD COLUMN `is_subcontracted` tinyint(4) NOT NULL DEFAULT 0, ADD COLUMN `is_final_finished_good` tinyint(4) NOT NULL DEFAULT 0, ADD COLUMN `skip_material_transfer` tinyint(4) NOT NULL DEFAULT 0, ADD COLUMN `backflush_from_wip_warehouse` tinyint(4) NOT NULL DEFAULT 0, ADD COLUMN `source_warehouse` varchar(140), ADD COLUMN `wip_warehouse` varchar(140), ADD COLUMN `fg_warehouse` varchar(140)
+2026-02-22 04:56:40,512 WARNING database DDL Query made to DB:
+ALTER TABLE `tabBOM Operation` MODIFY `set_cost_based_on_bom_qty` tinyint(4) NOT NULL DEFAULT 0, MODIFY `fixed_time` tinyint(4) NOT NULL DEFAULT 0, MODIFY `hour_rate` decimal(21,2) NOT NULL DEFAULT 0.0
+2026-02-22 04:56:40,746 WARNING database DDL Query made to DB:
+create table `tabWorkstation Operating Component Account` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`company` varchar(140),
+`expense_account` varchar(140),
+parent varchar(140),
+parentfield varchar(140),
+parenttype varchar(140),
+index parent(parent))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-02-22 04:56:41,237 WARNING database DDL Query made to DB:
+create table `tabMaster Production Schedule Item` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`item_code` varchar(140),
+`delivery_date` date,
+`cumulative_lead_time` int(11) NOT NULL DEFAULT 0,
+`order_release_date` date,
+`planned_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`warehouse` varchar(140),
+`item_name` varchar(140),
+`bom_no` varchar(140),
+`uom` varchar(140),
+parent varchar(140),
+parentfield varchar(140),
+parenttype varchar(140),
+index parent(parent))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-02-22 04:56:41,537 WARNING database DDL Query made to DB:
+ALTER TABLE `tabBlanket Order` ADD COLUMN `order_no` varchar(140), ADD COLUMN `order_date` date
+2026-02-22 04:56:41,744 WARNING database DDL Query made to DB:
+ALTER TABLE `tabBOM Creator` ADD COLUMN `routing` varchar(140)
+2026-02-22 04:56:41,764 WARNING database DDL Query made to DB:
+ALTER TABLE `tabBOM Creator` MODIFY `set_rate_based_on_warehouse` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:42,196 WARNING database DDL Query made to DB:
+ALTER TABLE `tabWork Order` ADD COLUMN `mps` varchar(140), ADD COLUMN `subcontracting_inward_order` varchar(140), ADD COLUMN `subcontracting_inward_order_item` varchar(140), ADD COLUMN `track_semi_finished_goods` tinyint(4) NOT NULL DEFAULT 0, ADD COLUMN `reserve_stock` tinyint(4) NOT NULL DEFAULT 0, ADD COLUMN `max_producible_qty` decimal(21,9) NOT NULL DEFAULT 0.0, ADD COLUMN `additional_transferred_qty` decimal(21,9) NOT NULL DEFAULT 0.0, ADD COLUMN `disassembled_qty` decimal(21,9) NOT NULL DEFAULT 0.0
+2026-02-22 04:56:42,220 WARNING database DDL Query made to DB:
+ALTER TABLE `tabWork Order` MODIFY `allow_alternative_item` tinyint(4) NOT NULL DEFAULT 0, MODIFY `from_wip_warehouse` tinyint(4) NOT NULL DEFAULT 0, MODIFY `skip_transfer` tinyint(4) NOT NULL DEFAULT 0, MODIFY `has_serial_no` tinyint(4) NOT NULL DEFAULT 0, MODIFY `use_multi_level_bom` tinyint(4) NOT NULL DEFAULT 1, MODIFY `update_consumed_material_cost_in_project` tinyint(4) NOT NULL DEFAULT 1, MODIFY `has_batch_no` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:42,386 WARNING database DDL Query made to DB:
+create table `tabMaster Production Schedule` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`naming_series` varchar(140) DEFAULT 'MPS.YY.-.######',
+`company` varchar(140),
+`posting_date` date,
+`from_date` date,
+`to_date` date,
+`parent_warehouse` varchar(140),
+`sales_forecast` varchar(140),
+`amended_from` varchar(140),
+`_user_tags` text,
+`_comments` text,
+`_assign` text,
+`_liked_by` text,
+index `amended_from`(`amended_from`),
+index creation(creation))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-02-22 04:56:43,135 WARNING database DDL Query made to DB:
+ALTER TABLE `tabBOM Creator Item` ADD COLUMN `is_subcontracted` tinyint(4) NOT NULL DEFAULT 0, ADD COLUMN `is_phantom_item` tinyint(4) NOT NULL DEFAULT 0, ADD COLUMN `operation` varchar(140)
+2026-02-22 04:56:43,155 WARNING database DDL Query made to DB:
+ALTER TABLE `tabBOM Creator Item` MODIFY `is_expandable` tinyint(4) NOT NULL DEFAULT 0, MODIFY `do_not_explode` tinyint(4) NOT NULL DEFAULT 1, MODIFY `bom_created` tinyint(4) NOT NULL DEFAULT 0, MODIFY `sourced_by_supplier` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:43,317 WARNING database DDL Query made to DB:
+ALTER TABLE `tabOperation` MODIFY `is_corrective_operation` tinyint(4) NOT NULL DEFAULT 0, MODIFY `create_job_card_based_on_batch_size` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:43,471 WARNING database DDL Query made to DB:
+ALTER TABLE `tabJob Card Item` ADD COLUMN `consumed_qty` decimal(21,9) NOT NULL DEFAULT 0.0
+2026-02-22 04:56:43,491 WARNING database DDL Query made to DB:
+ALTER TABLE `tabJob Card Item` MODIFY `allow_alternative_item` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:43,663 WARNING database DDL Query made to DB:
+ALTER TABLE `tabWork Order Item` ADD COLUMN `operation_row_id` int(11) NOT NULL DEFAULT 0, ADD COLUMN `stock_uom` varchar(140), ADD COLUMN `stock_reserved_qty` decimal(21,9) NOT NULL DEFAULT 0.0, ADD COLUMN `is_additional_item` tinyint(4) NOT NULL DEFAULT 0, ADD COLUMN `is_customer_provided_item` tinyint(4) NOT NULL DEFAULT 0, ADD COLUMN `voucher_detail_reference` varchar(140)
+2026-02-22 04:56:43,685 WARNING database DDL Query made to DB:
+ALTER TABLE `tabWork Order Item` MODIFY `include_item_in_manufacturing` tinyint(4) NOT NULL DEFAULT 0, MODIFY `allow_alternative_item` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:44,240 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPick List Item` ADD COLUMN `delivered_qty` decimal(21,9) NOT NULL DEFAULT 0.0, ADD COLUMN `actual_qty` decimal(21,9) NOT NULL DEFAULT 0.0, ADD COLUMN `company_total_stock` decimal(21,9) NOT NULL DEFAULT 0.0
+2026-02-22 04:56:44,264 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPick List Item` MODIFY `use_serial_batch_fields` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:44,282 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPick List Item` ADD INDEX `item_code_index`(`item_code`), ADD INDEX `material_request_index`(`material_request`)
+2026-02-22 04:56:44,466 WARNING database DDL Query made to DB:
+ALTER TABLE `tabQuality Inspection Reading` MODIFY `numeric` tinyint(4) NOT NULL DEFAULT 1, MODIFY `formula_based_criteria` tinyint(4) NOT NULL DEFAULT 0, MODIFY `manual_inspection` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:44,964 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPacking Slip Item` MODIFY `page_break` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:45,129 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPutaway Rule` MODIFY `disable` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:45,287 WARNING database DDL Query made to DB:
+ALTER TABLE `tabItem Variant Attribute` ADD COLUMN `disabled` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:45,310 WARNING database DDL Query made to DB:
+ALTER TABLE `tabItem Variant Attribute` MODIFY `numeric_values` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:45,485 WARNING database DDL Query made to DB:
+ALTER TABLE `tabBin` ADD COLUMN `company` varchar(140)
+2026-02-22 04:56:45,651 WARNING database DDL Query made to DB:
+ALTER TABLE `tabItem Alternative` MODIFY `two_way` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:45,934 WARNING database DDL Query made to DB:
+ALTER TABLE `tabStock Entry Detail` ADD COLUMN `against_fg` varchar(140), ADD COLUMN `customer_provided_item_cost` decimal(21,9) NOT NULL DEFAULT 0.0, ADD COLUMN `landed_cost_voucher_amount` decimal(21,9) NOT NULL DEFAULT 0.0, ADD COLUMN `scio_detail` varchar(140)
+2026-02-22 04:56:45,982 WARNING database DDL Query made to DB:
+ALTER TABLE `tabStock Entry Detail` MODIFY `retain_sample` tinyint(4) NOT NULL DEFAULT 0, MODIFY `is_finished_item` tinyint(4) NOT NULL DEFAULT 0, MODIFY `set_basic_rate_manually` tinyint(4) NOT NULL DEFAULT 0, MODIFY `allow_zero_valuation_rate` tinyint(4) NOT NULL DEFAULT 0, MODIFY `has_item_scanned` tinyint(4) NOT NULL DEFAULT 0, MODIFY `allow_alternative_item` tinyint(4) NOT NULL DEFAULT 0, MODIFY `use_serial_batch_fields` tinyint(4) NOT NULL DEFAULT 0, MODIFY `is_scrap_item` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:46,008 WARNING database DDL Query made to DB:
+ALTER TABLE `tabStock Entry Detail` ADD INDEX `serial_and_batch_bundle_index`(`serial_and_batch_bundle`), ADD INDEX `against_stock_entry_index`(`against_stock_entry`), ADD INDEX `ste_detail_index`(`ste_detail`), ADD INDEX `scio_detail_index`(`scio_detail`)
+2026-02-22 04:56:46,348 WARNING database DDL Query made to DB:
+ALTER TABLE `tabStock Entry` ADD COLUMN `subcontracting_inward_order` varchar(140), ADD COLUMN `asset_repair` varchar(140), ADD COLUMN `is_additional_transfer_entry` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:46,384 WARNING database DDL Query made to DB:
+ALTER TABLE `tabStock Entry` MODIFY `apply_putaway_rule` tinyint(4) NOT NULL DEFAULT 0, MODIFY `use_multi_level_bom` tinyint(4) NOT NULL DEFAULT 1, MODIFY `add_to_transit` tinyint(4) NOT NULL DEFAULT 0, MODIFY `is_return` tinyint(4) NOT NULL DEFAULT 0, MODIFY `inspection_required` tinyint(4) NOT NULL DEFAULT 0, MODIFY `from_bom` tinyint(4) NOT NULL DEFAULT 0, MODIFY `set_posting_time` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:46,696 WARNING database DDL Query made to DB:
+ALTER TABLE `tabLanded Cost Voucher` ADD COLUMN `total_vendor_invoices_cost` decimal(21,9) NOT NULL DEFAULT 0.0
+2026-02-22 04:56:47,187 WARNING database DDL Query made to DB:
+ALTER TABLE `tabDelivery Note Item` ADD COLUMN `distributed_discount_amount` decimal(21,9) NOT NULL DEFAULT 0.0, ADD COLUMN `against_pick_list` varchar(140), ADD COLUMN `company_total_stock` decimal(21,9) NOT NULL DEFAULT 0.0
+2026-02-22 04:56:47,319 WARNING database DDL Query made to DB:
+ALTER TABLE `tabDelivery Note Item` MODIFY `incoming_rate` decimal(21,6) NOT NULL DEFAULT 0.0, MODIFY `grant_commission` tinyint(4) NOT NULL DEFAULT 0, MODIFY `allow_zero_valuation_rate` tinyint(4) NOT NULL DEFAULT 0, MODIFY `has_item_scanned` tinyint(4) NOT NULL DEFAULT 0, MODIFY `page_break` tinyint(4) NOT NULL DEFAULT 0, MODIFY `is_free_item` tinyint(4) NOT NULL DEFAULT 0, MODIFY `use_serial_batch_fields` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:47,339 WARNING database DDL Query made to DB:
+ALTER TABLE `tabDelivery Note Item` ADD INDEX `against_pick_list_index`(`against_pick_list`)
+2026-02-22 04:56:47,840 WARNING database DDL Query made to DB:
+ALTER TABLE `tabStock Ledger Entry` MODIFY `auto_created_serial_and_batch_bundle` tinyint(4) NOT NULL DEFAULT 0, MODIFY `recalculate_rate` tinyint(4) NOT NULL DEFAULT 0, MODIFY `is_cancelled` tinyint(4) NOT NULL DEFAULT 0, MODIFY `is_adjustment_entry` tinyint(4) NOT NULL DEFAULT 0, MODIFY `has_serial_no` tinyint(4) NOT NULL DEFAULT 0, MODIFY `to_rename` tinyint(4) NOT NULL DEFAULT 1, MODIFY `has_batch_no` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:47,863 WARNING database DDL Query made to DB:
+ALTER TABLE `tabStock Ledger Entry` ADD INDEX `voucher_type_index`(`voucher_type`)
+2026-02-22 04:56:47,883 WARNING database DDL Query made to DB:
+ALTER TABLE `tabStock Ledger Entry` DROP INDEX `warehouse`, DROP INDEX `item_code`
+2026-02-22 04:56:47,937 WARNING database DDL Query made to DB:
+ALTER TABLE `tabStock Ledger Entry`
+				ADD INDEX IF NOT EXISTS `item_code_warehouse_posting_datetime_creation_index`(item_code, warehouse, posting_datetime, creation)
+2026-02-22 04:56:48,225 WARNING database DDL Query made to DB:
+ALTER TABLE `tabRepost Item Valuation` ADD COLUMN `reposting_reference` varchar(140), ADD COLUMN `repost_only_accounting_ledgers` tinyint(4) NOT NULL DEFAULT 0, ADD COLUMN `recreate_stock_ledgers` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:48,256 WARNING database DDL Query made to DB:
+ALTER TABLE `tabRepost Item Valuation` MODIFY `allow_negative_stock` tinyint(4) NOT NULL DEFAULT 1, MODIFY `allow_zero_rate` tinyint(4) NOT NULL DEFAULT 0, MODIFY `via_landed_cost_voucher` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:48,482 WARNING database DDL Query made to DB:
+ALTER TABLE `tabStock Reconciliation` MODIFY `set_posting_time` tinyint(4) NOT NULL DEFAULT 0, MODIFY `scan_mode` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:48,613 WARNING database DDL Query made to DB:
+ALTER TABLE `tabStock Entry Type` ADD COLUMN `is_standard` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:48,633 WARNING database DDL Query made to DB:
+ALTER TABLE `tabStock Entry Type` MODIFY `add_to_transit` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:48,970 WARNING database DDL Query made to DB:
+ALTER TABLE `tabMaterial Request` ADD COLUMN `auto_created_via_reorder` tinyint(4) NOT NULL DEFAULT 0, ADD COLUMN `buying_price_list` varchar(140)
+2026-02-22 04:56:49,135 WARNING database DDL Query made to DB:
+ALTER TABLE `tabLanded Cost Item` ADD COLUMN `stock_entry_item` varchar(140)
+2026-02-22 04:56:49,153 WARNING database DDL Query made to DB:
+ALTER TABLE `tabLanded Cost Item` MODIFY `is_fixed_asset` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:49,449 WARNING database DDL Query made to DB:
+ALTER TABLE `tabShipment Parcel Template` MODIFY `weight` decimal(21,1) NOT NULL DEFAULT 0.0
+2026-02-22 04:56:50,105 WARNING database DDL Query made to DB:
+ALTER TABLE `tabDelivery Note` ADD COLUMN `company_contact_person` varchar(140), ADD COLUMN `delivery_trip` varchar(140), ADD COLUMN `utm_source` varchar(140), ADD COLUMN `utm_campaign` varchar(140), ADD COLUMN `utm_medium` varchar(140), ADD COLUMN `utm_content` varchar(140)
+2026-02-22 04:56:50,149 WARNING database DDL Query made to DB:
+ALTER TABLE `tabDelivery Note` MODIFY `set_posting_time` tinyint(4) NOT NULL DEFAULT 0, MODIFY `is_return` tinyint(4) NOT NULL DEFAULT 0, MODIFY `group_same_items` tinyint(4) NOT NULL DEFAULT 0, MODIFY `is_internal_customer` tinyint(4) NOT NULL DEFAULT 0, MODIFY `print_without_amount` tinyint(4) NOT NULL DEFAULT 0, MODIFY `ignore_pricing_rule` tinyint(4) NOT NULL DEFAULT 0, MODIFY `issue_credit_note` tinyint(4) NOT NULL DEFAULT 0, MODIFY `disable_rounded_total` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:50,475 WARNING database DDL Query made to DB:
+create table `tabStock Closing Balance` (
+			name varchar(140) primary key,
+			creation datetime(6),
+			modified datetime(6),
+			modified_by varchar(140),
+			owner varchar(140),
+			docstatus tinyint not null default '0',
+			idx int not null default '0',
+			`item_code` varchar(140),
+`warehouse` varchar(140),
+`batch_no` varchar(140),
+`posting_date` date,
+`posting_time` time(6),
+`posting_datetime` datetime(6),
+`actual_qty` decimal(21,9) NOT NULL DEFAULT 0.0,
+`valuation_rate` decimal(21,9) NOT NULL DEFAULT 0.0,
+`stock_value` decimal(21,9) NOT NULL DEFAULT 0.0,
+`stock_value_difference` decimal(21,9) NOT NULL DEFAULT 0.0,
+`company` varchar(140),
+`stock_closing_entry` varchar(140),
+`item_name` varchar(140),
+`item_group` varchar(140),
+`stock_uom` varchar(140),
+`inventory_dimension_key` text,
+`fifo_queue` longtext,
+`_user_tags` text,
+`_comments` text,
+`_assign` text,
+`_liked_by` text,
+index `item_code`(`item_code`),
+index `warehouse`(`warehouse`),
+index `batch_no`(`batch_no`),
+index `posting_date`(`posting_date`),
+index `posting_datetime`(`posting_datetime`),
+index `company`(`company`),
+index `stock_closing_entry`(`stock_closing_entry`),
+index creation(creation))
+			ENGINE=InnoDB
+			ROW_FORMAT=DYNAMIC
+			CHARACTER SET=utf8mb4
+			COLLATE=utf8mb4_unicode_ci
+2026-02-22 04:56:50,703 WARNING database DDL Query made to DB:
+ALTER TABLE `tabSerial No` ADD COLUMN `customer` varchar(140), ADD COLUMN `reference_doctype` varchar(140), ADD COLUMN `posting_date` date, ADD COLUMN `reference_name` varchar(140)
+2026-02-22 04:56:50,759 WARNING database DDL Query made to DB:
+ALTER TABLE `tabSerial No`
+				ADD INDEX IF NOT EXISTS `item_code_warehouse_index`(item_code, warehouse)
+2026-02-22 04:56:50,966 WARNING database DDL Query made to DB:
+ALTER TABLE `tabShipment` ADD COLUMN `total_weight` decimal(21,9) NOT NULL DEFAULT 0.0
+2026-02-22 04:56:50,987 WARNING database DDL Query made to DB:
+ALTER TABLE `tabShipment` MODIFY `delivery_address` longtext, MODIFY `delivery_contact` longtext, MODIFY `value_of_goods` decimal(21,2) NOT NULL DEFAULT 0.0, MODIFY `pickup_contact` longtext, MODIFY `pickup_address` longtext, MODIFY `shipment_amount` decimal(21,2) NOT NULL DEFAULT 0.0
+2026-02-22 04:56:51,317 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPacked Item` ADD COLUMN `delivered_by_supplier` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:51,339 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPacked Item` MODIFY `page_break` tinyint(4) NOT NULL DEFAULT 0, MODIFY `use_serial_batch_fields` tinyint(4) NOT NULL DEFAULT 0
+2026-02-22 04:56:51,355 WARNING database DDL Query made to DB:
+ALTER TABLE `tabPacked Item` ADD INDEX `parent_detail_docname_index`(`parent_detail_docname`)
+2026-02-22 04:56:51,630 WARNING database DDL Query made to DB:
+ALTER TABLE `tabItem Attribute` ADD COLUMN `disabled` tinyint(4) NOT NULL DEFAULT 0

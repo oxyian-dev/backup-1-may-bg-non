@@ -1,0 +1,783 @@
+2026-03-25 18:36:02,770 ERROR scheduler Skipped queueing erpnext.manufacturing.doctype.bom_update_tool.bom_update_tool.auto_update_latest_price_in_all_boms because it was found in queue for newbgnon
+2026-03-25 18:36:02,792 ERROR scheduler Skipped queueing frappe.desk.utils.delete_old_exported_report_files because it was found in queue for newbgnon
+2026-03-26 13:53:42,156 ERROR scheduler Skipped queueing frappe.email.doctype.notification.notification.trigger_offset_alerts because it was found in queue for newbgnon
+2026-03-26 13:53:42,414 ERROR scheduler Skipped queueing frappe.integrations.doctype.google_calendar.google_calendar.sync because it was found in queue for newbgnon
+2026-03-26 13:53:42,426 ERROR scheduler Skipped queueing frappe.email.doctype.email_account.email_account.notify_unreplied because it was found in queue for newbgnon
+2026-03-26 13:53:42,457 ERROR scheduler Skipped queueing frappe.utils.global_search.sync_global_search because it was found in queue for newbgnon
+2026-03-26 13:53:42,679 ERROR scheduler Skipped queueing erpnext.accounts.doctype.process_payment_reconciliation.process_payment_reconciliation.trigger_reconciliation_for_queued_docs because it was found in queue for newbgnon
+2026-03-26 13:53:42,699 ERROR scheduler Skipped queueing frappe.email.queue.flush because it was found in queue for newbgnon
+2026-03-26 13:53:42,923 ERROR scheduler Skipped queueing frappe.automation.doctype.reminder.reminder.send_reminders because it was found in queue for newbgnon
+2026-03-26 13:53:43,174 ERROR scheduler Skipped queueing frappe.model.utils.link_count.update_link_count because it was found in queue for newbgnon
+2026-03-26 13:53:43,197 ERROR scheduler Skipped queueing erpnext.manufacturing.doctype.bom_update_log.bom_update_log.resume_bom_cost_update_jobs because it was found in queue for newbgnon
+2026-03-26 13:53:43,205 ERROR scheduler Skipped queueing frappe.deferred_insert.save_to_db because it was found in queue for newbgnon
+2026-03-26 13:53:43,415 ERROR scheduler Skipped queueing frappe.email.queue.retry_sending_emails because it was found in queue for newbgnon
+2026-03-26 13:53:43,432 ERROR scheduler Skipped queueing frappe.utils.telemetry.pulse.client.send_queued_events because it was found in queue for newbgnon
+2026-03-26 13:53:43,455 ERROR scheduler Skipped queueing frappe.monitor.flush because it was found in queue for newbgnon
+2026-03-26 20:03:09,243 ERROR scheduler Skipped queueing frappe.utils.telemetry.pulse.client.send_queued_events because it was found in queue for newbgnon
+2026-03-26 20:03:10,013 ERROR scheduler Skipped queueing erpnext.accounts.doctype.process_payment_reconciliation.process_payment_reconciliation.trigger_reconciliation_for_queued_docs because it was found in queue for newbgnon
+2026-03-26 20:03:11,004 ERROR scheduler Skipped queueing frappe.deferred_insert.save_to_db because it was found in queue for newbgnon
+2026-03-26 20:03:11,017 ERROR scheduler Skipped queueing frappe.automation.doctype.reminder.reminder.send_reminders because it was found in queue for newbgnon
+2026-03-26 20:03:11,030 ERROR scheduler Skipped queueing frappe.model.utils.link_count.update_link_count because it was found in queue for newbgnon
+2026-03-26 20:03:11,245 ERROR scheduler Skipped queueing frappe.email.doctype.email_account.email_account.notify_unreplied because it was found in queue for newbgnon
+2026-03-26 20:03:11,257 ERROR scheduler Skipped queueing frappe.utils.global_search.sync_global_search because it was found in queue for newbgnon
+2026-03-26 20:03:11,282 ERROR scheduler Skipped queueing erpnext.manufacturing.doctype.bom_update_log.bom_update_log.resume_bom_cost_update_jobs because it was found in queue for newbgnon
+2026-03-26 20:04:01,271 ERROR scheduler Skipped queueing frappe.monitor.flush because it was found in queue for newbgnon
+2026-03-26 20:04:01,495 ERROR scheduler Skipped queueing frappe.deferred_insert.save_to_db because it was found in queue for newbgnon
+2026-03-26 20:04:01,529 ERROR scheduler Skipped queueing frappe.integrations.doctype.google_calendar.google_calendar.sync because it was found in queue for newbgnon
+2026-03-26 20:04:01,741 ERROR scheduler Skipped queueing frappe.email.doctype.email_account.email_account.pull because it was found in queue for newbgnon
+2026-03-26 20:04:01,743 ERROR scheduler Skipped queueing frappe.email.queue.retry_sending_emails because it was found in queue for newbgnon
+2026-03-26 20:04:01,746 ERROR scheduler Skipped queueing erpnext.stock.doctype.repost_item_valuation.repost_item_valuation.run_parallel_reposting because it was found in queue for newbgnon
+2026-03-26 20:04:01,751 ERROR scheduler Skipped queueing erpnext.accounts.doctype.gl_entry.gl_entry.rename_gle_sle_docs because it was found in queue for newbgnon
+2026-03-27 00:04:00,987 ERROR scheduler Skipped queueing frappe.model.utils.link_count.update_link_count because it was found in queue for newbgnon
+2026-03-27 00:04:01,203 ERROR scheduler Skipped queueing frappe.monitor.flush because it was found in queue for newbgnon
+2026-03-27 00:04:01,208 ERROR scheduler Skipped queueing erpnext.stock.doctype.repost_item_valuation.repost_item_valuation.run_parallel_reposting because it was found in queue for newbgnon
+2026-03-27 00:04:01,218 ERROR scheduler Skipped queueing frappe.email.queue.retry_sending_emails because it was found in queue for newbgnon
+2026-03-27 00:30:33,971 ERROR scheduler Exception in Enqueue Events for Site newbgnon
+Traceback (most recent call last):
+  File "/home/oxyiandev/frappe/octopos/apps/frappe/frappe/utils/scheduler.py", line 120, in enqueue_events_for_site
+    enqueue_events()
+    ~~~~~~~~~~~~~~^^
+  File "/home/oxyiandev/frappe/octopos/apps/frappe/frappe/utils/scheduler.py", line 135, in enqueue_events
+    all_jobs = frappe.get_all("Scheduled Job Type", filters={"stopped": 0}, fields="*")
+  File "/home/oxyiandev/frappe/octopos/apps/frappe/frappe/__init__.py", line 1382, in get_all
+    return get_list(doctype, *args, **kwargs)
+  File "/home/oxyiandev/frappe/octopos/apps/frappe/frappe/__init__.py", line 1357, in get_list
+    return frappe.model.qb_query.DatabaseQuery(doctype).execute(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/oxyiandev/frappe/octopos/apps/frappe/frappe/model/qb_query.py", line 212, in execute
+    result = query.run(debug=debug, as_dict=not as_list, update=update)
+  File "/home/oxyiandev/frappe/octopos/apps/frappe/frappe/query_builder/utils.py", line 131, in execute_query
+    result = frappe.local.db.sql(query, params, *args, **kwargs)  # nosemgrep
+  File "/home/oxyiandev/frappe/octopos/apps/frappe/frappe/database/database.py", line 249, in sql
+    self.connect()
+    ~~~~~~~~~~~~^^
+  File "/home/oxyiandev/frappe/octopos/apps/frappe/frappe/database/database.py", line 147, in connect
+    self.get_connection()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "/home/oxyiandev/frappe/octopos/apps/frappe/frappe/database/mariadb/mysqlclient.py", line 109, in get_connection
+    conn = self._get_connection()
+  File "/home/oxyiandev/frappe/octopos/apps/frappe/frappe/database/mariadb/mysqlclient.py", line 114, in _get_connection
+    return self.create_connection()
+           ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/oxyiandev/frappe/octopos/apps/frappe/frappe/database/mariadb/mysqlclient.py", line 117, in create_connection
+    return MySQLdb.connect(**self.get_connection_settings())
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/oxyiandev/frappe/octopos/env/lib/python3.14/site-packages/MySQLdb/__init__.py", line 121, in Connect
+    return Connection(*args, **kwargs)
+  File "/home/oxyiandev/frappe/octopos/env/lib/python3.14/site-packages/MySQLdb/connections.py", line 200, in __init__
+    super().__init__(*args, **kwargs2)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+MySQLdb.OperationalError: (2002, "Can't connect to server on '127.0.0.1' (115)")
+2026-03-27 20:37:51,527 ERROR scheduler Skipped queueing frappe.email.doctype.email_account.email_account.pull because it was found in queue for newbgnon
+2026-03-27 20:39:26,275 ERROR scheduler Skipped queueing frappe.email.queue.retry_sending_emails because it was found in queue for newbgnon
+2026-03-27 20:41:16,302 ERROR scheduler Skipped queueing frappe.desk.utils.delete_old_exported_report_files because it was found in queue for newbgnon
+2026-03-27 20:41:21,553 ERROR scheduler Skipped queueing frappe.twofactor.delete_all_barcodes_for_users because it was found in queue for newbgnon
+2026-03-27 20:41:26,025 ERROR scheduler Skipped queueing frappe.email.doctype.email_account.email_account.notify_unreplied because it was found in queue for newbgnon
+2026-03-27 20:41:30,533 ERROR scheduler Skipped queueing frappe.core.doctype.prepared_report.prepared_report.expire_stalled_report because it was found in queue for newbgnon
+2026-03-27 20:41:38,806 ERROR scheduler Skipped queueing frappe.model.utils.link_count.update_link_count because it was found in queue for newbgnon
+2026-03-27 20:41:40,790 ERROR scheduler Skipped queueing frappe.website.doctype.personal_data_deletion_request.personal_data_deletion_request.process_data_deletion_request because it was found in queue for newbgnon
+2026-03-27 20:41:49,561 ERROR scheduler Skipped queueing frappe.email.queue.flush because it was found in queue for newbgnon
+2026-03-27 20:41:51,323 ERROR scheduler Skipped queueing erpnext.projects.doctype.project.project.hourly_reminder because it was found in queue for newbgnon
+2026-03-27 20:41:53,547 ERROR scheduler Skipped queueing erpnext.manufacturing.doctype.bom_update_log.bom_update_log.resume_bom_cost_update_jobs because it was found in queue for newbgnon
+2026-03-27 20:42:05,547 ERROR scheduler Skipped queueing frappe.integrations.doctype.google_calendar.google_calendar.sync because it was found in queue for newbgnon
+2026-03-27 20:42:09,767 ERROR scheduler Skipped queueing frappe.desk.form.document_follow.send_hourly_updates because it was found in queue for newbgnon
+2026-03-27 20:42:21,272 ERROR scheduler Skipped queueing erpnext.utilities.bulk_transaction.retry because it was found in queue for newbgnon
+2026-03-27 20:42:26,798 ERROR scheduler Skipped queueing frappe.deferred_insert.save_to_db because it was found in queue for newbgnon
+2026-03-27 20:42:35,278 ERROR scheduler Skipped queueing erpnext.accounts.doctype.process_payment_reconciliation.process_payment_reconciliation.trigger_reconciliation_for_queued_docs because it was found in queue for newbgnon
+2026-03-27 20:42:38,274 ERROR scheduler Skipped queueing frappe.oauth.delete_oauth2_data because it was found in queue for newbgnon
+2026-03-27 20:42:40,304 ERROR scheduler Skipped queueing erpnext.stock.doctype.repost_item_valuation.repost_item_valuation.repost_entries because it was found in queue for newbgnon
+2026-03-27 20:42:43,291 ERROR scheduler Skipped queueing erpnext.stock.doctype.repost_item_valuation.repost_item_valuation.run_parallel_reposting because it was found in queue for newbgnon
+2026-03-27 20:42:47,798 ERROR scheduler Skipped queueing frappe.automation.doctype.reminder.reminder.send_reminders because it was found in queue for newbgnon
+2026-03-27 20:42:52,773 ERROR scheduler Skipped queueing erpnext.projects.doctype.project.project.project_status_update_reminder because it was found in queue for newbgnon
+2026-03-27 20:43:00,061 ERROR scheduler Skipped queueing frappe.monitor.flush because it was found in queue for newbgnon
+2026-03-27 20:43:04,316 ERROR scheduler Skipped queueing frappe.model.utils.user_settings.sync_user_settings because it was found in queue for newbgnon
+2026-03-27 20:43:10,301 ERROR scheduler Skipped queueing erpnext.erpnext_integrations.doctype.plaid_settings.plaid_settings.automatic_synchronization because it was found in queue for newbgnon
+2026-03-27 20:43:10,817 ERROR scheduler Skipped queueing frappe.website.doctype.web_page.web_page.check_publish_status because it was found in queue for newbgnon
+2026-03-27 20:43:11,050 ERROR scheduler Skipped queueing frappe.utils.global_search.sync_global_search because it was found in queue for newbgnon
+2026-03-27 20:43:11,073 ERROR scheduler Skipped queueing erpnext.projects.doctype.project.project.collect_project_status because it was found in queue for newbgnon
+2026-03-27 20:43:11,279 ERROR scheduler Skipped queueing erpnext.utilities.doctype.video.video.update_youtube_data because it was found in queue for newbgnon
+2026-03-27 20:43:11,300 ERROR scheduler Skipped queueing frappe.email.doctype.notification.notification.trigger_offset_alerts because it was found in queue for newbgnon
+2026-03-27 20:43:11,312 ERROR scheduler Skipped queueing frappe.desk.page.backups.backups.delete_downloadable_backups because it was found in queue for newbgnon
+2026-03-27 20:44:18,308 ERROR scheduler Skipped queueing erpnext.manufacturing.doctype.bom_update_log.bom_update_log.resume_bom_cost_update_jobs because it was found in queue for newbgnon
+2026-03-27 20:44:21,823 ERROR scheduler Skipped queueing frappe.email.queue.flush because it was found in queue for newbgnon
+2026-03-27 20:44:37,064 ERROR scheduler Skipped queueing frappe.email.doctype.notification.notification.trigger_offset_alerts because it was found in queue for newbgnon
+2026-03-27 20:44:37,539 ERROR scheduler Skipped queueing frappe.website.doctype.web_page.web_page.check_publish_status because it was found in queue for newbgnon
+2026-03-27 20:44:37,565 ERROR scheduler Skipped queueing frappe.model.utils.user_settings.sync_user_settings because it was found in queue for newbgnon
+2026-03-27 20:44:37,781 ERROR scheduler Skipped queueing frappe.desk.form.document_follow.send_hourly_updates because it was found in queue for newbgnon
+2026-03-27 20:44:37,785 ERROR scheduler Skipped queueing frappe.automation.doctype.reminder.reminder.send_reminders because it was found in queue for newbgnon
+2026-03-27 20:44:37,787 ERROR scheduler Skipped queueing frappe.email.queue.retry_sending_emails because it was found in queue for newbgnon
+2026-03-27 20:44:37,791 ERROR scheduler Skipped queueing frappe.website.doctype.personal_data_deletion_request.personal_data_deletion_request.process_data_deletion_request because it was found in queue for newbgnon
+2026-03-27 20:44:37,792 ERROR scheduler Skipped queueing frappe.core.doctype.prepared_report.prepared_report.expire_stalled_report because it was found in queue for newbgnon
+2026-03-27 20:44:37,795 ERROR scheduler Skipped queueing erpnext.accounts.doctype.process_payment_reconciliation.process_payment_reconciliation.trigger_reconciliation_for_queued_docs because it was found in queue for newbgnon
+2026-03-27 20:44:37,797 ERROR scheduler Skipped queueing frappe.email.doctype.email_account.email_account.notify_unreplied because it was found in queue for newbgnon
+2026-03-27 20:44:37,799 ERROR scheduler Skipped queueing frappe.oauth.delete_oauth2_data because it was found in queue for newbgnon
+2026-03-27 20:44:37,802 ERROR scheduler Skipped queueing frappe.integrations.doctype.google_calendar.google_calendar.sync because it was found in queue for newbgnon
+2026-03-27 20:44:37,805 ERROR scheduler Skipped queueing erpnext.projects.doctype.project.project.hourly_reminder because it was found in queue for newbgnon
+2026-03-27 20:44:37,806 ERROR scheduler Skipped queueing frappe.utils.telemetry.pulse.client.send_queued_events because it was found in queue for newbgnon
+2026-03-27 20:44:37,809 ERROR scheduler Skipped queueing frappe.desk.utils.delete_old_exported_report_files because it was found in queue for newbgnon
+2026-03-27 20:44:37,811 ERROR scheduler Skipped queueing frappe.utils.global_search.sync_global_search because it was found in queue for newbgnon
+2026-03-27 20:44:37,815 ERROR scheduler Skipped queueing frappe.deferred_insert.save_to_db because it was found in queue for newbgnon
+2026-03-27 20:44:37,819 ERROR scheduler Skipped queueing frappe.email.doctype.email_account.email_account.pull because it was found in queue for newbgnon
+2026-03-27 20:44:37,821 ERROR scheduler Skipped queueing frappe.desk.page.backups.backups.delete_downloadable_backups because it was found in queue for newbgnon
+2026-03-27 20:44:37,824 ERROR scheduler Skipped queueing erpnext.projects.doctype.project.project.collect_project_status because it was found in queue for newbgnon
+2026-03-27 20:44:39,078 ERROR scheduler Skipped queueing erpnext.projects.doctype.project.project.project_status_update_reminder because it was found in queue for newbgnon
+2026-03-27 20:44:40,054 ERROR scheduler Skipped queueing erpnext.utilities.doctype.video.video.update_youtube_data because it was found in queue for newbgnon
+2026-03-27 20:44:41,027 ERROR scheduler Skipped queueing frappe.model.utils.link_count.update_link_count because it was found in queue for newbgnon
+2026-03-27 20:44:41,269 ERROR scheduler Skipped queueing erpnext.erpnext_integrations.doctype.plaid_settings.plaid_settings.automatic_synchronization because it was found in queue for newbgnon
+2026-03-27 20:44:41,297 ERROR scheduler Skipped queueing erpnext.stock.doctype.repost_item_valuation.repost_item_valuation.repost_entries because it was found in queue for newbgnon
+2026-03-27 20:44:41,304 ERROR scheduler Skipped queueing erpnext.stock.doctype.repost_item_valuation.repost_item_valuation.run_parallel_reposting because it was found in queue for newbgnon
+2026-03-27 20:44:41,327 ERROR scheduler Skipped queueing erpnext.utilities.bulk_transaction.retry because it was found in queue for newbgnon
+2026-03-27 20:51:52,535 ERROR scheduler Skipped queueing frappe.website.doctype.personal_data_deletion_request.personal_data_deletion_request.process_data_deletion_request because it was found in queue for newbgnon
+2026-03-27 20:51:56,279 ERROR scheduler Skipped queueing frappe.monitor.flush because it was found in queue for newbgnon
+2026-03-27 20:52:00,807 ERROR scheduler Skipped queueing frappe.email.queue.flush because it was found in queue for newbgnon
+2026-03-27 20:52:02,543 ERROR scheduler Skipped queueing frappe.oauth.delete_oauth2_data because it was found in queue for newbgnon
+2026-03-27 20:52:02,828 ERROR scheduler Skipped queueing frappe.deferred_insert.save_to_db because it was found in queue for newbgnon
+2026-03-27 20:52:03,077 ERROR scheduler Skipped queueing frappe.model.utils.user_settings.sync_user_settings because it was found in queue for newbgnon
+2026-03-27 20:52:03,318 ERROR scheduler Skipped queueing frappe.utils.global_search.sync_global_search because it was found in queue for newbgnon
+2026-03-27 20:52:03,537 ERROR scheduler Skipped queueing erpnext.manufacturing.doctype.bom_update_log.bom_update_log.resume_bom_cost_update_jobs because it was found in queue for newbgnon
+2026-03-27 20:52:03,567 ERROR scheduler Skipped queueing erpnext.projects.doctype.project.project.project_status_update_reminder because it was found in queue for newbgnon
+2026-03-27 20:52:03,576 ERROR scheduler Skipped queueing frappe.email.doctype.email_account.email_account.notify_unreplied because it was found in queue for newbgnon
+2026-03-27 20:52:03,799 ERROR scheduler Skipped queueing erpnext.erpnext_integrations.doctype.plaid_settings.plaid_settings.automatic_synchronization because it was found in queue for newbgnon
+2026-03-27 20:52:04,028 ERROR scheduler Skipped queueing erpnext.accounts.doctype.process_payment_reconciliation.process_payment_reconciliation.trigger_reconciliation_for_queued_docs because it was found in queue for newbgnon
+2026-03-27 20:52:04,031 ERROR scheduler Skipped queueing frappe.desk.utils.delete_old_exported_report_files because it was found in queue for newbgnon
+2026-03-27 20:52:04,033 ERROR scheduler Skipped queueing frappe.desk.form.document_follow.send_hourly_updates because it was found in queue for newbgnon
+2026-03-27 20:52:04,036 ERROR scheduler Skipped queueing frappe.desk.page.backups.backups.delete_downloadable_backups because it was found in queue for newbgnon
+2026-03-27 20:52:04,038 ERROR scheduler Skipped queueing erpnext.projects.doctype.project.project.hourly_reminder because it was found in queue for newbgnon
+2026-03-27 20:52:04,042 ERROR scheduler Skipped queueing frappe.automation.doctype.reminder.reminder.send_reminders because it was found in queue for newbgnon
+2026-03-27 20:52:04,045 ERROR scheduler Skipped queueing frappe.integrations.doctype.google_calendar.google_calendar.sync because it was found in queue for newbgnon
+2026-03-27 20:52:04,047 ERROR scheduler Skipped queueing erpnext.stock.doctype.repost_item_valuation.repost_item_valuation.run_parallel_reposting because it was found in queue for newbgnon
+2026-03-27 20:52:04,077 ERROR scheduler Skipped queueing frappe.website.doctype.web_page.web_page.check_publish_status because it was found in queue for newbgnon
+2026-03-27 20:52:04,288 ERROR scheduler Skipped queueing erpnext.utilities.bulk_transaction.retry because it was found in queue for newbgnon
+2026-03-27 20:52:04,525 ERROR scheduler Skipped queueing frappe.core.doctype.prepared_report.prepared_report.expire_stalled_report because it was found in queue for newbgnon
+2026-03-27 20:52:04,807 ERROR scheduler Skipped queueing frappe.email.doctype.notification.notification.trigger_offset_alerts because it was found in queue for newbgnon
+2026-03-27 20:52:05,048 ERROR scheduler Skipped queueing frappe.model.utils.link_count.update_link_count because it was found in queue for newbgnon
+2026-03-27 20:52:05,783 ERROR scheduler Skipped queueing erpnext.utilities.doctype.video.video.update_youtube_data because it was found in queue for newbgnon
+2026-03-27 20:52:06,775 ERROR scheduler Skipped queueing erpnext.stock.doctype.repost_item_valuation.repost_item_valuation.repost_entries because it was found in queue for newbgnon
+2026-03-27 20:52:07,570 ERROR scheduler Skipped queueing frappe.utils.telemetry.pulse.client.send_queued_events because it was found in queue for newbgnon
+2026-03-27 20:52:07,828 ERROR scheduler Skipped queueing frappe.email.queue.retry_sending_emails because it was found in queue for newbgnon
+2026-03-27 21:00:56,562 ERROR scheduler Skipped queueing frappe.deferred_insert.save_to_db because it was found in queue for newbgnon
+2026-03-27 21:01:01,062 ERROR scheduler Skipped queueing frappe.website.doctype.personal_data_deletion_request.personal_data_deletion_request.process_data_deletion_request because it was found in queue for newbgnon
+2026-03-27 21:01:01,558 ERROR scheduler Skipped queueing frappe.oauth.delete_oauth2_data because it was found in queue for newbgnon
+2026-03-27 21:01:03,043 ERROR scheduler Skipped queueing frappe.desk.utils.delete_old_exported_report_files because it was found in queue for newbgnon
+2026-03-27 21:01:03,808 ERROR scheduler Skipped queueing erpnext.erpnext_integrations.doctype.plaid_settings.plaid_settings.automatic_synchronization because it was found in queue for newbgnon
+2026-03-27 21:01:05,557 ERROR scheduler Skipped queueing erpnext.projects.doctype.project.project.hourly_reminder because it was found in queue for newbgnon
+2026-03-27 21:01:08,771 ERROR scheduler Skipped queueing erpnext.stock.doctype.repost_item_valuation.repost_item_valuation.repost_entries because it was found in queue for newbgnon
+2026-03-27 21:01:12,034 ERROR scheduler Skipped queueing frappe.email.doctype.email_account.email_account.notify_unreplied because it was found in queue for newbgnon
+2026-03-27 21:01:13,522 ERROR scheduler Skipped queueing frappe.automation.doctype.reminder.reminder.send_reminders because it was found in queue for newbgnon
+2026-03-27 21:01:15,532 ERROR scheduler Skipped queueing frappe.model.utils.user_settings.sync_user_settings because it was found in queue for newbgnon
+2026-03-27 21:01:17,526 ERROR scheduler Skipped queueing frappe.model.utils.link_count.update_link_count because it was found in queue for newbgnon
+2026-03-27 21:01:21,280 ERROR scheduler Skipped queueing frappe.email.queue.retry_sending_emails because it was found in queue for newbgnon
+2026-03-27 21:01:26,526 ERROR scheduler Skipped queueing frappe.utils.telemetry.pulse.client.send_queued_events because it was found in queue for newbgnon
+2026-03-27 21:01:30,531 ERROR scheduler Skipped queueing frappe.desk.page.backups.backups.delete_downloadable_backups because it was found in queue for newbgnon
+2026-03-27 21:01:32,312 ERROR scheduler Skipped queueing frappe.core.doctype.prepared_report.prepared_report.expire_stalled_report because it was found in queue for newbgnon
+2026-03-27 21:01:34,267 ERROR scheduler Skipped queueing frappe.email.doctype.notification.notification.trigger_offset_alerts because it was found in queue for newbgnon
+2026-03-27 21:01:36,059 ERROR scheduler Skipped queueing erpnext.projects.doctype.project.project.project_status_update_reminder because it was found in queue for newbgnon
+2026-03-27 21:01:40,309 ERROR scheduler Skipped queueing frappe.email.queue.flush because it was found in queue for newbgnon
+2026-03-27 21:01:55,584 ERROR scheduler Skipped queueing erpnext.accounts.doctype.process_payment_reconciliation.process_payment_reconciliation.trigger_reconciliation_for_queued_docs because it was found in queue for newbgnon
+2026-03-27 21:02:00,814 ERROR scheduler Skipped queueing erpnext.stock.doctype.repost_item_valuation.repost_item_valuation.run_parallel_reposting because it was found in queue for newbgnon
+2026-03-27 21:02:17,283 ERROR scheduler Skipped queueing frappe.desk.form.document_follow.send_hourly_updates because it was found in queue for newbgnon
+2026-03-27 21:02:42,553 ERROR scheduler Skipped queueing frappe.website.doctype.web_page.web_page.check_publish_status because it was found in queue for newbgnon
+2026-03-27 21:03:02,807 ERROR scheduler Skipped queueing frappe.integrations.doctype.google_calendar.google_calendar.sync because it was found in queue for newbgnon
+2026-03-27 21:06:19,776 ERROR scheduler Skipped queueing frappe.email.doctype.email_account.email_account.pull because it was found in queue for newbgnon
+2026-03-27 21:08:22,031 ERROR scheduler Skipped queueing erpnext.utilities.bulk_transaction.retry because it was found in queue for newbgnon
+2026-03-27 21:08:36,021 ERROR scheduler Skipped queueing erpnext.manufacturing.doctype.bom_update_log.bom_update_log.resume_bom_cost_update_jobs because it was found in queue for newbgnon
+2026-03-27 21:08:40,297 ERROR scheduler Skipped queueing erpnext.utilities.doctype.video.video.update_youtube_data because it was found in queue for newbgnon
+2026-03-27 21:15:27,542 ERROR scheduler Skipped queueing frappe.model.utils.user_settings.sync_user_settings because it was found in queue for newbgnon
+2026-03-27 21:15:29,271 ERROR scheduler Skipped queueing frappe.desk.form.document_follow.send_hourly_updates because it was found in queue for newbgnon
+2026-03-27 21:15:31,326 ERROR scheduler Skipped queueing frappe.website.doctype.personal_data_deletion_request.personal_data_deletion_request.process_data_deletion_request because it was found in queue for newbgnon
+2026-03-27 21:15:33,041 ERROR scheduler Skipped queueing frappe.utils.global_search.sync_global_search because it was found in queue for newbgnon
+2026-03-27 21:15:40,019 ERROR scheduler Skipped queueing frappe.desk.page.backups.backups.delete_downloadable_backups because it was found in queue for newbgnon
+2026-03-27 21:15:55,576 ERROR scheduler Skipped queueing frappe.core.doctype.prepared_report.prepared_report.expire_stalled_report because it was found in queue for newbgnon
+2026-03-27 21:16:02,808 ERROR scheduler Skipped queueing frappe.email.queue.retry_sending_emails because it was found in queue for newbgnon
+2026-03-27 21:16:09,053 ERROR scheduler Skipped queueing erpnext.erpnext_integrations.doctype.plaid_settings.plaid_settings.automatic_synchronization because it was found in queue for newbgnon
+2026-03-27 21:16:23,530 ERROR scheduler Skipped queueing erpnext.stock.doctype.repost_item_valuation.repost_item_valuation.run_parallel_reposting because it was found in queue for newbgnon
+2026-03-27 21:16:36,271 ERROR scheduler Skipped queueing erpnext.projects.doctype.project.project.hourly_reminder because it was found in queue for newbgnon
+2026-03-27 21:16:59,550 ERROR scheduler Skipped queueing frappe.automation.doctype.reminder.reminder.send_reminders because it was found in queue for newbgnon
+2026-03-27 21:17:55,813 ERROR scheduler Skipped queueing frappe.email.doctype.notification.notification.trigger_offset_alerts because it was found in queue for newbgnon
+2026-03-27 21:18:18,785 ERROR scheduler Skipped queueing erpnext.stock.doctype.repost_item_valuation.repost_item_valuation.repost_entries because it was found in queue for newbgnon
+2026-03-27 21:19:03,783 ERROR scheduler Skipped queueing frappe.utils.telemetry.pulse.client.send_queued_events because it was found in queue for newbgnon
+2026-03-27 21:19:51,274 ERROR scheduler Skipped queueing frappe.desk.utils.delete_old_exported_report_files because it was found in queue for newbgnon
+2026-03-27 21:20:30,583 ERROR scheduler Skipped queueing frappe.deferred_insert.save_to_db because it was found in queue for newbgnon
+2026-03-27 21:22:03,299 ERROR scheduler Skipped queueing erpnext.utilities.bulk_transaction.retry because it was found in queue for newbgnon
+2026-03-27 21:22:32,607 ERROR scheduler Skipped queueing frappe.email.doctype.email_account.email_account.pull because it was found in queue for newbgnon
+2026-03-27 21:22:59,027 ERROR scheduler Skipped queueing erpnext.accounts.doctype.gl_entry.gl_entry.rename_gle_sle_docs because it was found in queue for newbgnon
+2026-03-27 21:25:05,378 ERROR scheduler Skipped queueing erpnext.manufacturing.doctype.bom_update_log.bom_update_log.resume_bom_cost_update_jobs because it was found in queue for newbgnon
+2026-03-27 21:25:47,278 ERROR scheduler Skipped queueing frappe.oauth.delete_oauth2_data because it was found in queue for newbgnon
+2026-03-27 21:27:38,051 ERROR scheduler Skipped queueing erpnext.accounts.doctype.process_payment_reconciliation.process_payment_reconciliation.trigger_reconciliation_for_queued_docs because it was found in queue for newbgnon
+2026-03-27 21:28:00,026 ERROR scheduler Skipped queueing erpnext.projects.doctype.project.project.project_status_update_reminder because it was found in queue for newbgnon
+2026-03-27 21:29:06,026 ERROR scheduler Skipped queueing frappe.email.queue.flush because it was found in queue for newbgnon
+2026-03-27 21:29:15,290 ERROR scheduler Skipped queueing frappe.integrations.doctype.google_calendar.google_calendar.sync because it was found in queue for newbgnon
+2026-03-27 21:29:25,775 ERROR scheduler Skipped queueing erpnext.utilities.doctype.video.video.update_youtube_data because it was found in queue for newbgnon
+2026-03-27 21:29:45,353 ERROR scheduler Skipped queueing frappe.monitor.flush because it was found in queue for newbgnon
+2026-03-27 21:33:45,518 ERROR scheduler Skipped queueing frappe.utils.telemetry.pulse.client.send_queued_events because it was found in queue for newbgnon
+2026-03-27 21:34:01,030 ERROR scheduler Skipped queueing erpnext.stock.doctype.repost_item_valuation.repost_item_valuation.run_parallel_reposting because it was found in queue for newbgnon
+2026-03-27 21:35:20,531 ERROR scheduler Skipped queueing frappe.desk.utils.delete_old_exported_report_files because it was found in queue for newbgnon
+2026-03-27 21:36:26,295 ERROR scheduler Skipped queueing frappe.oauth.delete_oauth2_data because it was found in queue for newbgnon
+2026-03-27 21:36:26,312 ERROR scheduler Skipped queueing frappe.core.doctype.prepared_report.prepared_report.expire_stalled_report because it was found in queue for newbgnon
+2026-03-27 21:36:26,541 ERROR scheduler Skipped queueing frappe.desk.form.document_follow.send_hourly_updates because it was found in queue for newbgnon
+2026-03-27 21:36:27,274 ERROR scheduler Skipped queueing frappe.model.utils.user_settings.sync_user_settings because it was found in queue for newbgnon
+2026-03-27 21:36:30,291 ERROR scheduler Skipped queueing erpnext.projects.doctype.project.project.hourly_reminder because it was found in queue for newbgnon
+2026-03-27 21:36:33,552 ERROR scheduler Skipped queueing erpnext.utilities.doctype.video.video.update_youtube_data because it was found in queue for newbgnon
+2026-03-27 21:36:51,612 ERROR scheduler Skipped queueing erpnext.projects.doctype.project.project.project_status_update_reminder because it was found in queue for newbgnon
+2026-03-27 21:37:12,518 ERROR scheduler Skipped queueing frappe.email.doctype.notification.notification.trigger_offset_alerts because it was found in queue for newbgnon
+2026-03-27 21:37:53,024 ERROR scheduler Skipped queueing frappe.automation.doctype.reminder.reminder.send_reminders because it was found in queue for newbgnon
+2026-03-27 21:38:00,546 ERROR scheduler Skipped queueing erpnext.accounts.doctype.process_payment_reconciliation.process_payment_reconciliation.trigger_reconciliation_for_queued_docs because it was found in queue for newbgnon
+2026-03-27 21:38:21,610 ERROR scheduler Skipped queueing frappe.integrations.doctype.google_calendar.google_calendar.sync because it was found in queue for newbgnon
+2026-03-27 21:39:35,778 ERROR scheduler Skipped queueing frappe.monitor.flush because it was found in queue for newbgnon
+2026-03-27 21:40:00,538 ERROR scheduler Skipped queueing erpnext.accounts.doctype.gl_entry.gl_entry.rename_gle_sle_docs because it was found in queue for newbgnon
+2026-03-27 21:41:59,522 ERROR scheduler Skipped queueing frappe.website.doctype.personal_data_deletion_request.personal_data_deletion_request.process_data_deletion_request because it was found in queue for newbgnon
+2026-03-27 21:43:12,782 ERROR scheduler Skipped queueing frappe.email.doctype.email_account.email_account.notify_unreplied because it was found in queue for newbgnon
+2026-03-27 21:43:49,527 ERROR scheduler Skipped queueing frappe.utils.global_search.sync_global_search because it was found in queue for newbgnon
+2026-03-27 21:44:50,531 ERROR scheduler Skipped queueing frappe.model.utils.link_count.update_link_count because it was found in queue for newbgnon
+2026-03-27 21:45:33,539 ERROR scheduler Skipped queueing frappe.email.doctype.email_account.email_account.pull because it was found in queue for newbgnon
+2026-03-27 21:52:13,019 ERROR scheduler Skipped queueing frappe.email.queue.retry_sending_emails because it was found in queue for newbgnon
+2026-03-27 21:52:17,787 ERROR scheduler Skipped queueing erpnext.stock.doctype.repost_item_valuation.repost_item_valuation.repost_entries because it was found in queue for newbgnon
+2026-03-27 21:52:34,557 ERROR scheduler Skipped queueing erpnext.utilities.bulk_transaction.retry because it was found in queue for newbgnon
+2026-03-27 21:52:53,535 ERROR scheduler Skipped queueing frappe.desk.page.backups.backups.delete_downloadable_backups because it was found in queue for newbgnon
+2026-03-27 21:57:00,281 ERROR scheduler Skipped queueing erpnext.utilities.doctype.video.video.update_youtube_data because it was found in queue for newbgnon
+2026-03-27 21:57:07,534 ERROR scheduler Skipped queueing erpnext.projects.doctype.project.project.collect_project_status because it was found in queue for newbgnon
+2026-03-27 21:57:10,322 ERROR scheduler Skipped queueing erpnext.accounts.doctype.gl_entry.gl_entry.rename_gle_sle_docs because it was found in queue for newbgnon
+2026-03-27 21:57:11,804 ERROR scheduler Skipped queueing erpnext.stock.doctype.repost_item_valuation.repost_item_valuation.repost_entries because it was found in queue for newbgnon
+2026-03-27 21:57:14,526 ERROR scheduler Skipped queueing frappe.integrations.doctype.google_calendar.google_calendar.sync because it was found in queue for newbgnon
+2026-03-27 21:57:15,523 ERROR scheduler Skipped queueing frappe.model.utils.link_count.update_link_count because it was found in queue for newbgnon
+2026-03-27 21:57:17,774 ERROR scheduler Skipped queueing frappe.website.doctype.web_page.web_page.check_publish_status because it was found in queue for newbgnon
+2026-03-27 21:57:25,786 ERROR scheduler Skipped queueing frappe.email.queue.flush because it was found in queue for newbgnon
+2026-03-27 21:57:30,538 ERROR scheduler Skipped queueing erpnext.utilities.bulk_transaction.retry because it was found in queue for newbgnon
+2026-03-27 21:57:35,296 ERROR scheduler Skipped queueing frappe.desk.utils.delete_old_exported_report_files because it was found in queue for newbgnon
+2026-03-27 21:57:40,768 ERROR scheduler Skipped queueing frappe.core.doctype.prepared_report.prepared_report.expire_stalled_report because it was found in queue for newbgnon
+2026-03-27 21:57:46,523 ERROR scheduler Skipped queueing frappe.search.sqlite_search.build_index_if_not_exists because it was found in queue for newbgnon
+2026-03-27 21:58:02,790 ERROR scheduler Skipped queueing frappe.utils.global_search.sync_global_search because it was found in queue for newbgnon
+2026-03-27 21:58:12,283 ERROR scheduler Skipped queueing frappe.email.doctype.email_account.email_account.pull because it was found in queue for newbgnon
+2026-03-27 21:58:31,293 ERROR scheduler Skipped queueing frappe.twofactor.delete_all_barcodes_for_users because it was found in queue for newbgnon
+2026-03-27 21:58:53,535 ERROR scheduler Skipped queueing frappe.desk.page.backups.backups.delete_downloadable_backups because it was found in queue for newbgnon
+2026-03-27 21:59:10,573 ERROR scheduler Skipped queueing frappe.utils.telemetry.pulse.client.send_queued_events because it was found in queue for newbgnon
+2026-03-27 21:59:11,775 ERROR scheduler Skipped queueing erpnext.projects.doctype.project.project.hourly_reminder because it was found in queue for newbgnon
+2026-03-27 21:59:13,312 ERROR scheduler Skipped queueing erpnext.projects.doctype.project.project.project_status_update_reminder because it was found in queue for newbgnon
+2026-03-27 21:59:16,786 ERROR scheduler Skipped queueing erpnext.manufacturing.doctype.bom_update_log.bom_update_log.resume_bom_cost_update_jobs because it was found in queue for newbgnon
+2026-03-27 21:59:21,285 ERROR scheduler Skipped queueing frappe.model.utils.user_settings.sync_user_settings because it was found in queue for newbgnon
+2026-03-27 21:59:26,080 ERROR scheduler Skipped queueing frappe.email.queue.retry_sending_emails because it was found in queue for newbgnon
+2026-03-27 21:59:31,026 ERROR scheduler Skipped queueing frappe.website.doctype.personal_data_deletion_request.personal_data_deletion_request.process_data_deletion_request because it was found in queue for newbgnon
+2026-03-27 21:59:34,276 ERROR scheduler Skipped queueing frappe.deferred_insert.save_to_db because it was found in queue for newbgnon
+2026-03-27 21:59:36,776 ERROR scheduler Skipped queueing frappe.desk.form.document_follow.send_hourly_updates because it was found in queue for newbgnon
+2026-03-27 22:00:16,038 ERROR scheduler Skipped queueing erpnext.accounts.doctype.process_payment_reconciliation.process_payment_reconciliation.trigger_reconciliation_for_queued_docs because it was found in queue for newbgnon
+2026-03-27 22:00:29,789 ERROR scheduler Skipped queueing frappe.email.doctype.email_account.email_account.notify_unreplied because it was found in queue for newbgnon
+2026-03-27 22:00:43,524 ERROR scheduler Skipped queueing erpnext.erpnext_integrations.doctype.plaid_settings.plaid_settings.automatic_synchronization because it was found in queue for newbgnon
+2026-03-27 22:00:55,296 ERROR scheduler Skipped queueing frappe.monitor.flush because it was found in queue for newbgnon
+2026-03-27 22:05:58,571 ERROR scheduler Exception in Enqueue Events for Site newbgnon
+Traceback (most recent call last):
+  File "/home/oxyiandev/frappe/octopos/apps/frappe/frappe/utils/scheduler.py", line 120, in enqueue_events_for_site
+    enqueue_events()
+    ~~~~~~~~~~~~~~^^
+  File "/home/oxyiandev/frappe/octopos/apps/frappe/frappe/utils/scheduler.py", line 135, in enqueue_events
+    all_jobs = frappe.get_all("Scheduled Job Type", filters={"stopped": 0}, fields="*")
+  File "/home/oxyiandev/frappe/octopos/apps/frappe/frappe/__init__.py", line 1382, in get_all
+    return get_list(doctype, *args, **kwargs)
+  File "/home/oxyiandev/frappe/octopos/apps/frappe/frappe/__init__.py", line 1357, in get_list
+    return frappe.model.qb_query.DatabaseQuery(doctype).execute(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/oxyiandev/frappe/octopos/apps/frappe/frappe/model/qb_query.py", line 212, in execute
+    result = query.run(debug=debug, as_dict=not as_list, update=update)
+  File "/home/oxyiandev/frappe/octopos/apps/frappe/frappe/query_builder/utils.py", line 131, in execute_query
+    result = frappe.local.db.sql(query, params, *args, **kwargs)  # nosemgrep
+  File "/home/oxyiandev/frappe/octopos/apps/frappe/frappe/database/database.py", line 249, in sql
+    self.connect()
+    ~~~~~~~~~~~~^^
+  File "/home/oxyiandev/frappe/octopos/apps/frappe/frappe/database/database.py", line 147, in connect
+    self.get_connection()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "/home/oxyiandev/frappe/octopos/apps/frappe/frappe/database/mariadb/mysqlclient.py", line 109, in get_connection
+    conn = self._get_connection()
+  File "/home/oxyiandev/frappe/octopos/apps/frappe/frappe/database/mariadb/mysqlclient.py", line 114, in _get_connection
+    return self.create_connection()
+           ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/oxyiandev/frappe/octopos/apps/frappe/frappe/database/mariadb/mysqlclient.py", line 117, in create_connection
+    return MySQLdb.connect(**self.get_connection_settings())
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/oxyiandev/frappe/octopos/env/lib/python3.14/site-packages/MySQLdb/__init__.py", line 121, in Connect
+    return Connection(*args, **kwargs)
+  File "/home/oxyiandev/frappe/octopos/env/lib/python3.14/site-packages/MySQLdb/connections.py", line 200, in __init__
+    super().__init__(*args, **kwargs2)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+MySQLdb.OperationalError: (2013, "Lost connection to server at 'sending authentication information', system error: 104")
+2026-03-27 22:13:16,808 ERROR scheduler Skipped queueing frappe.desk.utils.delete_old_exported_report_files because it was found in queue for newbgnon
+2026-03-27 22:13:28,779 ERROR scheduler Skipped queueing frappe.utils.global_search.sync_global_search because it was found in queue for newbgnon
+2026-03-27 22:13:45,594 ERROR scheduler Skipped queueing erpnext.stock.doctype.repost_item_valuation.repost_item_valuation.run_parallel_reposting because it was found in queue for newbgnon
+2026-03-27 22:14:41,305 ERROR scheduler Skipped queueing frappe.desk.form.document_follow.send_hourly_updates because it was found in queue for newbgnon
+2026-03-27 22:14:54,276 ERROR scheduler Skipped queueing erpnext.utilities.doctype.video.video.update_youtube_data because it was found in queue for newbgnon
+2026-03-27 22:20:22,799 ERROR scheduler Skipped queueing frappe.twofactor.delete_all_barcodes_for_users because it was found in queue for newbgnon
+2026-03-27 22:22:54,817 ERROR scheduler Skipped queueing frappe.email.doctype.email_account.email_account.notify_unreplied because it was found in queue for newbgnon
+2026-03-27 22:23:05,269 ERROR scheduler Skipped queueing frappe.desk.page.backups.backups.delete_downloadable_backups because it was found in queue for newbgnon
+2026-03-27 22:23:28,552 ERROR scheduler Skipped queueing erpnext.projects.doctype.project.project.collect_project_status because it was found in queue for newbgnon
+2026-03-27 22:23:31,299 ERROR scheduler Skipped queueing frappe.website.doctype.personal_data_deletion_request.personal_data_deletion_request.process_data_deletion_request because it was found in queue for newbgnon
+2026-03-27 22:23:32,280 ERROR scheduler Skipped queueing erpnext.accounts.doctype.gl_entry.gl_entry.rename_gle_sle_docs because it was found in queue for newbgnon
+2026-03-27 22:23:32,822 ERROR scheduler Skipped queueing erpnext.stock.doctype.repost_item_valuation.repost_item_valuation.repost_entries because it was found in queue for newbgnon
+2026-03-27 22:23:35,045 ERROR scheduler Skipped queueing erpnext.manufacturing.doctype.bom_update_log.bom_update_log.resume_bom_cost_update_jobs because it was found in queue for newbgnon
+2026-03-27 22:23:39,298 ERROR scheduler Skipped queueing frappe.core.doctype.prepared_report.prepared_report.expire_stalled_report because it was found in queue for newbgnon
+2026-03-27 22:23:41,553 ERROR scheduler Skipped queueing frappe.search.sqlite_search.build_index_if_not_exists because it was found in queue for newbgnon
+2026-03-27 22:23:43,277 ERROR scheduler Skipped queueing frappe.email.doctype.email_account.email_account.pull because it was found in queue for newbgnon
+2026-03-27 22:23:45,317 ERROR scheduler Skipped queueing frappe.email.queue.flush because it was found in queue for newbgnon
+2026-03-27 22:23:55,550 ERROR scheduler Skipped queueing frappe.deferred_insert.save_to_db because it was found in queue for newbgnon
+2026-03-27 22:24:11,036 ERROR scheduler Skipped queueing erpnext.projects.doctype.project.project.project_status_update_reminder because it was found in queue for newbgnon
+2026-03-27 22:24:14,323 ERROR scheduler Skipped queueing frappe.website.doctype.web_page.web_page.check_publish_status because it was found in queue for newbgnon
+2026-03-27 22:24:18,813 ERROR scheduler Skipped queueing frappe.model.utils.link_count.update_link_count because it was found in queue for newbgnon
+2026-03-27 22:24:23,806 ERROR scheduler Skipped queueing frappe.model.utils.user_settings.sync_user_settings because it was found in queue for newbgnon
+2026-03-27 22:24:54,273 ERROR scheduler Skipped queueing erpnext.utilities.bulk_transaction.retry because it was found in queue for newbgnon
+2026-03-27 22:27:27,770 ERROR scheduler Skipped queueing erpnext.accounts.doctype.process_payment_reconciliation.process_payment_reconciliation.trigger_reconciliation_for_queued_docs because it was found in queue for newbgnon
+2026-03-27 22:27:54,289 ERROR scheduler Skipped queueing frappe.automation.doctype.reminder.reminder.send_reminders because it was found in queue for newbgnon
+2026-03-27 22:29:00,783 ERROR scheduler Skipped queueing erpnext.erpnext_integrations.doctype.plaid_settings.plaid_settings.automatic_synchronization because it was found in queue for newbgnon
+2026-03-27 22:30:30,790 ERROR scheduler Skipped queueing frappe.monitor.flush because it was found in queue for newbgnon
+2026-03-27 22:30:34,558 ERROR scheduler Skipped queueing frappe.email.doctype.notification.notification.trigger_offset_alerts because it was found in queue for newbgnon
+2026-03-27 22:30:41,545 ERROR scheduler Skipped queueing frappe.utils.telemetry.pulse.client.send_queued_events because it was found in queue for newbgnon
+2026-03-27 22:36:47,827 ERROR scheduler Skipped queueing frappe.email.doctype.email_account.email_account.pull because it was found in queue for newbgnon
+2026-03-27 22:38:36,770 ERROR scheduler Skipped queueing frappe.website.doctype.personal_data_deletion_request.personal_data_deletion_request.process_data_deletion_request because it was found in queue for newbgnon
+2026-03-27 22:38:47,830 ERROR scheduler Skipped queueing erpnext.stock.doctype.repost_item_valuation.repost_item_valuation.repost_entries because it was found in queue for newbgnon
+2026-03-27 22:38:59,548 ERROR scheduler Skipped queueing frappe.desk.utils.delete_old_exported_report_files because it was found in queue for newbgnon
+2026-03-27 22:39:10,875 ERROR scheduler Skipped queueing frappe.search.sqlite_search.build_index_if_not_exists because it was found in queue for newbgnon
+2026-03-27 22:40:32,533 ERROR scheduler Skipped queueing erpnext.stock.doctype.repost_item_valuation.repost_item_valuation.run_parallel_reposting because it was found in queue for newbgnon
+2026-03-27 22:41:46,532 ERROR scheduler Skipped queueing frappe.monitor.flush because it was found in queue for newbgnon
+2026-03-27 23:00:21,802 ERROR scheduler Skipped queueing frappe.desk.form.document_follow.send_hourly_updates because it was found in queue for newbgnon
+2026-03-27 23:00:22,040 ERROR scheduler Skipped queueing erpnext.projects.doctype.project.project.project_status_update_reminder because it was found in queue for newbgnon
+2026-03-27 23:00:22,306 ERROR scheduler Skipped queueing frappe.model.utils.link_count.update_link_count because it was found in queue for newbgnon
+2026-03-27 23:00:22,311 ERROR scheduler Skipped queueing frappe.desk.page.backups.backups.delete_downloadable_backups because it was found in queue for newbgnon
+2026-03-27 23:00:22,319 ERROR scheduler Skipped queueing frappe.deferred_insert.save_to_db because it was found in queue for newbgnon
+2026-03-27 23:00:22,531 ERROR scheduler Skipped queueing frappe.twofactor.delete_all_barcodes_for_users because it was found in queue for newbgnon
+2026-03-27 23:00:22,540 ERROR scheduler Skipped queueing frappe.email.doctype.email_account.email_account.notify_unreplied because it was found in queue for newbgnon
+2026-03-27 23:00:23,273 ERROR scheduler Skipped queueing frappe.automation.doctype.reminder.reminder.send_reminders because it was found in queue for newbgnon
+2026-03-27 23:00:23,290 ERROR scheduler Skipped queueing frappe.email.queue.retry_sending_emails because it was found in queue for newbgnon
+2026-03-27 23:00:23,319 ERROR scheduler Skipped queueing erpnext.manufacturing.doctype.bom_update_log.bom_update_log.resume_bom_cost_update_jobs because it was found in queue for newbgnon
+2026-03-27 23:00:23,325 ERROR scheduler Skipped queueing frappe.integrations.doctype.google_calendar.google_calendar.sync because it was found in queue for newbgnon
+2026-03-27 23:00:23,525 ERROR scheduler Skipped queueing erpnext.projects.doctype.project.project.hourly_reminder because it was found in queue for newbgnon
+2026-03-27 23:00:23,814 ERROR scheduler Skipped queueing erpnext.erpnext_integrations.doctype.plaid_settings.plaid_settings.automatic_synchronization because it was found in queue for newbgnon
+2026-03-27 23:00:23,825 ERROR scheduler Skipped queueing erpnext.projects.doctype.project.project.collect_project_status because it was found in queue for newbgnon
+2026-03-27 23:00:24,033 ERROR scheduler Skipped queueing frappe.model.utils.user_settings.sync_user_settings because it was found in queue for newbgnon
+2026-03-27 23:00:24,051 ERROR scheduler Skipped queueing erpnext.accounts.doctype.gl_entry.gl_entry.rename_gle_sle_docs because it was found in queue for newbgnon
+2026-03-27 23:00:24,069 ERROR scheduler Skipped queueing frappe.email.doctype.notification.notification.trigger_offset_alerts because it was found in queue for newbgnon
+2026-03-27 23:00:24,073 ERROR scheduler Skipped queueing erpnext.utilities.bulk_transaction.retry because it was found in queue for newbgnon
+2026-03-27 23:00:24,076 ERROR scheduler Skipped queueing frappe.email.queue.flush because it was found in queue for newbgnon
+2026-03-27 23:00:24,274 ERROR scheduler Skipped queueing frappe.website.doctype.web_page.web_page.check_publish_status because it was found in queue for newbgnon
+2026-03-27 23:00:24,307 ERROR scheduler Skipped queueing frappe.core.doctype.prepared_report.prepared_report.expire_stalled_report because it was found in queue for newbgnon
+2026-03-27 23:00:24,316 ERROR scheduler Skipped queueing frappe.utils.global_search.sync_global_search because it was found in queue for newbgnon
+2026-03-27 23:04:01,063 ERROR scheduler Skipped queueing frappe.email.queue.retry_sending_emails because it was found in queue for newbgnon
+2026-03-27 23:04:01,291 ERROR scheduler Skipped queueing erpnext.projects.doctype.project.project.hourly_reminder because it was found in queue for newbgnon
+2026-03-27 23:04:01,314 ERROR scheduler Skipped queueing frappe.oauth.delete_oauth2_data because it was found in queue for newbgnon
+2026-03-27 23:04:01,328 ERROR scheduler Skipped queueing frappe.utils.telemetry.pulse.client.send_queued_events because it was found in queue for newbgnon
+2026-03-27 23:04:01,556 ERROR scheduler Skipped queueing erpnext.accounts.doctype.process_payment_reconciliation.process_payment_reconciliation.trigger_reconciliation_for_queued_docs because it was found in queue for newbgnon
+2026-03-28 10:49:18,462 ERROR scheduler Skipped queueing frappe.email.queue.flush because it was found in queue for newbgnon
+2026-03-28 10:49:19,015 ERROR scheduler Skipped queueing frappe.email.queue.retry_sending_emails because it was found in queue for newbgnon
+2026-03-28 10:49:19,474 ERROR scheduler Skipped queueing frappe.monitor.flush because it was found in queue for newbgnon
+2026-03-28 10:49:19,520 ERROR scheduler Skipped queueing frappe.integrations.doctype.google_calendar.google_calendar.sync because it was found in queue for newbgnon
+2026-03-28 13:20:27,253 ERROR scheduler Exception in Enqueue Events for Site newbgnon
+Traceback (most recent call last):
+  File "/home/oxyiandev/frappe/octopos/apps/frappe/frappe/utils/scheduler.py", line 120, in enqueue_events_for_site
+    enqueue_events()
+    ~~~~~~~~~~~~~~^^
+  File "/home/oxyiandev/frappe/octopos/apps/frappe/frappe/utils/scheduler.py", line 135, in enqueue_events
+    all_jobs = frappe.get_all("Scheduled Job Type", filters={"stopped": 0}, fields="*")
+  File "/home/oxyiandev/frappe/octopos/apps/frappe/frappe/__init__.py", line 1382, in get_all
+    return get_list(doctype, *args, **kwargs)
+  File "/home/oxyiandev/frappe/octopos/apps/frappe/frappe/__init__.py", line 1357, in get_list
+    return frappe.model.qb_query.DatabaseQuery(doctype).execute(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/oxyiandev/frappe/octopos/apps/frappe/frappe/model/qb_query.py", line 212, in execute
+    result = query.run(debug=debug, as_dict=not as_list, update=update)
+  File "/home/oxyiandev/frappe/octopos/apps/frappe/frappe/query_builder/utils.py", line 131, in execute_query
+    result = frappe.local.db.sql(query, params, *args, **kwargs)  # nosemgrep
+  File "/home/oxyiandev/frappe/octopos/apps/frappe/frappe/database/database.py", line 249, in sql
+    self.connect()
+    ~~~~~~~~~~~~^^
+  File "/home/oxyiandev/frappe/octopos/apps/frappe/frappe/database/database.py", line 147, in connect
+    self.get_connection()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "/home/oxyiandev/frappe/octopos/apps/frappe/frappe/database/mariadb/mysqlclient.py", line 109, in get_connection
+    conn = self._get_connection()
+  File "/home/oxyiandev/frappe/octopos/apps/frappe/frappe/database/mariadb/mysqlclient.py", line 114, in _get_connection
+    return self.create_connection()
+           ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/oxyiandev/frappe/octopos/apps/frappe/frappe/database/mariadb/mysqlclient.py", line 117, in create_connection
+    return MySQLdb.connect(**self.get_connection_settings())
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/oxyiandev/frappe/octopos/env/lib/python3.14/site-packages/MySQLdb/__init__.py", line 121, in Connect
+    return Connection(*args, **kwargs)
+  File "/home/oxyiandev/frappe/octopos/env/lib/python3.14/site-packages/MySQLdb/connections.py", line 200, in __init__
+    super().__init__(*args, **kwargs2)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+MySQLdb.OperationalError: (2002, "Can't connect to server on '127.0.0.1' (115)")
+2026-03-30 13:01:10,844 ERROR scheduler Exception in Enqueue Events for Site newbgnon
+Traceback (most recent call last):
+  File "/home/oxyiandev/frappe/octopos/apps/frappe/frappe/utils/scheduler.py", line 120, in enqueue_events_for_site
+    enqueue_events()
+    ~~~~~~~~~~~~~~^^
+  File "/home/oxyiandev/frappe/octopos/apps/frappe/frappe/utils/scheduler.py", line 135, in enqueue_events
+    all_jobs = frappe.get_all("Scheduled Job Type", filters={"stopped": 0}, fields="*")
+  File "/home/oxyiandev/frappe/octopos/apps/frappe/frappe/__init__.py", line 1382, in get_all
+    return get_list(doctype, *args, **kwargs)
+  File "/home/oxyiandev/frappe/octopos/apps/frappe/frappe/__init__.py", line 1357, in get_list
+    return frappe.model.qb_query.DatabaseQuery(doctype).execute(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/oxyiandev/frappe/octopos/apps/frappe/frappe/model/qb_query.py", line 212, in execute
+    result = query.run(debug=debug, as_dict=not as_list, update=update)
+  File "/home/oxyiandev/frappe/octopos/apps/frappe/frappe/query_builder/utils.py", line 131, in execute_query
+    result = frappe.local.db.sql(query, params, *args, **kwargs)  # nosemgrep
+  File "/home/oxyiandev/frappe/octopos/apps/frappe/frappe/database/database.py", line 249, in sql
+    self.connect()
+    ~~~~~~~~~~~~^^
+  File "/home/oxyiandev/frappe/octopos/apps/frappe/frappe/database/database.py", line 147, in connect
+    self.get_connection()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "/home/oxyiandev/frappe/octopos/apps/frappe/frappe/database/mariadb/mysqlclient.py", line 109, in get_connection
+    conn = self._get_connection()
+  File "/home/oxyiandev/frappe/octopos/apps/frappe/frappe/database/mariadb/mysqlclient.py", line 114, in _get_connection
+    return self.create_connection()
+           ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/oxyiandev/frappe/octopos/apps/frappe/frappe/database/mariadb/mysqlclient.py", line 117, in create_connection
+    return MySQLdb.connect(**self.get_connection_settings())
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/oxyiandev/frappe/octopos/env/lib/python3.14/site-packages/MySQLdb/__init__.py", line 121, in Connect
+    return Connection(*args, **kwargs)
+  File "/home/oxyiandev/frappe/octopos/env/lib/python3.14/site-packages/MySQLdb/connections.py", line 200, in __init__
+    super().__init__(*args, **kwargs2)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+MySQLdb.OperationalError: (2002, "Can't connect to server on '127.0.0.1' (115)")
+2026-03-30 14:06:08,592 ERROR scheduler Skipped queueing erpnext.accounts.doctype.process_payment_reconciliation.process_payment_reconciliation.trigger_reconciliation_for_queued_docs because it was found in queue for newbgnon
+2026-03-30 14:06:08,814 ERROR scheduler Skipped queueing frappe.email.doctype.email_account.email_account.notify_unreplied because it was found in queue for newbgnon
+2026-03-30 14:06:08,817 ERROR scheduler Skipped queueing erpnext.manufacturing.doctype.bom_update_log.bom_update_log.resume_bom_cost_update_jobs because it was found in queue for newbgnon
+2026-03-30 14:06:08,831 ERROR scheduler Skipped queueing frappe.automation.doctype.reminder.reminder.send_reminders because it was found in queue for newbgnon
+2026-03-30 14:06:09,073 ERROR scheduler Skipped queueing frappe.utils.telemetry.pulse.client.send_queued_events because it was found in queue for newbgnon
+2026-03-30 14:06:09,083 ERROR scheduler Skipped queueing erpnext.accounts.doctype.gl_entry.gl_entry.rename_gle_sle_docs because it was found in queue for newbgnon
+2026-03-30 14:06:09,313 ERROR scheduler Skipped queueing erpnext.stock.doctype.repost_item_valuation.repost_item_valuation.run_parallel_reposting because it was found in queue for newbgnon
+2026-03-30 14:06:09,331 ERROR scheduler Skipped queueing frappe.deferred_insert.save_to_db because it was found in queue for newbgnon
+2026-03-30 14:27:22,828 ERROR scheduler Exception in Enqueue Events for Site newbgnon
+Traceback (most recent call last):
+  File "/home/oxyiandev/frappe/octopos/apps/frappe/frappe/utils/scheduler.py", line 120, in enqueue_events_for_site
+    enqueue_events()
+    ~~~~~~~~~~~~~~^^
+  File "/home/oxyiandev/frappe/octopos/apps/frappe/frappe/utils/scheduler.py", line 135, in enqueue_events
+    all_jobs = frappe.get_all("Scheduled Job Type", filters={"stopped": 0}, fields="*")
+  File "/home/oxyiandev/frappe/octopos/apps/frappe/frappe/__init__.py", line 1382, in get_all
+    return get_list(doctype, *args, **kwargs)
+  File "/home/oxyiandev/frappe/octopos/apps/frappe/frappe/__init__.py", line 1357, in get_list
+    return frappe.model.qb_query.DatabaseQuery(doctype).execute(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/oxyiandev/frappe/octopos/apps/frappe/frappe/model/qb_query.py", line 212, in execute
+    result = query.run(debug=debug, as_dict=not as_list, update=update)
+  File "/home/oxyiandev/frappe/octopos/apps/frappe/frappe/query_builder/utils.py", line 131, in execute_query
+    result = frappe.local.db.sql(query, params, *args, **kwargs)  # nosemgrep
+  File "/home/oxyiandev/frappe/octopos/apps/frappe/frappe/database/database.py", line 249, in sql
+    self.connect()
+    ~~~~~~~~~~~~^^
+  File "/home/oxyiandev/frappe/octopos/apps/frappe/frappe/database/database.py", line 147, in connect
+    self.get_connection()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "/home/oxyiandev/frappe/octopos/apps/frappe/frappe/database/mariadb/mysqlclient.py", line 109, in get_connection
+    conn = self._get_connection()
+  File "/home/oxyiandev/frappe/octopos/apps/frappe/frappe/database/mariadb/mysqlclient.py", line 114, in _get_connection
+    return self.create_connection()
+           ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/oxyiandev/frappe/octopos/apps/frappe/frappe/database/mariadb/mysqlclient.py", line 117, in create_connection
+    return MySQLdb.connect(**self.get_connection_settings())
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/oxyiandev/frappe/octopos/env/lib/python3.14/site-packages/MySQLdb/__init__.py", line 121, in Connect
+    return Connection(*args, **kwargs)
+  File "/home/oxyiandev/frappe/octopos/env/lib/python3.14/site-packages/MySQLdb/connections.py", line 200, in __init__
+    super().__init__(*args, **kwargs2)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+MySQLdb.OperationalError: (2002, "Can't connect to server on '127.0.0.1' (115)")
+2026-03-31 19:13:53,532 ERROR scheduler Skipped queueing frappe.integrations.doctype.google_calendar.google_calendar.sync because it was found in queue for newbgnon
+2026-03-31 19:47:28,282 ERROR scheduler Skipped queueing frappe.email.queue.flush because it was found in queue for newbgnon
+2026-03-31 19:47:29,522 ERROR scheduler Skipped queueing frappe.email.doctype.notification.notification.trigger_offset_alerts because it was found in queue for newbgnon
+2026-03-31 19:47:30,796 ERROR scheduler Skipped queueing frappe.email.doctype.email_account.email_account.pull because it was found in queue for newbgnon
+2026-03-31 19:47:31,816 ERROR scheduler Skipped queueing frappe.monitor.flush because it was found in queue for newbgnon
+2026-03-31 19:48:00,059 ERROR scheduler Skipped queueing frappe.model.utils.user_settings.sync_user_settings because it was found in queue for newbgnon
+2026-03-31 19:48:00,065 ERROR scheduler Skipped queueing frappe.desk.page.backups.backups.delete_downloadable_backups because it was found in queue for newbgnon
+2026-03-31 19:48:00,073 ERROR scheduler Skipped queueing erpnext.projects.doctype.project.project.hourly_reminder because it was found in queue for newbgnon
+2026-03-31 19:48:00,269 ERROR scheduler Skipped queueing frappe.website.doctype.web_page.web_page.check_publish_status because it was found in queue for newbgnon
+2026-03-31 19:48:00,271 ERROR scheduler Skipped queueing frappe.integrations.doctype.google_calendar.google_calendar.sync because it was found in queue for newbgnon
+2026-03-31 19:48:00,274 ERROR scheduler Skipped queueing erpnext.projects.doctype.project.project.project_status_update_reminder because it was found in queue for newbgnon
+2026-03-31 19:48:00,277 ERROR scheduler Skipped queueing frappe.email.doctype.email_account.email_account.notify_unreplied because it was found in queue for newbgnon
+2026-03-31 19:48:00,278 ERROR scheduler Skipped queueing frappe.utils.global_search.sync_global_search because it was found in queue for newbgnon
+2026-03-31 19:48:00,283 ERROR scheduler Skipped queueing frappe.website.doctype.personal_data_deletion_request.personal_data_deletion_request.process_data_deletion_request because it was found in queue for newbgnon
+2026-03-31 19:48:00,286 ERROR scheduler Skipped queueing frappe.monitor.flush because it was found in queue for newbgnon
+2026-03-31 19:48:00,288 ERROR scheduler Skipped queueing frappe.desk.utils.delete_old_exported_report_files because it was found in queue for newbgnon
+2026-03-31 19:48:00,290 ERROR scheduler Skipped queueing frappe.model.utils.link_count.update_link_count because it was found in queue for newbgnon
+2026-03-31 19:48:00,291 ERROR scheduler Skipped queueing frappe.core.doctype.prepared_report.prepared_report.expire_stalled_report because it was found in queue for newbgnon
+2026-03-31 19:48:00,294 ERROR scheduler Skipped queueing frappe.email.doctype.notification.notification.trigger_offset_alerts because it was found in queue for newbgnon
+2026-03-31 19:48:00,296 ERROR scheduler Skipped queueing erpnext.stock.doctype.repost_item_valuation.repost_item_valuation.run_parallel_reposting because it was found in queue for newbgnon
+2026-03-31 19:48:00,302 ERROR scheduler Skipped queueing frappe.oauth.delete_oauth2_data because it was found in queue for newbgnon
+2026-03-31 19:48:00,308 ERROR scheduler Skipped queueing frappe.desk.form.document_follow.send_hourly_updates because it was found in queue for newbgnon
+2026-03-31 19:48:00,317 ERROR scheduler Skipped queueing erpnext.manufacturing.doctype.bom_update_log.bom_update_log.resume_bom_cost_update_jobs because it was found in queue for newbgnon
+2026-03-31 19:48:00,515 ERROR scheduler Skipped queueing frappe.automation.doctype.reminder.reminder.send_reminders because it was found in queue for newbgnon
+2026-03-31 19:48:00,520 ERROR scheduler Skipped queueing frappe.utils.telemetry.pulse.client.send_queued_events because it was found in queue for newbgnon
+2026-03-31 19:48:00,522 ERROR scheduler Skipped queueing erpnext.projects.doctype.project.project.collect_project_status because it was found in queue for newbgnon
+2026-03-31 19:48:00,526 ERROR scheduler Skipped queueing frappe.email.queue.flush because it was found in queue for newbgnon
+2026-03-31 19:48:00,528 ERROR scheduler Skipped queueing erpnext.accounts.doctype.process_payment_reconciliation.process_payment_reconciliation.trigger_reconciliation_for_queued_docs because it was found in queue for newbgnon
+2026-03-31 19:48:00,531 ERROR scheduler Skipped queueing frappe.email.queue.retry_sending_emails because it was found in queue for newbgnon
+2026-03-31 19:48:00,532 ERROR scheduler Skipped queueing frappe.twofactor.delete_all_barcodes_for_users because it was found in queue for newbgnon
+2026-03-31 19:48:00,535 ERROR scheduler Skipped queueing erpnext.erpnext_integrations.doctype.plaid_settings.plaid_settings.automatic_synchronization because it was found in queue for newbgnon
+2026-03-31 19:48:00,550 ERROR scheduler Skipped queueing frappe.deferred_insert.save_to_db because it was found in queue for newbgnon
+2026-03-31 19:48:00,551 ERROR scheduler Skipped queueing erpnext.stock.doctype.repost_item_valuation.repost_item_valuation.repost_entries because it was found in queue for newbgnon
+2026-03-31 19:48:00,556 ERROR scheduler Skipped queueing erpnext.utilities.bulk_transaction.retry because it was found in queue for newbgnon
+2026-03-31 19:48:00,560 ERROR scheduler Skipped queueing erpnext.utilities.doctype.video.video.update_youtube_data because it was found in queue for newbgnon
+2026-04-02 10:36:00,223 ERROR scheduler Skipped queueing frappe.oauth.delete_oauth2_data because it was found in queue for newbgnon
+2026-04-02 10:36:00,431 ERROR scheduler Skipped queueing frappe.model.utils.link_count.update_link_count because it was found in queue for newbgnon
+2026-04-02 10:36:00,435 ERROR scheduler Skipped queueing erpnext.accounts.doctype.process_payment_reconciliation.process_payment_reconciliation.trigger_reconciliation_for_queued_docs because it was found in queue for newbgnon
+2026-04-02 10:36:00,440 ERROR scheduler Skipped queueing frappe.website.doctype.personal_data_deletion_request.personal_data_deletion_request.process_data_deletion_request because it was found in queue for newbgnon
+2026-04-02 10:36:00,447 ERROR scheduler Skipped queueing erpnext.projects.doctype.project.project.project_status_update_reminder because it was found in queue for newbgnon
+2026-04-02 10:36:00,458 ERROR scheduler Skipped queueing frappe.email.doctype.email_account.email_account.pull because it was found in queue for newbgnon
+2026-04-02 10:36:00,465 ERROR scheduler Skipped queueing frappe.desk.utils.delete_old_exported_report_files because it was found in queue for newbgnon
+2026-04-02 10:36:00,474 ERROR scheduler Skipped queueing frappe.email.doctype.email_account.email_account.notify_unreplied because it was found in queue for newbgnon
+2026-04-02 10:36:00,489 ERROR scheduler Skipped queueing frappe.website.doctype.web_page.web_page.check_publish_status because it was found in queue for newbgnon
+2026-04-02 10:36:00,693 ERROR scheduler Skipped queueing erpnext.projects.doctype.project.project.hourly_reminder because it was found in queue for newbgnon
+2026-04-02 10:36:00,708 ERROR scheduler Skipped queueing frappe.utils.telemetry.pulse.client.send_queued_events because it was found in queue for newbgnon
+2026-04-02 10:36:00,713 ERROR scheduler Skipped queueing frappe.automation.doctype.reminder.reminder.send_reminders because it was found in queue for newbgnon
+2026-04-02 10:36:00,717 ERROR scheduler Skipped queueing frappe.email.doctype.notification.notification.trigger_offset_alerts because it was found in queue for newbgnon
+2026-04-02 10:36:00,725 ERROR scheduler Skipped queueing erpnext.utilities.doctype.video.video.update_youtube_data because it was found in queue for newbgnon
+2026-04-02 10:36:00,929 ERROR scheduler Skipped queueing frappe.desk.page.backups.backups.delete_downloadable_backups because it was found in queue for newbgnon
+2026-04-02 10:36:00,933 ERROR scheduler Skipped queueing frappe.twofactor.delete_all_barcodes_for_users because it was found in queue for newbgnon
+2026-04-02 10:36:00,935 ERROR scheduler Skipped queueing erpnext.projects.doctype.project.project.collect_project_status because it was found in queue for newbgnon
+2026-04-02 12:29:22,755 ERROR scheduler Skipped queueing frappe.model.utils.link_count.update_link_count because it was found in queue for newbgnon
+2026-04-02 12:29:23,229 ERROR scheduler Skipped queueing erpnext.accounts.doctype.gl_entry.gl_entry.rename_gle_sle_docs because it was found in queue for newbgnon
+2026-04-02 12:29:23,480 ERROR scheduler Skipped queueing frappe.deferred_insert.save_to_db because it was found in queue for newbgnon
+2026-04-02 12:29:23,489 ERROR scheduler Skipped queueing frappe.email.doctype.email_account.email_account.notify_unreplied because it was found in queue for newbgnon
+2026-04-02 12:29:32,991 ERROR scheduler Skipped queueing frappe.utils.telemetry.pulse.client.send_queued_events because it was found in queue for newbgnon
+2026-04-03 14:14:20,302 ERROR scheduler Skipped queueing frappe.integrations.doctype.google_calendar.google_calendar.sync because it was found in queue for newbgnon
+2026-04-03 14:14:20,521 ERROR scheduler Skipped queueing frappe.email.queue.flush because it was found in queue for newbgnon
+2026-04-03 14:14:20,545 ERROR scheduler Skipped queueing frappe.email.doctype.notification.notification.trigger_offset_alerts because it was found in queue for newbgnon
+2026-04-03 14:14:20,548 ERROR scheduler Skipped queueing frappe.email.queue.retry_sending_emails because it was found in queue for newbgnon
+2026-04-03 14:14:20,551 ERROR scheduler Skipped queueing frappe.email.doctype.email_account.email_account.pull because it was found in queue for newbgnon
+2026-04-03 14:14:20,560 ERROR scheduler Skipped queueing frappe.monitor.flush because it was found in queue for newbgnon
+2026-04-03 14:16:45,295 ERROR scheduler Skipped queueing frappe.email.doctype.email_account.email_account.pull because it was found in queue for newbgnon
+2026-04-03 14:16:45,786 ERROR scheduler Skipped queueing frappe.email.doctype.notification.notification.trigger_offset_alerts because it was found in queue for newbgnon
+2026-04-03 14:16:46,033 ERROR scheduler Skipped queueing frappe.email.queue.retry_sending_emails because it was found in queue for newbgnon
+2026-04-03 18:05:01,095 ERROR scheduler Skipped queueing erpnext.accounts.doctype.gl_entry.gl_entry.rename_gle_sle_docs because it was found in queue for newbgnon
+2026-04-03 18:05:01,543 ERROR scheduler Skipped queueing frappe.utils.telemetry.pulse.client.send_queued_events because it was found in queue for newbgnon
+2026-04-03 18:05:01,824 ERROR scheduler Skipped queueing frappe.deferred_insert.save_to_db because it was found in queue for newbgnon
+2026-04-03 18:05:02,098 ERROR scheduler Skipped queueing frappe.email.queue.flush because it was found in queue for newbgnon
+2026-04-03 18:13:57,071 ERROR scheduler Skipped queueing frappe.integrations.doctype.google_calendar.google_calendar.sync because it was found in queue for newbgnon
+2026-04-04 09:31:19,332 ERROR scheduler Exception in Enqueue Events for Site newbgnon
+Traceback (most recent call last):
+  File "/home/oxyiandev/frappe/octopos/apps/frappe/frappe/utils/scheduler.py", line 120, in enqueue_events_for_site
+    enqueue_events()
+    ~~~~~~~~~~~~~~^^
+  File "/home/oxyiandev/frappe/octopos/apps/frappe/frappe/utils/scheduler.py", line 135, in enqueue_events
+    all_jobs = frappe.get_all("Scheduled Job Type", filters={"stopped": 0}, fields="*")
+  File "/home/oxyiandev/frappe/octopos/apps/frappe/frappe/__init__.py", line 1382, in get_all
+    return get_list(doctype, *args, **kwargs)
+  File "/home/oxyiandev/frappe/octopos/apps/frappe/frappe/__init__.py", line 1357, in get_list
+    return frappe.model.qb_query.DatabaseQuery(doctype).execute(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/oxyiandev/frappe/octopos/apps/frappe/frappe/model/qb_query.py", line 212, in execute
+    result = query.run(debug=debug, as_dict=not as_list, update=update)
+  File "/home/oxyiandev/frappe/octopos/apps/frappe/frappe/query_builder/utils.py", line 131, in execute_query
+    result = frappe.local.db.sql(query, params, *args, **kwargs)  # nosemgrep
+  File "/home/oxyiandev/frappe/octopos/apps/frappe/frappe/database/database.py", line 249, in sql
+    self.connect()
+    ~~~~~~~~~~~~^^
+  File "/home/oxyiandev/frappe/octopos/apps/frappe/frappe/database/database.py", line 147, in connect
+    self.get_connection()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "/home/oxyiandev/frappe/octopos/apps/frappe/frappe/database/mariadb/mysqlclient.py", line 109, in get_connection
+    conn = self._get_connection()
+  File "/home/oxyiandev/frappe/octopos/apps/frappe/frappe/database/mariadb/mysqlclient.py", line 114, in _get_connection
+    return self.create_connection()
+           ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/oxyiandev/frappe/octopos/apps/frappe/frappe/database/mariadb/mysqlclient.py", line 117, in create_connection
+    return MySQLdb.connect(**self.get_connection_settings())
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/oxyiandev/frappe/octopos/env/lib/python3.14/site-packages/MySQLdb/__init__.py", line 121, in Connect
+    return Connection(*args, **kwargs)
+  File "/home/oxyiandev/frappe/octopos/env/lib/python3.14/site-packages/MySQLdb/connections.py", line 200, in __init__
+    super().__init__(*args, **kwargs2)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+MySQLdb.OperationalError: (2002, "Can't connect to server on '127.0.0.1' (115)")
+2026-04-05 00:14:07,586 ERROR scheduler Skipped queueing frappe.utils.telemetry.pulse.client.send_queued_events because it was found in queue for newbgnon
+2026-04-05 00:14:07,630 ERROR scheduler Skipped queueing frappe.email.doctype.email_account.email_account.pull because it was found in queue for newbgnon
+2026-04-05 00:14:07,849 ERROR scheduler Skipped queueing erpnext.accounts.doctype.process_payment_reconciliation.process_payment_reconciliation.trigger_reconciliation_for_queued_docs because it was found in queue for newbgnon
+2026-04-05 00:14:08,111 ERROR scheduler Skipped queueing frappe.model.utils.link_count.update_link_count because it was found in queue for newbgnon
+2026-04-05 00:14:08,120 ERROR scheduler Skipped queueing erpnext.accounts.doctype.gl_entry.gl_entry.rename_gle_sle_docs because it was found in queue for newbgnon
+2026-04-05 00:14:08,377 ERROR scheduler Skipped queueing frappe.utils.global_search.sync_global_search because it was found in queue for newbgnon
+2026-04-05 18:06:20,396 ERROR scheduler Skipped queueing frappe.utils.telemetry.pulse.client.send_queued_events because it was found in queue for newbgnon
+2026-04-05 18:06:21,147 ERROR scheduler Skipped queueing frappe.deferred_insert.save_to_db because it was found in queue for newbgnon
+2026-04-06 11:12:02,216 ERROR scheduler Skipped queueing frappe.integrations.doctype.google_calendar.google_calendar.sync because it was found in queue for newbgnon
+2026-04-06 11:12:02,694 ERROR scheduler Skipped queueing frappe.email.queue.retry_sending_emails because it was found in queue for newbgnon
+2026-04-06 11:12:02,702 ERROR scheduler Skipped queueing frappe.email.doctype.email_account.email_account.pull because it was found in queue for newbgnon
+2026-04-06 11:12:02,722 ERROR scheduler Skipped queueing frappe.monitor.flush because it was found in queue for newbgnon
+2026-04-06 11:20:05,781 ERROR scheduler Exception in Enqueue Events for Site newbgnon
+Traceback (most recent call last):
+  File "/home/oxyiandev/frappe/octopos/apps/frappe/frappe/utils/scheduler.py", line 120, in enqueue_events_for_site
+    enqueue_events()
+    ~~~~~~~~~~~~~~^^
+  File "/home/oxyiandev/frappe/octopos/apps/frappe/frappe/utils/scheduler.py", line 135, in enqueue_events
+    all_jobs = frappe.get_all("Scheduled Job Type", filters={"stopped": 0}, fields="*")
+  File "/home/oxyiandev/frappe/octopos/apps/frappe/frappe/__init__.py", line 1382, in get_all
+    return get_list(doctype, *args, **kwargs)
+  File "/home/oxyiandev/frappe/octopos/apps/frappe/frappe/__init__.py", line 1357, in get_list
+    return frappe.model.qb_query.DatabaseQuery(doctype).execute(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/oxyiandev/frappe/octopos/apps/frappe/frappe/model/qb_query.py", line 212, in execute
+    result = query.run(debug=debug, as_dict=not as_list, update=update)
+  File "/home/oxyiandev/frappe/octopos/apps/frappe/frappe/query_builder/utils.py", line 131, in execute_query
+    result = frappe.local.db.sql(query, params, *args, **kwargs)  # nosemgrep
+  File "/home/oxyiandev/frappe/octopos/apps/frappe/frappe/database/database.py", line 249, in sql
+    self.connect()
+    ~~~~~~~~~~~~^^
+  File "/home/oxyiandev/frappe/octopos/apps/frappe/frappe/database/database.py", line 147, in connect
+    self.get_connection()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "/home/oxyiandev/frappe/octopos/apps/frappe/frappe/database/mariadb/mysqlclient.py", line 109, in get_connection
+    conn = self._get_connection()
+  File "/home/oxyiandev/frappe/octopos/apps/frappe/frappe/database/mariadb/mysqlclient.py", line 114, in _get_connection
+    return self.create_connection()
+           ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/oxyiandev/frappe/octopos/apps/frappe/frappe/database/mariadb/mysqlclient.py", line 117, in create_connection
+    return MySQLdb.connect(**self.get_connection_settings())
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/oxyiandev/frappe/octopos/env/lib/python3.14/site-packages/MySQLdb/__init__.py", line 121, in Connect
+    return Connection(*args, **kwargs)
+  File "/home/oxyiandev/frappe/octopos/env/lib/python3.14/site-packages/MySQLdb/connections.py", line 200, in __init__
+    super().__init__(*args, **kwargs2)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+MySQLdb.OperationalError: (2013, "Lost connection to server at 'sending authentication information', system error: 104")
+2026-04-06 11:29:32,207 ERROR scheduler Skipped queueing frappe.utils.telemetry.pulse.client.send_queued_events because it was found in queue for newbgnon
+2026-04-06 11:29:35,472 ERROR scheduler Skipped queueing frappe.email.doctype.notification.notification.trigger_offset_alerts because it was found in queue for newbgnon
+2026-04-06 11:29:52,471 ERROR scheduler Skipped queueing frappe.integrations.doctype.google_calendar.google_calendar.sync because it was found in queue for newbgnon
+2026-04-06 11:29:54,247 ERROR scheduler Skipped queueing erpnext.manufacturing.doctype.bom_update_log.bom_update_log.resume_bom_cost_update_jobs because it was found in queue for newbgnon
+2026-04-06 11:29:55,463 ERROR scheduler Skipped queueing frappe.email.queue.retry_sending_emails because it was found in queue for newbgnon
+2026-04-06 11:29:56,501 ERROR scheduler Skipped queueing frappe.model.utils.link_count.update_link_count because it was found in queue for newbgnon
+2026-04-06 11:29:57,198 ERROR scheduler Skipped queueing frappe.utils.global_search.sync_global_search because it was found in queue for newbgnon
+2026-04-06 11:29:57,211 ERROR scheduler Skipped queueing frappe.automation.doctype.reminder.reminder.send_reminders because it was found in queue for newbgnon
+2026-04-06 11:29:57,226 ERROR scheduler Skipped queueing frappe.email.doctype.email_account.email_account.notify_unreplied because it was found in queue for newbgnon
+2026-04-06 11:29:57,465 ERROR scheduler Skipped queueing frappe.email.queue.flush because it was found in queue for newbgnon
+2026-04-06 11:29:57,471 ERROR scheduler Skipped queueing frappe.deferred_insert.save_to_db because it was found in queue for newbgnon
+2026-04-06 11:29:57,499 ERROR scheduler Skipped queueing frappe.email.doctype.email_account.email_account.pull because it was found in queue for newbgnon
+2026-04-06 11:29:57,710 ERROR scheduler Skipped queueing erpnext.accounts.doctype.process_payment_reconciliation.process_payment_reconciliation.trigger_reconciliation_for_queued_docs because it was found in queue for newbgnon
+2026-04-06 11:33:13,733 ERROR scheduler Skipped queueing frappe.integrations.doctype.google_calendar.google_calendar.sync because it was found in queue for newbgnon
+2026-04-06 11:34:32,215 ERROR scheduler Skipped queueing erpnext.accounts.doctype.process_payment_reconciliation.process_payment_reconciliation.trigger_reconciliation_for_queued_docs because it was found in queue for newbgnon
+2026-04-06 11:37:26,195 ERROR scheduler Skipped queueing frappe.model.utils.link_count.update_link_count because it was found in queue for newbgnon
+2026-04-06 11:37:26,242 ERROR scheduler Skipped queueing frappe.email.doctype.email_account.email_account.notify_unreplied because it was found in queue for newbgnon
+2026-04-06 11:37:26,750 ERROR scheduler Skipped queueing frappe.email.doctype.notification.notification.trigger_offset_alerts because it was found in queue for newbgnon
+2026-04-06 11:37:26,984 ERROR scheduler Skipped queueing frappe.deferred_insert.save_to_db because it was found in queue for newbgnon
+2026-04-06 11:37:27,222 ERROR scheduler Skipped queueing frappe.monitor.flush because it was found in queue for newbgnon
+2026-04-06 11:37:27,496 ERROR scheduler Skipped queueing frappe.email.queue.retry_sending_emails because it was found in queue for newbgnon
+2026-04-06 11:37:27,692 ERROR scheduler Skipped queueing frappe.utils.global_search.sync_global_search because it was found in queue for newbgnon
+2026-04-06 11:59:38,746 ERROR scheduler Skipped queueing erpnext.utilities.doctype.video.video.update_youtube_data because it was found in queue for newbgnon
+2026-04-06 11:59:38,952 ERROR scheduler Skipped queueing frappe.website.doctype.web_page.web_page.check_publish_status because it was found in queue for newbgnon
+2026-04-06 11:59:38,988 ERROR scheduler Skipped queueing frappe.integrations.doctype.google_calendar.google_calendar.sync because it was found in queue for newbgnon
+2026-04-06 11:59:39,199 ERROR scheduler Skipped queueing frappe.email.queue.retry_sending_emails because it was found in queue for newbgnon
+2026-04-06 11:59:39,214 ERROR scheduler Skipped queueing erpnext.projects.doctype.project.project.collect_project_status because it was found in queue for newbgnon
+2026-04-06 11:59:39,230 ERROR scheduler Skipped queueing erpnext.stock.doctype.repost_item_valuation.repost_item_valuation.repost_entries because it was found in queue for newbgnon
+2026-04-06 11:59:39,244 ERROR scheduler Skipped queueing frappe.email.doctype.email_account.email_account.pull because it was found in queue for newbgnon
+2026-04-06 11:59:39,502 ERROR scheduler Skipped queueing frappe.email.doctype.notification.notification.trigger_offset_alerts because it was found in queue for newbgnon
+2026-04-06 11:59:39,716 ERROR scheduler Skipped queueing erpnext.projects.doctype.project.project.hourly_reminder because it was found in queue for newbgnon
+2026-04-06 11:59:39,731 ERROR scheduler Skipped queueing erpnext.utilities.bulk_transaction.retry because it was found in queue for newbgnon
+2026-04-06 11:59:39,733 ERROR scheduler Skipped queueing frappe.email.doctype.email_account.email_account.notify_unreplied because it was found in queue for newbgnon
+2026-04-06 11:59:39,735 ERROR scheduler Skipped queueing erpnext.stock.doctype.repost_item_valuation.repost_item_valuation.run_parallel_reposting because it was found in queue for newbgnon
+2026-04-06 11:59:39,737 ERROR scheduler Skipped queueing frappe.desk.utils.delete_old_exported_report_files because it was found in queue for newbgnon
+2026-04-06 11:59:39,739 ERROR scheduler Skipped queueing frappe.model.utils.link_count.update_link_count because it was found in queue for newbgnon
+2026-04-06 11:59:39,740 ERROR scheduler Skipped queueing erpnext.erpnext_integrations.doctype.plaid_settings.plaid_settings.automatic_synchronization because it was found in queue for newbgnon
+2026-04-06 11:59:39,742 ERROR scheduler Skipped queueing frappe.oauth.delete_oauth2_data because it was found in queue for newbgnon
+2026-04-06 11:59:39,975 ERROR scheduler Skipped queueing frappe.deferred_insert.save_to_db because it was found in queue for newbgnon
+2026-04-06 11:59:39,982 ERROR scheduler Skipped queueing erpnext.accounts.doctype.process_payment_reconciliation.process_payment_reconciliation.trigger_reconciliation_for_queued_docs because it was found in queue for newbgnon
+2026-04-06 11:59:39,986 ERROR scheduler Skipped queueing frappe.desk.page.backups.backups.delete_downloadable_backups because it was found in queue for newbgnon
+2026-04-06 11:59:40,196 ERROR scheduler Skipped queueing frappe.utils.global_search.sync_global_search because it was found in queue for newbgnon
+2026-04-06 11:59:40,207 ERROR scheduler Skipped queueing erpnext.projects.doctype.project.project.project_status_update_reminder because it was found in queue for newbgnon
+2026-04-06 11:59:40,214 ERROR scheduler Skipped queueing frappe.desk.form.document_follow.send_hourly_updates because it was found in queue for newbgnon
+2026-04-06 11:59:40,223 ERROR scheduler Skipped queueing frappe.core.doctype.prepared_report.prepared_report.expire_stalled_report because it was found in queue for newbgnon
+2026-04-06 11:59:40,239 ERROR scheduler Skipped queueing frappe.twofactor.delete_all_barcodes_for_users because it was found in queue for newbgnon
+2026-04-06 11:59:40,446 ERROR scheduler Skipped queueing frappe.model.utils.user_settings.sync_user_settings because it was found in queue for newbgnon
+2026-04-06 12:00:00,718 ERROR scheduler Skipped queueing frappe.automation.doctype.reminder.reminder.send_reminders because it was found in queue for newbgnon
+2026-04-06 12:00:00,742 ERROR scheduler Skipped queueing erpnext.projects.doctype.project.project.hourly_reminder because it was found in queue for newbgnon
+2026-04-06 12:00:00,957 ERROR scheduler Skipped queueing erpnext.erpnext_integrations.doctype.plaid_settings.plaid_settings.automatic_synchronization because it was found in queue for newbgnon
+2026-04-06 12:00:00,966 ERROR scheduler Skipped queueing erpnext.stock.doctype.repost_item_valuation.repost_item_valuation.run_parallel_reposting because it was found in queue for newbgnon
+2026-04-06 12:00:00,979 ERROR scheduler Skipped queueing frappe.website.doctype.web_page.web_page.check_publish_status because it was found in queue for newbgnon
+2026-04-06 12:00:01,001 ERROR scheduler Skipped queueing frappe.oauth.delete_oauth2_data because it was found in queue for newbgnon
+2026-04-06 12:00:01,203 ERROR scheduler Skipped queueing frappe.core.doctype.prepared_report.prepared_report.expire_stalled_report because it was found in queue for newbgnon
+2026-04-06 12:00:01,208 ERROR scheduler Skipped queueing frappe.model.utils.user_settings.sync_user_settings because it was found in queue for newbgnon
+2026-04-06 12:00:01,212 ERROR scheduler Skipped queueing erpnext.accounts.doctype.process_payment_reconciliation.process_payment_reconciliation.trigger_reconciliation_for_queued_docs because it was found in queue for newbgnon
+2026-04-06 12:00:01,219 ERROR scheduler Skipped queueing frappe.email.queue.retry_sending_emails because it was found in queue for newbgnon
+2026-04-06 12:00:01,225 ERROR scheduler Skipped queueing frappe.utils.global_search.sync_global_search because it was found in queue for newbgnon
+2026-04-06 12:00:01,241 ERROR scheduler Skipped queueing frappe.model.utils.link_count.update_link_count because it was found in queue for newbgnon
+2026-04-06 12:00:01,460 ERROR scheduler Skipped queueing frappe.desk.form.document_follow.send_hourly_updates because it was found in queue for newbgnon
+2026-04-06 12:00:01,471 ERROR scheduler Skipped queueing erpnext.utilities.doctype.video.video.update_youtube_data because it was found in queue for newbgnon
+2026-04-06 12:00:01,477 ERROR scheduler Skipped queueing erpnext.manufacturing.doctype.bom_update_log.bom_update_log.resume_bom_cost_update_jobs because it was found in queue for newbgnon
+2026-04-06 12:00:01,497 ERROR scheduler Skipped queueing frappe.desk.page.backups.backups.delete_downloadable_backups because it was found in queue for newbgnon
+2026-04-06 12:00:01,705 ERROR scheduler Skipped queueing frappe.monitor.flush because it was found in queue for newbgnon
+2026-04-06 12:00:01,708 ERROR scheduler Skipped queueing frappe.utils.telemetry.pulse.client.send_queued_events because it was found in queue for newbgnon
+2026-04-06 12:00:01,710 ERROR scheduler Skipped queueing frappe.email.doctype.email_account.email_account.pull because it was found in queue for newbgnon
+2026-04-06 12:00:01,718 ERROR scheduler Skipped queueing erpnext.utilities.bulk_transaction.retry because it was found in queue for newbgnon
+2026-04-06 12:00:01,726 ERROR scheduler Skipped queueing frappe.email.doctype.notification.notification.trigger_offset_alerts because it was found in queue for newbgnon
+2026-04-06 12:00:01,737 ERROR scheduler Skipped queueing erpnext.stock.doctype.repost_item_valuation.repost_item_valuation.repost_entries because it was found in queue for newbgnon
+2026-04-06 12:00:01,744 ERROR scheduler Skipped queueing frappe.deferred_insert.save_to_db because it was found in queue for newbgnon
+2026-04-06 12:00:01,952 ERROR scheduler Skipped queueing frappe.email.queue.flush because it was found in queue for newbgnon
+2026-04-06 12:00:01,962 ERROR scheduler Skipped queueing erpnext.projects.doctype.project.project.project_status_update_reminder because it was found in queue for newbgnon
+2026-04-06 12:00:01,965 ERROR scheduler Skipped queueing frappe.desk.utils.delete_old_exported_report_files because it was found in queue for newbgnon
+2026-04-06 12:04:02,727 ERROR scheduler Skipped queueing frappe.email.doctype.email_account.email_account.notify_unreplied because it was found in queue for newbgnon
+2026-04-06 12:04:03,203 ERROR scheduler Skipped queueing erpnext.accounts.doctype.gl_entry.gl_entry.rename_gle_sle_docs because it was found in queue for newbgnon
+2026-04-06 12:04:03,227 ERROR scheduler Skipped queueing erpnext.projects.doctype.project.project.hourly_reminder because it was found in queue for newbgnon
+2026-04-06 12:04:03,242 ERROR scheduler Skipped queueing erpnext.stock.doctype.repost_item_valuation.repost_item_valuation.repost_entries because it was found in queue for newbgnon
+2026-04-06 12:04:03,448 ERROR scheduler Skipped queueing frappe.desk.page.backups.backups.delete_downloadable_backups because it was found in queue for newbgnon
+2026-04-06 12:04:03,468 ERROR scheduler Skipped queueing frappe.automation.doctype.reminder.reminder.send_reminders because it was found in queue for newbgnon
+2026-04-06 12:04:03,484 ERROR scheduler Skipped queueing erpnext.erpnext_integrations.doctype.plaid_settings.plaid_settings.automatic_synchronization because it was found in queue for newbgnon
+2026-04-06 12:04:04,204 ERROR scheduler Skipped queueing erpnext.manufacturing.doctype.bom_update_log.bom_update_log.resume_bom_cost_update_jobs because it was found in queue for newbgnon
+2026-04-06 12:04:04,217 ERROR scheduler Skipped queueing frappe.oauth.delete_oauth2_data because it was found in queue for newbgnon
+2026-04-06 12:04:04,241 ERROR scheduler Skipped queueing frappe.integrations.doctype.google_calendar.google_calendar.sync because it was found in queue for newbgnon
+2026-04-06 12:04:04,244 ERROR scheduler Skipped queueing frappe.email.doctype.email_account.email_account.pull because it was found in queue for newbgnon
+2026-04-06 18:13:06,114 ERROR scheduler Skipped queueing frappe.automation.doctype.reminder.reminder.send_reminders because it was found in queue for newbgnon
+2026-04-06 18:13:08,324 ERROR scheduler Skipped queueing frappe.model.utils.link_count.update_link_count because it was found in queue for newbgnon
+2026-04-06 18:13:08,569 ERROR scheduler Skipped queueing erpnext.accounts.doctype.gl_entry.gl_entry.rename_gle_sle_docs because it was found in queue for newbgnon
+2026-04-06 18:13:09,073 ERROR scheduler Skipped queueing frappe.email.doctype.email_account.email_account.notify_unreplied because it was found in queue for newbgnon
+2026-04-06 18:13:09,079 ERROR scheduler Skipped queueing frappe.utils.telemetry.pulse.client.send_queued_events because it was found in queue for newbgnon
+2026-04-06 18:13:09,335 ERROR scheduler Skipped queueing frappe.utils.global_search.sync_global_search because it was found in queue for newbgnon
+2026-04-06 18:13:09,350 ERROR scheduler Skipped queueing erpnext.manufacturing.doctype.bom_update_log.bom_update_log.resume_bom_cost_update_jobs because it was found in queue for newbgnon
+2026-04-06 18:13:09,376 ERROR scheduler Skipped queueing erpnext.stock.doctype.repost_item_valuation.repost_item_valuation.run_parallel_reposting because it was found in queue for newbgnon
+2026-04-06 18:21:08,572 ERROR scheduler Skipped queueing erpnext.accounts.doctype.gl_entry.gl_entry.rename_gle_sle_docs because it was found in queue for newbgnon
+2026-04-06 18:21:11,816 ERROR scheduler Skipped queueing frappe.email.doctype.notification.notification.trigger_offset_alerts because it was found in queue for newbgnon
+2026-04-06 18:21:13,111 ERROR scheduler Skipped queueing frappe.integrations.doctype.google_calendar.google_calendar.sync because it was found in queue for newbgnon
+2026-04-06 18:21:13,603 ERROR scheduler Skipped queueing frappe.monitor.flush because it was found in queue for newbgnon
+2026-04-06 18:21:14,372 ERROR scheduler Skipped queueing frappe.email.queue.flush because it was found in queue for newbgnon
+2026-04-06 18:21:14,826 ERROR scheduler Skipped queueing frappe.email.queue.retry_sending_emails because it was found in queue for newbgnon
+2026-04-06 18:40:27,620 ERROR scheduler Exception in Enqueue Events for Site newbgnon
+Traceback (most recent call last):
+  File "/home/oxyiandev/frappe/octopos/apps/frappe/frappe/utils/scheduler.py", line 120, in enqueue_events_for_site
+    enqueue_events()
+    ~~~~~~~~~~~~~~^^
+  File "/home/oxyiandev/frappe/octopos/apps/frappe/frappe/utils/scheduler.py", line 135, in enqueue_events
+    all_jobs = frappe.get_all("Scheduled Job Type", filters={"stopped": 0}, fields="*")
+  File "/home/oxyiandev/frappe/octopos/apps/frappe/frappe/__init__.py", line 1382, in get_all
+    return get_list(doctype, *args, **kwargs)
+  File "/home/oxyiandev/frappe/octopos/apps/frappe/frappe/__init__.py", line 1357, in get_list
+    return frappe.model.qb_query.DatabaseQuery(doctype).execute(*args, **kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/home/oxyiandev/frappe/octopos/apps/frappe/frappe/model/qb_query.py", line 212, in execute
+    result = query.run(debug=debug, as_dict=not as_list, update=update)
+  File "/home/oxyiandev/frappe/octopos/apps/frappe/frappe/query_builder/utils.py", line 131, in execute_query
+    result = frappe.local.db.sql(query, params, *args, **kwargs)  # nosemgrep
+  File "/home/oxyiandev/frappe/octopos/apps/frappe/frappe/database/database.py", line 249, in sql
+    self.connect()
+    ~~~~~~~~~~~~^^
+  File "/home/oxyiandev/frappe/octopos/apps/frappe/frappe/database/database.py", line 147, in connect
+    self.get_connection()
+    ~~~~~~~~~~~~~~~~~~~^^
+  File "/home/oxyiandev/frappe/octopos/apps/frappe/frappe/database/mariadb/mysqlclient.py", line 109, in get_connection
+    conn = self._get_connection()
+  File "/home/oxyiandev/frappe/octopos/apps/frappe/frappe/database/mariadb/mysqlclient.py", line 114, in _get_connection
+    return self.create_connection()
+           ~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/home/oxyiandev/frappe/octopos/apps/frappe/frappe/database/mariadb/mysqlclient.py", line 117, in create_connection
+    return MySQLdb.connect(**self.get_connection_settings())
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/oxyiandev/frappe/octopos/env/lib/python3.14/site-packages/MySQLdb/__init__.py", line 121, in Connect
+    return Connection(*args, **kwargs)
+  File "/home/oxyiandev/frappe/octopos/env/lib/python3.14/site-packages/MySQLdb/connections.py", line 200, in __init__
+    super().__init__(*args, **kwargs2)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^
+MySQLdb.OperationalError: (2002, "Can't connect to server on '127.0.0.1' (115)")
+2026-04-08 13:36:08,602 ERROR scheduler Skipped queueing frappe.website.doctype.personal_data_deletion_request.personal_data_deletion_request.process_data_deletion_request because it was found in queue for newbgnon
+2026-04-08 13:36:18,572 ERROR scheduler Skipped queueing frappe.monitor.flush because it was found in queue for newbgnon
+2026-04-08 13:36:19,348 ERROR scheduler Skipped queueing erpnext.utilities.doctype.video.video.update_youtube_data because it was found in queue for newbgnon
+2026-04-08 13:36:19,559 ERROR scheduler Skipped queueing erpnext.stock.doctype.repost_item_valuation.repost_item_valuation.repost_entries because it was found in queue for newbgnon
+2026-04-08 13:36:19,571 ERROR scheduler Skipped queueing erpnext.projects.doctype.project.project.hourly_reminder because it was found in queue for newbgnon
+2026-04-08 13:36:19,832 ERROR scheduler Skipped queueing frappe.twofactor.delete_all_barcodes_for_users because it was found in queue for newbgnon
+2026-04-08 13:36:19,856 ERROR scheduler Skipped queueing erpnext.utilities.bulk_transaction.retry because it was found in queue for newbgnon
+2026-04-08 13:36:20,055 ERROR scheduler Skipped queueing frappe.core.doctype.prepared_report.prepared_report.expire_stalled_report because it was found in queue for newbgnon
+2026-04-08 13:36:20,104 ERROR scheduler Skipped queueing frappe.email.queue.retry_sending_emails because it was found in queue for newbgnon
+2026-04-08 13:36:20,302 ERROR scheduler Skipped queueing frappe.desk.utils.delete_old_exported_report_files because it was found in queue for newbgnon

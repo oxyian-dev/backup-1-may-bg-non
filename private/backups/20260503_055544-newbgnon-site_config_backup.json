@@ -1,0 +1,9 @@
+{
+ "db_name": "_440651a3aec1c6dd",
+ "db_password": "VnR3KKEogjvCogFr",
+ "db_type": "mariadb",
+ "db_user": "_440651a3aec1c6dd",
+ "maintenance_mode": 0,
+ "scheduler_enabled": 1,
+ "server_script_enabled": true
+}

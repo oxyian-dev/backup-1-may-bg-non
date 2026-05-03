@@ -1,0 +1,5 @@
+_HiStOrY_V2_
+DELETE\040FROM\040`tabScheduled\040Job\040Type`;
+COMMIT;
+EXIT;
+SELECT\040name,\040route\040FROM\040`tabWeb\040Page`;
